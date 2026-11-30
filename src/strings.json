@@ -1,0 +1,1152 @@
+{
+ "en": {
+  "nav_calc": "Value Calculator",
+  "nav_why": "Why Us",
+  "nav_process": "Process",
+  "nav_reviews": "Reviews",
+  "nav_faqs": "FAQs",
+  "nav_blog": "Blog",
+  "whatsapp": "WhatsApp",
+  "call": "Call",
+  "call_short": "Call",
+  "menu": "Menu",
+  "partner_link": "Partner Program",
+  "language": "Language",
+  "hero_eyebrow": "We buy gold at fair price",
+  "hero_h1": [
+   "Sell your old gold at ",
+   "live",
+   " market rate."
+  ],
+  "hero_points": [
+   "Free valuation, at home or at our centre",
+   "Tested in front of you, paid in 15 mins",
+   "Live market rate. No obligation to sell."
+  ],
+  "hero_cta_wa": "Get my estimate on WhatsApp",
+  "hero_cta_calc": "Value your gold",
+  "hero_stats": "500+ customers · ₹10 crore+ purchased",
+  "hero_pickup": "Kharghar centre open daily, 9 am to 9 pm",
+  "hero_turn": [
+   "Turning old gold into ",
+   "."
+  ],
+  "hero_uses": [
+   "a wedding in the family",
+   "your child's education",
+   "a new home",
+   "your own business",
+   "medical care, today",
+   "a debt-free start"
+  ],
+  "hero_family": "It was passed down to you for your family's tomorrow. Now, it's here for your today.",
+  "hero_photo_alt": "A wife gently places her gold bangles in her husband's hands at home.",
+  "rate_title": "Our live rate",
+  "rate_loading": "Loading…",
+  "rate_updated": "Updated {time}",
+  "rate_fetching": "Fetching live rate…",
+  "rate_unavailable": "Live rate temporarily unavailable",
+  "rate_refresh": "Refreshes every minute · GST inclusive",
+  "est_live": "Live 24K",
+  "est_w": "Weight",
+  "why_photo": "Every test happens on screen in front of you: here, 91.6% gold, read as 22K.",
+  "gst_excl": "24K without GST:",
+  "gst_note": "GST-inclusive rate shown above. If you're GST-registered, we pass the tax credit back to you.",
+  "gst_incl": "Rates include GST",
+  "gst_excl_k": "Without GST, {k}K:",
+  "next_title": "What would you like to know first?",
+  "next_cards": [
+   "How is my price worked out?",
+   "What happens on the day?",
+   "What do others say?",
+   "I have a question"
+  ],
+  "calc_title": "What's your gold worth now?",
+  "calc_weight": "Weight (grams)",
+  "calc_weight_ph": "e.g. 10",
+  "calc_karat": "Select purity",
+  "calc_est": "Your estimate",
+  "calc_at": "at ₹{rate}/g for {k}K",
+  "calc_cta": "Get my estimate on WhatsApp",
+  "calc_disclaimer": "This is an estimate. Your final offer comes after the XRF test, in front of you.",
+  "calc_margin": "Already have an offer from another buyer? Check their margin →",
+  "est_chips": [
+   "No obligation",
+   "Weighed to 0.001 g in front of you",
+   "Stones returned to you"
+  ],
+  "soft_t": "Not ready yet? That's okay.",
+  "soft_d": "Get the live rate on WhatsApp every morning, so you know when the time is right.",
+  "soft_cta": "Send me the daily gold rate on WhatsApp",
+  "soft_cta_save": "Save my estimate & get the daily gold rate",
+  "rate_daily": "Get this rate daily on WhatsApp",
+  "xrf_photo": "Photographed",
+  "xrf_gold": "Gold (Au)",
+  "git_title": "Book a free visit",
+  "git_sub": "Share your details and we'll confirm a time on WhatsApp. Discreet visits and women executives on request.",
+  "git_name": "Your name",
+  "git_name_ph": "e.g. Priya S",
+  "git_mobile": "Mobile number",
+  "git_mobile_ph": "10-digit number",
+  "git_pref": "I prefer",
+  "git_doorstep": "Home visit",
+  "git_centre": "Our Kharghar centre",
+  "git_book": "Book a free visit",
+  "git_call": "Call now",
+  "git_consent": "By submitting, you agree to be contacted about your gold sale.",
+  "git_err": "Enter your name and a valid 10-digit mobile number.",
+  "git_done_t": "Request received",
+  "git_done_d": "We've opened WhatsApp with your details. Tap send and we'll confirm your time shortly. On the day, testing and payment take about 15 minutes.",
+  "git_again": "Book another visit",
+  "ty_title": "Thank you! We've received your request.",
+  "ty_sub": "We'll call you within 30 minutes (9am–9pm). Keep your ornaments ready — no need to clean them.",
+  "ty_wa": "WhatsApp us now",
+  "ty_call": "Call 816 987 4545",
+  "ty_back": "← Back to home",
+  "ty_rate": "Live 24K rate",
+  "git_sending": "Sending…",
+  "git_send_err": "We couldn't send your request. Please check your internet connection and try again, or call us.",
+  "git_prefs": "Visit preferences (optional)",
+  "git_p_discreet": "Discreet visit",
+  "git_p_discreet_d": "Plain clothes, no logo on the bag or vehicle.",
+  "git_p_woman": "Woman executive",
+  "git_p_urgent": "Urgent, same day",
+  "git_urgent_note": "Book before 4 pm and we'll visit you today. We'll call you within 30 minutes.",
+  "git_done_thanks": "Thank you for trusting us with something that matters.",
+  "git_done_urgent": "Marked urgent: we'll call you within 30 minutes.",
+  "why_title": "Why people trust Carat Money",
+  "why_intro": "Selling old gold usually means guesswork, hidden cuts and no paperwork. With us, every step is measured, shown to you and written down.",
+  "why_them": "Most local buyers",
+  "why_tag": "Price guarantee",
+  "why_rows": [
+   {
+    "k": "Purity testing",
+    "us": "XRF machine test: no scratching, no melting, and the reading is shown to you.",
+    "them": "Rubbed on a stone, or a reading you never get to see."
+   },
+   {
+    "k": "Weight",
+    "us": "Weighed in front of you, precise to 0.001 g.",
+    "them": "Weight rounded down and stones only guessed."
+   },
+   {
+    "k": "Pricing",
+    "us": "Our live rate, shown on this page.",
+    "them": "Unclear rates that change at the counter."
+   },
+   {
+    "k": "Deductions",
+    "us": "No \"wastage\" cuts.",
+    "them": "Hidden cuts under different names: extra stone weight, melting loss, service charges."
+   },
+   {
+    "k": "Stones",
+    "us": "Stones and non-gold parts removed with care and returned to you.",
+    "them": "Stones often kept by the buyer."
+   },
+   {
+    "k": "Payment",
+    "us": "Instant bank or UPI transfer, plus a free valuation certificate.",
+    "them": "Cash, with no paperwork or invoice."
+   },
+   {
+    "k": "Jewellery accepted",
+    "us": "All gold jewellery: broken, old, hallmarked or not. Purity checked by machine.",
+    "them": "Non-hallmarked or other brands' jewellery turned away."
+   },
+   {
+    "k": "Privacy",
+    "us": "Discreet, unbranded visits on request, and a private consultation room at our centre.",
+    "them": "A busy shop counter, in full view."
+   }
+  ],
+  "proc_title": "How it works: done in 15 minutes",
+  "proc_sub": "Four simple steps, with everything shown to you.",
+  "proc_steps": [
+   {
+    "t": "Book a free home visit, or walk in",
+    "d": "We come to your home at a time that suits you, or visit our Kharghar centre."
+   },
+   {
+    "t": "We test your gold in front of you",
+    "d": "Every piece is photographed for a clear record, then XRF-tested and weighed to 0.001 g."
+   },
+   {
+    "t": "See your final offer before you decide",
+    "d": "Purity, weight and the live rate, all shown to you. No obligation to sell."
+   },
+   {
+    "t": "Get paid instantly",
+    "d": "Bank or UPI transfer the moment you accept, plus a free valuation certificate."
+   }
+  ],
+  "proc_cta": "Get my estimate",
+  "rev_title": "What our customers say",
+  "rev_sub": "What sellers across Mumbai say about us.",
+  "g_rating": "on Google",
+  "rev_google": "Google review",
+  "rev_all": "Read all {n} reviews on Google",
+  "rev_count": "{n} reviews",
+  "rev_more": "Read more",
+  "rev_less": "Show less",
+  "rev_guide": "Local Guide",
+  "rev_orig": "",
+  "prev": "Previous reviews",
+  "next": "Next reviews",
+  "stars": "5 out of 5 stars",
+  "faq_title": "Frequently asked questions",
+  "faq_sub": "Everything to know before you sell your gold.",
+  "faq_panel_title": "Still have questions?",
+  "faq_panel_sub": "Reach us on any of these, all days, 9 am to 9 pm.",
+  "email": "Email",
+  "visit_label": "Visit our centre",
+  "visit_title": "Carat Money, Kharghar",
+  "visit_hours": "All days, 9 am to 9 pm",
+  "visit_dir": "Get directions",
+  "blog_title": "Gold insights",
+  "blog_sub": "Straight answers before you sell your gold.",
+  "blog_all": "View all articles",
+  "blog_read": "Read",
+  "blog_note": "",
+  "app_h": "Carat Money, soon in your pocket.",
+  "app_body": "Track the live gold rate, get an estimate for your jewellery and book a free home visit, all in one app. Launching soon on iOS and Android.",
+  "app_soon": "Coming soon",
+  "app_hint": "Tap either button to get a launch alert on WhatsApp.",
+  "app_chip1": "XRF-tested purity",
+  "app_chip2": "Instant UPI payout",
+  "partner_text": "Earn on every client you refer. We buy their gold. You get commissions.",
+  "partner_cta": "Join our Partner Program →",
+  "f_onpage": "On this page",
+  "f_explore": "Explore",
+  "f_contact": "Contact",
+  "f_live": "Live rate",
+  "f_calc": "Value calculator",
+  "f_why": "Why us",
+  "f_reviews": "Reviews",
+  "f_faqs": "FAQs",
+  "f_visit": "Visit us",
+  "f_sell": "Sell gold",
+  "f_buy": "Buy gold coins",
+  "f_margin": "Margin calculator",
+  "f_blog": "Blog",
+  "f_partner": "Partner Program",
+  "f_rights": "All rights reserved.",
+  "f_legal": "Gold rates shown on this website are indicative and update with the market; the final offer is made after testing your gold in front of you. Use of this website is subject to Carat Money's Terms of Service and Privacy Policy. By submitting your details, you consent to Carat Money contacting you about your enquiry and processing your information for that purpose.",
+  "wa_float": "Chat on WhatsApp"
+ },
+ "hi": {
+  "nav_calc": "वैल्यू कैलकुलेटर",
+  "nav_why": "हम क्यों",
+  "nav_process": "प्रक्रिया",
+  "nav_reviews": "रिव्यू",
+  "nav_faqs": "सवाल-जवाब",
+  "nav_blog": "ब्लॉग",
+  "whatsapp": "WhatsApp",
+  "call": "कॉल करें",
+  "call_short": "कॉल",
+  "menu": "मेन्यू",
+  "partner_link": "पार्टनर प्रोग्राम",
+  "language": "भाषा",
+  "hero_eyebrow": "हम सही दाम पर सोना खरीदते हैं",
+  "hero_h1": [
+   "अपना सोना ",
+   "लाइव",
+   " मार्केट रेट पर बेचें।"
+  ],
+  "hero_points": [
+   "मुफ़्त मूल्यांकन, घर पर या हमारे सेंटर में",
+   "आपके सामने जाँच, 15 मिनट में पेमेंट",
+   "लाइव मार्केट रेट। बेचने की कोई बाध्यता नहीं।"
+  ],
+  "hero_cta_wa": "WhatsApp पर मेरा अनुमान पाएँ",
+  "hero_cta_calc": "अपने सोने की कीमत जानें",
+  "hero_stats": "500+ ग्राहक · ₹10 करोड़+ की खरीद",
+  "hero_pickup": "खारघर सेंटर हर दिन खुला, सुबह 9 से रात 9 बजे तक",
+  "hero_turn": [
+   "पुराना सोना, अब ",
+   "।"
+  ],
+  "hero_uses": [
+   "घर की शादी के लिए",
+   "बच्चों की पढ़ाई के लिए",
+   "नए घर के लिए",
+   "अपने बिज़नेस के लिए",
+   "ज़रूरी इलाज के लिए",
+   "कर्ज़ से मुक्ति के लिए"
+  ],
+  "hero_family": "यह आपको परिवार के कल के लिए सौंपा गया था। आज, यह आपके आज के काम आए।",
+  "hero_photo_alt": "घर पर पत्नी अपने सोने के कंगन प्यार से पति के हाथों में रखती हुई।",
+  "rate_title": "हमारा लाइव रेट",
+  "rate_loading": "लोड हो रहा है…",
+  "rate_updated": "{time} पर अपडेट",
+  "rate_fetching": "लाइव रेट लाया जा रहा है…",
+  "rate_unavailable": "लाइव रेट अभी उपलब्ध नहीं है",
+  "rate_refresh": "हर मिनट अपडेट होता है · GST सहित",
+  "est_live": "लाइव 24K",
+  "est_w": "वज़न",
+  "why_photo": "हर जाँच आपके सामने स्क्रीन पर: यहाँ 91.6% सोना, यानी 22K।",
+  "gst_excl": "GST के बिना 24K:",
+  "gst_note": "ऊपर दिखाया गया रेट GST सहित है। अगर आप GST-रजिस्टर्ड हैं, तो हम टैक्स क्रेडिट आपको वापस देते हैं।",
+  "gst_incl": "रेट में GST शामिल है",
+  "gst_excl_k": "GST के बिना, {k}K:",
+  "next_title": "आप पहले क्या जानना चाहेंगे?",
+  "next_cards": [
+   "मेरी कीमत कैसे तय होती है?",
+   "उस दिन क्या होता है?",
+   "दूसरे लोग क्या कहते हैं?",
+   "मेरा एक सवाल है"
+  ],
+  "calc_title": "आपके सोने की अभी कितनी कीमत है?",
+  "calc_weight": "वज़न (ग्राम)",
+  "calc_weight_ph": "जैसे 10",
+  "calc_karat": "शुद्धता चुनें",
+  "calc_est": "आपका अनुमान",
+  "calc_at": "{k}K के लिए ₹{rate}/ग्राम पर",
+  "calc_cta": "WhatsApp पर मेरा अनुमान पाएँ",
+  "calc_disclaimer": "यह अनुमान है। अंतिम ऑफ़र आपके सामने XRF जाँच के बाद मिलता है।",
+  "calc_margin": "किसी और खरीदार से ऑफ़र मिला है? उनका मार्जिन जाँचें →",
+  "est_chips": [
+   "कोई बाध्यता नहीं",
+   "आपके सामने 0.001 ग्राम तक तौल",
+   "पत्थर आपको वापस"
+  ],
+  "soft_t": "अभी तैयार नहीं हैं? कोई बात नहीं।",
+  "soft_d": "हर सुबह WhatsApp पर लाइव रेट पाएँ, ताकि आपको पता रहे कि सही समय कब है।",
+  "soft_cta": "मुझे WhatsApp पर रोज़ का गोल्ड रेट भेजें",
+  "soft_cta_save": "मेरा अनुमान सेव करें और रोज़ का गोल्ड रेट पाएँ",
+  "rate_daily": "यह रेट रोज़ WhatsApp पर पाएँ",
+  "xrf_photo": "फ़ोटो ली गई",
+  "xrf_gold": "सोना (Au)",
+  "git_title": "मुफ़्त विज़िट बुक करें",
+  "git_sub": "अपनी जानकारी दें, हम WhatsApp पर समय तय करेंगे। अनुरोध पर गोपनीय विज़िट और महिला एग्ज़ीक्यूटिव।",
+  "git_name": "आपका नाम",
+  "git_name_ph": "जैसे प्रिया एस",
+  "git_mobile": "मोबाइल नंबर",
+  "git_mobile_ph": "10 अंकों का नंबर",
+  "git_pref": "मुझे पसंद है",
+  "git_doorstep": "होम विज़िट",
+  "git_centre": "हमारा खारघर सेंटर",
+  "git_book": "मुफ़्त विज़िट बुक करें",
+  "git_call": "अभी कॉल करें",
+  "git_consent": "सबमिट करके, आप अपने सोने की बिक्री के बारे में संपर्क किए जाने के लिए सहमत हैं।",
+  "git_err": "अपना नाम और सही 10 अंकों का मोबाइल नंबर डालें।",
+  "git_done_t": "अनुरोध मिल गया",
+  "git_done_d": "हमने आपकी जानकारी के साथ WhatsApp खोला है। वहाँ भेजें दबाएँ, हम जल्द ही समय पक्का करेंगे। उस दिन जाँच और पेमेंट में लगभग 15 मिनट लगते हैं।",
+  "git_again": "एक और विज़िट बुक करें",
+  "ty_title": "धन्यवाद! हमें आपका अनुरोध मिल गया है।",
+  "ty_sub": "हम 30 मिनट के अंदर आपको कॉल करेंगे (सुबह 9 से रात 9 बजे तक)। अपने गहने तैयार रखें — उन्हें साफ़ करने की ज़रूरत नहीं है।",
+  "ty_wa": "अभी WhatsApp करें",
+  "ty_call": "कॉल करें: 816 987 4545",
+  "ty_back": "← होम पर वापस जाएँ",
+  "ty_rate": "लाइव 24K रेट",
+  "git_sending": "भेजा जा रहा है…",
+  "git_send_err": "आपका अनुरोध नहीं भेजा जा सका। कृपया अपना इंटरनेट जाँचें और फिर से कोशिश करें, या हमें कॉल करें।",
+  "git_prefs": "विज़िट से जुड़ी पसंद (वैकल्पिक)",
+  "git_p_discreet": "गोपनीय विज़िट",
+  "git_p_discreet_d": "सादे कपड़े, बैग या गाड़ी पर कोई लोगो नहीं।",
+  "git_p_woman": "महिला एग्ज़ीक्यूटिव",
+  "git_p_urgent": "अर्जेंट, उसी दिन",
+  "git_urgent_note": "शाम 4 बजे से पहले बुक करें, हम आज ही आएँगे। हम 30 मिनट के अंदर आपको कॉल करेंगे।",
+  "git_done_thanks": "इतनी ख़ास चीज़ के लिए हम पर भरोसा करने के लिए धन्यवाद।",
+  "git_done_urgent": "अर्जेंट के रूप में दर्ज: हम 30 मिनट के अंदर आपको कॉल करेंगे।",
+  "why_title": "लोग Carat Money पर भरोसा क्यों करते हैं",
+  "why_intro": "पुराना सोना बेचने में अक्सर अंदाज़ा, छिपी कटौतियाँ और कोई कागज़ात नहीं होते। हमारे यहाँ हर कदम मापा जाता है, आपको दिखाया जाता है और लिखकर दिया जाता है।",
+  "why_them": "ज़्यादातर स्थानीय खरीदार",
+  "why_tag": "प्राइस गारंटी",
+  "why_rows": [
+   {
+    "k": "शुद्धता जाँच",
+    "us": "XRF टेस्टिंग, बिना नुकसान के, रीडिंग स्क्रीन पर आपको दिखाई जाती है।",
+    "them": "कसौटी पत्थर से जाँच, या ऐसी रीडिंग जो आपको दिखाई ही नहीं जाती।"
+   },
+   {
+    "k": "वज़न",
+    "us": "आपके सामने तौला जाता है, 0.001 ग्राम तक सटीक।",
+    "them": "वज़न नीचे राउंड किया जाता है और पत्थरों का सिर्फ़ अंदाज़ा लगाया जाता है।"
+   },
+   {
+    "k": "कीमत",
+    "us": "लाइव मार्केट से जुड़ा रेट, खुले तौर पर प्रकाशित।",
+    "them": "पुराने या अस्पष्ट रेट, जो काउंटर पर बदल जाते हैं।"
+   },
+   {
+    "k": "कटौतियाँ",
+    "us": "कोई अतिरिक्त \"वेस्टेज\" कटौती नहीं।",
+    "them": "अलग-अलग नामों से छिपी कटौतियाँ: पत्थरों की ज़्यादा कटौती, पिघलाने में नुकसान, सर्विस चार्ज आदि।"
+   },
+   {
+    "k": "पत्थर",
+    "us": "पत्थर और सोने के अलावा बाकी हिस्से सावधानी से निकालकर आपको लौटाए जाते हैं।",
+    "them": "पत्थर अक्सर खरीदार ही रख लेता है।"
+   },
+   {
+    "k": "पेमेंट",
+    "us": "तुरंत बैंक या UPI ट्रांसफ़र + मुफ़्त वैल्यूएशन सर्टिफ़िकेट।",
+    "them": "नकद, कोई कागज़ात नहीं, कोई इनवॉइस नहीं।"
+   },
+   {
+    "k": "स्वीकार्य ज्वेलरी",
+    "us": "हर तरह की ज्वेलरी स्वीकार, टूटी या पुरानी, BIS हॉलमार्क हो या न हो। शुद्धता की वैज्ञानिक जाँच।",
+    "them": "बिना हॉलमार्क या दूसरे ब्रांड की ज्वेलरी लेने से मना।"
+   },
+   {
+    "k": "गोपनीयता",
+    "us": "अनुरोध पर बिना ब्रांडिंग वाली गोपनीय विज़िट, और सेंटर पर निजी परामर्श कक्ष।",
+    "them": "भीड़ भरा दुकान का काउंटर, सबके सामने।"
+   }
+  ],
+  "proc_title": "यह कैसे काम करता है: 15 मिनट में पूरा",
+  "proc_sub": "चार आसान कदम, सब कुछ आपके सामने।",
+  "proc_steps": [
+   {
+    "t": "मुफ़्त होम विज़िट बुक करें, या सेंटर आएँ",
+    "d": "हम आपकी सुविधा के समय आपके घर आते हैं, या आप हमारे खारघर सेंटर आएँ।"
+   },
+   {
+    "t": "हम आपके सामने सोने की जाँच करते हैं",
+    "d": "साफ़ रिकॉर्ड के लिए हर गहने की फ़ोटो, फिर XRF जाँच और 0.001 ग्राम तक तौल।"
+   },
+   {
+    "t": "फ़ैसले से पहले अंतिम ऑफ़र देखें",
+    "d": "शुद्धता, वज़न और लाइव रेट, सब आपके सामने। बेचने की कोई बाध्यता नहीं।"
+   },
+   {
+    "t": "तुरंत पेमेंट पाएँ",
+    "d": "ऑफ़र मानते ही बैंक या UPI ट्रांसफ़र, साथ में मुफ़्त वैल्यूएशन सर्टिफ़िकेट।"
+   }
+  ],
+  "proc_cta": "मेरा अनुमान पाएँ",
+  "rev_title": "हमारे ग्राहक क्या कहते हैं",
+  "rev_sub": "मुंबई के विक्रेता हमारे बारे में क्या कहते हैं।",
+  "g_rating": "Google पर",
+  "rev_google": "Google समीक्षा",
+  "rev_all": "Google पर सभी {n} समीक्षाएँ पढ़ें",
+  "rev_count": "{n} समीक्षाएँ",
+  "rev_more": "और पढ़ें",
+  "rev_less": "कम दिखाएँ",
+  "rev_guide": "Local Guide",
+  "rev_orig": "समीक्षाएँ जैसी लिखी गईं, वैसी ही अंग्रेज़ी में।",
+  "prev": "पिछले रिव्यू",
+  "next": "अगले रिव्यू",
+  "stars": "5 में से 5 स्टार",
+  "faq_title": "अक्सर पूछे जाने वाले सवाल",
+  "faq_sub": "सोना बेचने से पहले जानने लायक हर बात।",
+  "faq_panel_title": "अब भी कोई सवाल है?",
+  "faq_panel_sub": "इनमें से किसी पर भी संपर्क करें, हर दिन सुबह 9 से रात 9 बजे तक।",
+  "email": "ईमेल",
+  "faqs": [
+   {
+    "q": "मेरे सोने की कीमत कैसे तय होती है?",
+    "a": "हम आपका सोना तौलते हैं, XRF मशीन पर उसकी शुद्धता जाँचते हैं, और शुद्ध सोने को इस पेज पर दिखाए गए हमारे लाइव रेट से गुणा करते हैं। फ़ैसले से पहले आप हर आँकड़ा देखते हैं।"
+   },
+   {
+    "q": "क्या जाँच से मेरी ज्वेलरी को नुकसान होगा?",
+    "a": "नहीं। XRF जाँच में न खरोंच लगती है, न कुछ पिघलाया जाता है। आपकी ज्वेलरी जैसी है वैसी ही रहती है।"
+   },
+   {
+    "q": "क्या आप मेरी ज्वेलरी की फ़ोटो लेते हैं?",
+    "a": "हाँ। जाँच से पहले हर गहने की फ़ोटो ली जाती है, ताकि आपने जो सौंपा उसका साफ़ रिकॉर्ड रहे।"
+   },
+   {
+    "q": "क्या आप मुफ़्त होम विज़िट देते हैं?",
+    "a": "हाँ, नवी मुंबई, मुंबई और ठाणे में। हमारा एग्ज़ीक्यूटिव आपकी सुविधा के समय आता है, आपके सामने सोने की जाँच करता है और वहीं अंतिम ऑफ़र देता है।"
+   },
+   {
+    "q": "क्या विज़िट गोपनीय रखी जा सकती है?",
+    "a": "हाँ। बुकिंग के समय \"गोपनीय विज़िट\" चुनें, हमारा एग्ज़ीक्यूटिव सादे कपड़ों में आएगा और बैग या गाड़ी पर कोई लोगो नहीं होगा। हमारे सेंटर पर हर विज़िट निजी परामर्श कक्ष में होती है।"
+   },
+   {
+    "q": "क्या मैं महिला एग्ज़ीक्यूटिव के लिए कह सकती/सकता हूँ?",
+    "a": "हाँ। होम विज़िट बुक करते समय \"महिला एग्ज़ीक्यूटिव\" चुनें। सेंटर आ रहे हैं? बस WhatsApp पर बता दें।"
+   },
+   {
+    "q": "मुझे तुरंत पैसों की ज़रूरत है। क्या आप आज आ सकते हैं?",
+    "a": "हाँ। घर पर विज़िट बुक करते समय \"अर्जेंट, उसी दिन\" चुनें। हम 30 मिनट के अंदर कॉल करते हैं, और शाम 4 बजे से पहले बुक करने पर उसी दिन आपके पास आते हैं।"
+   },
+   {
+    "q": "अगर मैं न बेचूँ तो क्या कोई शुल्क लगता है?",
+    "a": "नहीं। बेचने से पहले सब कुछ मुफ़्त है: होम विज़िट, जाँच और वैल्यूएशन सर्टिफ़िकेट। अंतिम ऑफ़र पसंद आए तभी बेचें।"
+   },
+   {
+    "q": "क्या कोई कटौती होती है?",
+    "a": "सिर्फ़ पत्थरों के वज़न की, जिसे हम मापकर आपको दिखाते हैं। कोई अतिरिक्त \"वेस्टेज\" कटौती या छिपा चार्ज नहीं।"
+   },
+   {
+    "q": "क्या मुझे मेरे पत्थर वापस मिलेंगे?",
+    "a": "हाँ। पत्थर और सोने के अलावा बाकी हिस्से सावधानी से निकालकर आपको लौटाए जाते हैं। आपको सोने का पैसा मिलता है।"
+   },
+   {
+    "q": "अगर मेरी ज्वेलरी टूटी हुई है या उस पर हॉलमार्क नहीं है तो?",
+    "a": "हम हर तरह की सोने की ज्वेलरी लेते हैं, टूटी, पुरानी और बिना हॉलमार्क वाली भी। XRF टेस्टिंग असली शुद्धता बताती है, इसलिए आपको सोने की असली मात्रा का पैसा मिलता है।"
+   },
+   {
+    "q": "मुझे पेमेंट कैसे मिलेगा?",
+    "a": "ऑफ़र मानते ही तुरंत, बैंक ट्रांसफ़र या UPI से। हम कभी नकद भुगतान नहीं करते।"
+   },
+   {
+    "q": "क्या मुझे कोई कागज़ात मिलेंगे?",
+    "a": "हाँ। आपको बिक्री का इनवॉइस और एक मुफ़्त, विस्तृत वैल्यूएशन सर्टिफ़िकेट मिलता है।"
+   },
+   {
+    "q": "इसमें कितना समय लगता है?",
+    "a": "ज़्यादातर विज़िट में लगभग 15 मिनट। जाँच, अंतिम ऑफ़र और पेमेंट सब एक ही बार में।"
+   },
+   {
+    "q": "कौन से दस्तावेज़ चाहिए?",
+    "a": "पहचान की पुष्टि के लिए आपका आधार और PAN।"
+   },
+   {
+    "q": "मेरा सोना लोन के लिए गिरवी है। क्या आप फिर भी खरीदेंगे?",
+    "a": "हाँ। हम बैंक या गोल्ड-लोन कंपनी में गिरवी रखा सोना छुड़ाने में मदद करते हैं और उसे हमारे लाइव रेट पर खरीदते हैं। जानकारी के लिए हमें WhatsApp करें।"
+   },
+   {
+    "q": "Carat Money है या Karat Money?",
+    "a": "यह Carat Money (carat.money) है। अगर आपने Karat Money टाइप किया है, तो आप सही जगह पर हैं: karatmoney.com और karatmoney.in दोनों आपको यहीं लाते हैं।"
+   }
+  ],
+  "visit_label": "हमारे सेंटर आएँ",
+  "visit_title": "Carat Money, खारघर",
+  "visit_hours": "हर दिन, सुबह 9 से रात 9 बजे तक",
+  "visit_dir": "रास्ता देखें",
+  "blog_title": "गोल्ड इनसाइट्स",
+  "blog_sub": "सोना बेचने से पहले सीधे जवाब।",
+  "blog_all": "सभी लेख देखें",
+  "blog_read": "पढ़ें",
+  "blog_note": "लेख अंग्रेज़ी में हैं।",
+  "app_h": "Carat Money, जल्द ही आपकी जेब में।",
+  "app_body": "लाइव गोल्ड रेट देखें, अपनी ज्वेलरी का अनुमान पाएँ और मुफ़्त होम विज़िट बुक करें, सब एक ही ऐप में। जल्द ही iOS और Android पर।",
+  "app_soon": "जल्द आ रहा है",
+  "app_hint": "लॉन्च की सूचना WhatsApp पर पाने के लिए किसी भी बटन पर टैप करें।",
+  "app_chip1": "XRF से जाँची शुद्धता",
+  "app_chip2": "तुरंत UPI पेमेंट",
+  "partner_text": "हर रेफ़र किए गए ग्राहक पर कमाएँ। हम उनका सोना खरीदते हैं, आपको कमीशन मिलता है।",
+  "partner_cta": "हमारे पार्टनर प्रोग्राम से जुड़ें →",
+  "f_onpage": "इस पेज पर",
+  "f_explore": "और देखें",
+  "f_contact": "संपर्क",
+  "f_live": "लाइव रेट",
+  "f_calc": "वैल्यू कैलकुलेटर",
+  "f_why": "हम क्यों",
+  "f_reviews": "रिव्यू",
+  "f_faqs": "सवाल-जवाब",
+  "f_visit": "हमारा सेंटर",
+  "f_sell": "सोना बेचें",
+  "f_buy": "सोने के सिक्के खरीदें",
+  "f_margin": "मार्जिन कैलकुलेटर",
+  "f_blog": "ब्लॉग",
+  "f_partner": "पार्टनर प्रोग्राम",
+  "f_rights": "सर्वाधिकार सुरक्षित।",
+  "f_legal": "इस वेबसाइट पर दिखाए गए सोने के रेट सांकेतिक हैं और बाज़ार के साथ बदलते रहते हैं; अंतिम कीमत आपके सामने सोने की जाँच के बाद तय होती है। इस वेबसाइट का उपयोग Carat Money की सेवा की शर्तों और गोपनीयता नीति के अधीन है। अपनी जानकारी सबमिट करके, आप Carat Money द्वारा आपकी पूछताछ के बारे में संपर्क किए जाने और इसी उद्देश्य से आपकी जानकारी के उपयोग के लिए सहमति देते हैं।",
+  "wa_float": "WhatsApp पर चैट करें"
+ },
+ "mr": {
+  "nav_calc": "मूल्य कॅल्क्युलेटर",
+  "nav_why": "आम्हीच का",
+  "nav_process": "प्रक्रिया",
+  "nav_reviews": "अभिप्राय",
+  "nav_faqs": "प्रश्नोत्तरे",
+  "nav_blog": "ब्लॉग",
+  "whatsapp": "WhatsApp",
+  "call": "कॉल करा",
+  "call_short": "कॉल",
+  "menu": "मेनू",
+  "partner_link": "पार्टनर प्रोग्राम",
+  "language": "भाषा",
+  "hero_eyebrow": "आम्ही योग्य दरात सोने खरेदी करतो",
+  "hero_h1": [
+   "तुमचे सोने ",
+   "लाइव्ह",
+   " बाजारभावाने विका."
+  ],
+  "hero_points": [
+   "मोफत मूल्यांकन, घरी किंवा आमच्या सेंटरमध्ये",
+   "तुमच्यासमोर चाचणी, 15 मिनिटांत पेमेंट",
+   "लाइव्ह बाजारभाव. विकण्याची सक्ती नाही."
+  ],
+  "hero_cta_wa": "WhatsApp वर माझा अंदाज मिळवा",
+  "hero_cta_calc": "तुमच्या सोन्याचे मूल्य जाणून घ्या",
+  "hero_stats": "500+ ग्राहक · ₹10 कोटी+ ची खरेदी",
+  "hero_pickup": "खारघर सेंटर दररोज खुले, सकाळी 9 ते रात्री 9",
+  "hero_turn": [
+   "जुने सोने, आता ",
+   "."
+  ],
+  "hero_uses": [
+   "घरच्या लग्नासाठी",
+   "मुलांच्या शिक्षणासाठी",
+   "नव्या घरासाठी",
+   "स्वतःच्या व्यवसायासाठी",
+   "तातडीच्या उपचारासाठी",
+   "कर्जमुक्तीसाठी"
+  ],
+  "hero_family": "हे तुम्हाला कुटुंबाच्या उद्यासाठी सोपवले होते. आता, ते तुमच्या आजसाठी आहे.",
+  "hero_photo_alt": "घरी पत्नी आपल्या सोन्याच्या बांगड्या प्रेमाने पतीच्या हातात ठेवताना.",
+  "rate_title": "आमचा लाइव्ह दर",
+  "rate_loading": "लोड होत आहे…",
+  "rate_updated": "{time} ला अपडेट",
+  "rate_fetching": "लाइव्ह दर आणत आहोत…",
+  "rate_unavailable": "लाइव्ह दर सध्या उपलब्ध नाही",
+  "rate_refresh": "दर मिनिटाला अपडेट होतो · GST सह",
+  "est_live": "लाइव्ह 24K",
+  "est_w": "वजन",
+  "why_photo": "प्रत्येक चाचणी तुमच्यासमोर स्क्रीनवर: इथे 91.6% सोने, म्हणजे 22K.",
+  "gst_excl": "GST शिवाय 24K:",
+  "gst_note": "वर दाखवलेला दर GST सह आहे. तुम्ही GST-नोंदणीकृत असाल, तर आम्ही कर क्रेडिट तुम्हाला परत देतो.",
+  "gst_incl": "दरात GST समाविष्ट आहे",
+  "gst_excl_k": "GST शिवाय, {k}K:",
+  "next_title": "तुम्हाला आधी काय जाणून घ्यायचे आहे?",
+  "next_cards": [
+   "माझी किंमत कशी ठरते?",
+   "त्या दिवशी काय होते?",
+   "इतर लोक काय म्हणतात?",
+   "माझा एक प्रश्न आहे"
+  ],
+  "calc_title": "तुमच्या सोन्याची आत्ताची किंमत किती?",
+  "calc_weight": "वजन (ग्रॅम)",
+  "calc_weight_ph": "उदा. 10",
+  "calc_karat": "शुद्धता निवडा",
+  "calc_est": "तुमचा अंदाज",
+  "calc_at": "{k}K साठी ₹{rate}/ग्रॅम दराने",
+  "calc_cta": "WhatsApp वर माझा अंदाज मिळवा",
+  "calc_disclaimer": "हा अंदाज आहे. अंतिम ऑफर तुमच्यासमोर XRF चाचणीनंतर मिळते.",
+  "calc_margin": "दुसऱ्या खरेदीदाराकडून ऑफर मिळाली आहे? त्यांचा मार्जिन तपासा →",
+  "est_chips": [
+   "कोणतीही सक्ती नाही",
+   "तुमच्यासमोर 0.001 ग्रॅमपर्यंत वजन",
+   "खडे तुम्हाला परत"
+  ],
+  "soft_t": "अजून तयार नाही? काही हरकत नाही.",
+  "soft_d": "दररोज सकाळी WhatsApp वर लाइव्ह दर मिळवा, म्हणजे योग्य वेळ कधी आहे ते तुम्हाला कळेल.",
+  "soft_cta": "मला WhatsApp वर रोजचा सोन्याचा दर पाठवा",
+  "soft_cta_save": "माझा अंदाज सेव्ह करा आणि रोजचा सोन्याचा दर मिळवा",
+  "rate_daily": "हा दर रोज WhatsApp वर मिळवा",
+  "xrf_photo": "फोटो घेतला",
+  "xrf_gold": "सोने (Au)",
+  "git_title": "मोफत भेट बुक करा",
+  "git_sub": "तुमची माहिती द्या, आम्ही WhatsApp वर वेळ निश्चित करू. विनंतीनुसार गोपनीय भेट आणि महिला एक्झिक्युटिव्ह.",
+  "git_name": "तुमचे नाव",
+  "git_name_ph": "उदा. प्रिया एस",
+  "git_mobile": "मोबाइल नंबर",
+  "git_mobile_ph": "10 अंकी नंबर",
+  "git_pref": "माझी पसंती",
+  "git_doorstep": "घरभेट",
+  "git_centre": "आमचे खारघर सेंटर",
+  "git_book": "मोफत भेट बुक करा",
+  "git_call": "आत्ता कॉल करा",
+  "git_consent": "सबमिट करून, तुमच्या सोने विक्रीबद्दल संपर्क करण्यास तुम्ही संमती देता.",
+  "git_err": "तुमचे नाव आणि योग्य 10 अंकी मोबाइल नंबर टाका.",
+  "git_done_t": "विनंती मिळाली",
+  "git_done_d": "तुमच्या माहितीसह आम्ही WhatsApp उघडले आहे. तिथे पाठवा दाबा, आम्ही लवकरच वेळ निश्चित करू. त्या दिवशी चाचणी आणि पेमेंटला सुमारे 15 मिनिटे लागतात.",
+  "git_again": "आणखी एक भेट बुक करा",
+  "ty_title": "धन्यवाद! तुमची विनंती आम्हाला मिळाली आहे.",
+  "ty_sub": "आम्ही 30 मिनिटांत तुम्हाला कॉल करू (सकाळी 9 ते रात्री 9). तुमचे दागिने तयार ठेवा — ते स्वच्छ करण्याची गरज नाही.",
+  "ty_wa": "आत्ताच WhatsApp करा",
+  "ty_call": "कॉल करा: 816 987 4545",
+  "ty_back": "← मुख्य पानावर परत जा",
+  "ty_rate": "लाइव्ह 24K दर",
+  "git_sending": "पाठवत आहे…",
+  "git_send_err": "तुमची विनंती पाठवता आली नाही. कृपया तुमचे इंटरनेट तपासा आणि पुन्हा प्रयत्न करा, किंवा आम्हाला कॉल करा.",
+  "git_prefs": "भेटीसंबंधी पसंती (ऐच्छिक)",
+  "git_p_discreet": "गोपनीय भेट",
+  "git_p_discreet_d": "साधे कपडे, बॅग किंवा गाडीवर लोगो नाही.",
+  "git_p_woman": "महिला एक्झिक्युटिव्ह",
+  "git_p_urgent": "तातडीचे, त्याच दिवशी",
+  "git_urgent_note": "दुपारी 4 पूर्वी बुक करा, आम्ही आजच येऊ. आम्ही 30 मिनिटांत तुम्हाला कॉल करू.",
+  "git_done_thanks": "एवढ्या मोलाच्या गोष्टीसाठी आमच्यावर विश्वास ठेवल्याबद्दल धन्यवाद.",
+  "git_done_urgent": "तातडीचे म्हणून नोंद: आम्ही 30 मिनिटांत तुम्हाला कॉल करू.",
+  "why_title": "लोक Carat Money वर विश्वास का ठेवतात",
+  "why_intro": "जुने सोने विकताना अनेकदा अंदाज, छुपी कपात आणि कोणतीही कागदपत्रे नसतात. आमच्याकडे प्रत्येक पायरी मोजली जाते, तुम्हाला दाखवली जाते आणि लिहून दिली जाते.",
+  "why_them": "बहुतेक स्थानिक खरेदीदार",
+  "why_tag": "भावाची हमी",
+  "why_rows": [
+   {
+    "k": "शुद्धता चाचणी",
+    "us": "XRF चाचणी, कोणतेही नुकसान न करता, रीडिंग स्क्रीनवर तुम्हाला दाखवले जाते.",
+    "them": "कसोटीच्या दगडावर चाचणी, किंवा तुम्हाला न दाखवलेले रीडिंग."
+   },
+   {
+    "k": "वजन",
+    "us": "तुमच्यासमोर वजन, 0.001 ग्रॅमपर्यंत अचूक.",
+    "them": "वजन कमी करून राउंड केले जाते आणि खड्यांचा फक्त अंदाज घेतला जातो."
+   },
+   {
+    "k": "किंमत",
+    "us": "लाइव्ह बाजाराशी जोडलेला दर, उघडपणे जाहीर.",
+    "them": "जुने किंवा अस्पष्ट दर, जे काउंटरवर बदलतात."
+   },
+   {
+    "k": "कपात",
+    "us": "कोणतीही अतिरिक्त \"वेस्टेज\" कपात नाही.",
+    "them": "वेगवेगळ्या नावांनी छुपी कपात: खड्यांची जास्त कपात, वितळवताना होणारी घट, सर्व्हिस चार्ज इ."
+   },
+   {
+    "k": "खडे",
+    "us": "खडे आणि सोन्याव्यतिरिक्त भाग काळजीपूर्वक काढून तुम्हाला परत दिले जातात.",
+    "them": "खडे बहुतेकदा खरेदीदारच ठेवून घेतो."
+   },
+   {
+    "k": "पेमेंट",
+    "us": "त्वरित बँक किंवा UPI ट्रान्सफर + मोफत मूल्यांकन प्रमाणपत्र.",
+    "them": "रोख, कागदपत्रे नाहीत, इनव्हॉइस नाही."
+   },
+   {
+    "k": "स्वीकारले जाणारे दागिने",
+    "us": "सर्व दागिने स्वीकारले जातात, तुटलेले किंवा जुने, BIS हॉलमार्क असो वा नसो. शुद्धतेची वैज्ञानिक तपासणी.",
+    "them": "हॉलमार्क नसलेले किंवा इतर ब्रँडचे दागिने नाकारले जातात."
+   },
+   {
+    "k": "गोपनीयता",
+    "us": "विनंतीनुसार ब्रँडिंगशिवाय गोपनीय भेट, आणि सेंटरवर खाजगी सल्ला कक्ष.",
+    "them": "गर्दीचा दुकानाचा काउंटर, सर्वांसमोर."
+   }
+  ],
+  "proc_title": "हे कसे चालते: 15 मिनिटांत पूर्ण",
+  "proc_sub": "चार सोप्या पायऱ्या, सर्व काही तुमच्यासमोर.",
+  "proc_steps": [
+   {
+    "t": "मोफत घरभेट बुक करा, किंवा सेंटरला या",
+    "d": "तुमच्या सोयीच्या वेळी आम्ही तुमच्या घरी येतो, किंवा आमच्या खारघर सेंटरला भेट द्या."
+   },
+   {
+    "t": "आम्ही तुमच्यासमोर सोन्याची चाचणी करतो",
+    "d": "स्पष्ट नोंदीसाठी प्रत्येक दागिन्याचा फोटो, मग XRF चाचणी आणि 0.001 ग्रॅमपर्यंत वजन."
+   },
+   {
+    "t": "निर्णयापूर्वी अंतिम ऑफर पाहा",
+    "d": "शुद्धता, वजन आणि लाइव्ह दर, सर्व तुमच्यासमोर. विकण्याची कोणतीही सक्ती नाही."
+   },
+   {
+    "t": "लगेच पेमेंट मिळवा",
+    "d": "ऑफर स्वीकारताच बँक किंवा UPI ट्रान्सफर, सोबत मोफत मूल्यांकन प्रमाणपत्र."
+   }
+  ],
+  "proc_cta": "माझा अंदाज मिळवा",
+  "rev_title": "आमचे ग्राहक काय म्हणतात",
+  "rev_sub": "मुंबईतील विक्रेते आमच्याबद्दल काय म्हणतात.",
+  "g_rating": "Google वर",
+  "rev_google": "Google रिव्ह्यू",
+  "rev_all": "Google वर सर्व {n} रिव्ह्यू वाचा",
+  "rev_count": "{n} रिव्ह्यू",
+  "rev_more": "आणखी वाचा",
+  "rev_less": "कमी दाखवा",
+  "rev_guide": "Local Guide",
+  "rev_orig": "रिव्ह्यू जसे लिहिले तसेच, इंग्रजीत.",
+  "prev": "मागील अभिप्राय",
+  "next": "पुढील अभिप्राय",
+  "stars": "5 पैकी 5 तारे",
+  "faq_title": "नेहमी विचारले जाणारे प्रश्न",
+  "faq_sub": "सोने विकण्यापूर्वी जाणून घ्यायचे सर्व काही.",
+  "faq_panel_title": "अजून काही प्रश्न आहेत?",
+  "faq_panel_sub": "यापैकी कशावरही संपर्क करा, दररोज सकाळी 9 ते रात्री 9.",
+  "email": "ईमेल",
+  "faqs": [
+   {
+    "q": "माझ्या सोन्याची किंमत कशी ठरते?",
+    "a": "आम्ही तुमचे सोने तोलतो, XRF मशीनवर त्याची शुद्धता तपासतो आणि शुद्ध सोन्याला या पेजवरील आमच्या लाइव्ह दराने गुणतो. निर्णयापूर्वी तुम्ही प्रत्येक आकडा पाहता."
+   },
+   {
+    "q": "चाचणीमुळे माझ्या दागिन्यांचे नुकसान होईल का?",
+    "a": "नाही. XRF चाचणीत ना ओरखडा येतो, ना काही वितळवले जाते. तुमचे दागिने जसे आहेत तसेच राहतात."
+   },
+   {
+    "q": "तुम्ही माझ्या दागिन्यांचे फोटो घेता का?",
+    "a": "हो. चाचणीपूर्वी प्रत्येक दागिन्याचा फोटो घेतला जातो, म्हणजे तुम्ही काय सुपूर्द केले याची स्पष्ट नोंद राहते."
+   },
+   {
+    "q": "तुम्ही मोफत घरभेट देता का?",
+    "a": "हो, नवी मुंबई, मुंबई आणि ठाणे येथे. आमचा एक्झिक्युटिव्ह तुमच्या सोयीच्या वेळी येतो, तुमच्यासमोर सोन्याची चाचणी करतो आणि तिथेच अंतिम ऑफर देतो."
+   },
+   {
+    "q": "भेट गोपनीय ठेवता येईल का?",
+    "a": "हो. बुकिंग करताना \"गोपनीय भेट\" निवडा; आमचा एक्झिक्युटिव्ह साध्या कपड्यांत येईल आणि बॅग किंवा गाडीवर लोगो नसेल. आमच्या सेंटरवर प्रत्येक भेट खाजगी सल्ला कक्षात होते."
+   },
+   {
+    "q": "मला महिला एक्झिक्युटिव्ह मिळू शकेल का?",
+    "a": "हो. घरभेट बुक करताना \"महिला एक्झिक्युटिव्ह\" निवडा. सेंटरला येत आहात? फक्त WhatsApp वर सांगा."
+   },
+   {
+    "q": "मला तातडीने पैशांची गरज आहे. तुम्ही आज येऊ शकता का?",
+    "a": "हो. घरी भेट बुक करताना \"तातडीचे, त्याच दिवशी\" निवडा. आम्ही 30 मिनिटांत कॉल करतो, आणि दुपारी 4 पूर्वी बुक केल्यास त्याच दिवशी येतो."
+   },
+   {
+    "q": "मी विकले नाही तर काही शुल्क लागते का?",
+    "a": "नाही. विकण्यापूर्वी सर्व काही मोफत आहे: घरभेट, चाचणी आणि मूल्यांकन प्रमाणपत्र. अंतिम ऑफर पसंत पडली तरच विका."
+   },
+   {
+    "q": "काही कपात होते का?",
+    "a": "फक्त खड्यांच्या वजनाची, जे आम्ही मोजून तुम्हाला दाखवतो. कोणतीही अतिरिक्त \"वेस्टेज\" कपात किंवा छुपे शुल्क नाही."
+   },
+   {
+    "q": "मला माझे खडे परत मिळतील का?",
+    "a": "हो. खडे आणि सोन्याव्यतिरिक्त भाग काळजीपूर्वक काढून तुम्हाला परत दिले जातात. तुम्हाला सोन्याचे पैसे मिळतात."
+   },
+   {
+    "q": "माझे दागिने तुटलेले असतील किंवा हॉलमार्क नसेल तर?",
+    "a": "तुटलेले, जुने आणि हॉलमार्क नसलेले दागिनेही धरून आम्ही सर्व सोन्याचे दागिने स्वीकारतो. XRF चाचणी खरी शुद्धता सांगते, त्यामुळे तुम्हाला प्रत्यक्ष सोन्याच्या प्रमाणाचे पैसे मिळतात."
+   },
+   {
+    "q": "मला पेमेंट कसे मिळेल?",
+    "a": "ऑफर स्वीकारताच लगेच, बँक ट्रान्सफर किंवा UPI ने. आम्ही कधीही रोख पैसे देत नाही."
+   },
+   {
+    "q": "मला काही कागदपत्रे मिळतील का?",
+    "a": "हो. तुम्हाला विक्रीचे इनव्हॉइस आणि मोफत, सविस्तर मूल्यांकन प्रमाणपत्र मिळते."
+   },
+   {
+    "q": "याला किती वेळ लागतो?",
+    "a": "बहुतेक भेटींमध्ये सुमारे 15 मिनिटे. चाचणी, अंतिम ऑफर आणि पेमेंट सर्व एकाच वेळी."
+   },
+   {
+    "q": "कोणती कागदपत्रे लागतात?",
+    "a": "ओळख पटवण्यासाठी तुमचे आधार आणि PAN."
+   },
+   {
+    "q": "माझे सोने कर्जासाठी गहाण आहे. तरीही तुम्ही ते घ्याल का?",
+    "a": "हो. बँक किंवा गोल्ड-लोन कंपनीकडे गहाण असलेले सोने सोडवायला आम्ही मदत करतो आणि ते आमच्या लाइव्ह दराने विकत घेतो. माहितीसाठी आम्हाला WhatsApp करा."
+   },
+   {
+    "q": "Carat Money की Karat Money?",
+    "a": "हे Carat Money (carat.money) आहे. तुम्ही Karat Money टाइप केले असेल, तरी तुम्ही योग्य ठिकाणी आहात: karatmoney.com आणि karatmoney.in दोन्ही तुम्हाला इथेच आणतात."
+   }
+  ],
+  "visit_label": "आमच्या सेंटरला भेट द्या",
+  "visit_title": "Carat Money, खारघर",
+  "visit_hours": "दररोज, सकाळी 9 ते रात्री 9",
+  "visit_dir": "मार्ग पहा",
+  "blog_title": "गोल्ड इनसाइट्स",
+  "blog_sub": "सोने विकण्यापूर्वी थेट उत्तरे.",
+  "blog_all": "सर्व लेख पहा",
+  "blog_read": "वाचा",
+  "blog_note": "लेख इंग्रजीत आहेत.",
+  "app_h": "Carat Money, लवकरच तुमच्या खिशात.",
+  "app_body": "लाइव्ह सोन्याचा दर पाहा, तुमच्या दागिन्यांचा अंदाज मिळवा आणि मोफत घरभेट बुक करा, सर्व एकाच ॲपमध्ये. लवकरच iOS आणि Android वर.",
+  "app_soon": "लवकरच येत आहे",
+  "app_hint": "लॉन्चची सूचना WhatsApp वर मिळवण्यासाठी कोणत्याही बटणावर टॅप करा.",
+  "app_chip1": "XRF ने तपासलेली शुद्धता",
+  "app_chip2": "त्वरित UPI पेमेंट",
+  "partner_text": "तुम्ही रेफर केलेल्या प्रत्येक ग्राहकामागे कमवा. आम्ही त्यांचे सोने खरेदी करतो, तुम्हाला कमिशन मिळते.",
+  "partner_cta": "आमच्या पार्टनर प्रोग्राममध्ये सामील व्हा →",
+  "f_onpage": "या पानावर",
+  "f_explore": "अधिक पहा",
+  "f_contact": "संपर्क",
+  "f_live": "लाइव्ह दर",
+  "f_calc": "मूल्य कॅल्क्युलेटर",
+  "f_why": "आम्हीच का",
+  "f_reviews": "अभिप्राय",
+  "f_faqs": "प्रश्नोत्तरे",
+  "f_visit": "आमचे सेंटर",
+  "f_sell": "सोने विका",
+  "f_buy": "सोन्याची नाणी खरेदी करा",
+  "f_margin": "मार्जिन कॅल्क्युलेटर",
+  "f_blog": "ब्लॉग",
+  "f_partner": "पार्टनर प्रोग्राम",
+  "f_rights": "सर्व हक्क राखीव.",
+  "f_legal": "या वेबसाइटवर दाखवलेले सोन्याचे दर सूचक आहेत आणि बाजारानुसार बदलतात; अंतिम किंमत तुमच्यासमोर सोन्याची चाचणी केल्यानंतर निश्चित होते. या वेबसाइटचा वापर Carat Money च्या सेवा अटी आणि गोपनीयता धोरणाच्या अधीन आहे. तुमची माहिती सबमिट करून, तुमच्या चौकशीबद्दल Carat Money ने तुमच्याशी संपर्क साधण्यास आणि त्याच उद्देशासाठी तुमची माहिती वापरण्यास तुम्ही संमती देता.",
+  "wa_float": "WhatsApp वर चॅट करा"
+ },
+ "kn": {
+  "nav_calc": "ಮೌಲ್ಯ ಕ್ಯಾಲ್ಕುಲೇಟರ್",
+  "nav_why": "ನಾವೇ ಏಕೆ",
+  "nav_process": "ಪ್ರಕ್ರಿಯೆ",
+  "nav_reviews": "ವಿಮರ್ಶೆಗಳು",
+  "nav_faqs": "ಪ್ರಶ್ನೋತ್ತರ",
+  "nav_blog": "ಬ್ಲಾಗ್",
+  "whatsapp": "WhatsApp",
+  "call": "ಕರೆ ಮಾಡಿ",
+  "call_short": "ಕರೆ",
+  "menu": "ಮೆನು",
+  "partner_link": "ಪಾರ್ಟ್ನರ್ ಪ್ರೋಗ್ರಾಂ",
+  "language": "ಭಾಷೆ",
+  "hero_eyebrow": "ನ್ಯಾಯಯುತ ಬೆಲೆಗೆ ನಾವು ಚಿನ್ನ ಖರೀದಿಸುತ್ತೇವೆ",
+  "hero_h1": [
+   "ನಿಮ್ಮ ಚಿನ್ನವನ್ನು ",
+   "ಲೈವ್",
+   " ಮಾರುಕಟ್ಟೆ ದರದಲ್ಲಿ ಮಾರಾಟ ಮಾಡಿ."
+  ],
+  "hero_points": [
+   "ಉಚಿತ ಮೌಲ್ಯಮಾಪನ, ಮನೆಯಲ್ಲೇ ಅಥವಾ ನಮ್ಮ ಕೇಂದ್ರದಲ್ಲಿ",
+   "ನಿಮ್ಮ ಮುಂದೆಯೇ ಪರೀಕ್ಷೆ, 15 ನಿಮಿಷಗಳಲ್ಲಿ ಪಾವತಿ",
+   "ಲೈವ್ ಮಾರುಕಟ್ಟೆ ದರ. ಮಾರುವ ಒತ್ತಾಯವಿಲ್ಲ."
+  ],
+  "hero_cta_wa": "WhatsApp ನಲ್ಲಿ ನನ್ನ ಅಂದಾಜು ಪಡೆಯಿರಿ",
+  "hero_cta_calc": "ನಿಮ್ಮ ಚಿನ್ನದ ಮೌಲ್ಯ ತಿಳಿಯಿರಿ",
+  "hero_stats": "500+ ಗ್ರಾಹಕರು · ₹10 ಕೋಟಿ+ ಖರೀದಿ",
+  "hero_pickup": "ಖಾರ್‌ಘರ್ ಕೇಂದ್ರ ಪ್ರತಿದಿನ ತೆರೆದಿರುತ್ತದೆ, ಬೆಳಿಗ್ಗೆ 9 ರಿಂದ ರಾತ್ರಿ 9",
+  "hero_turn": [
+   "ಹಳೆಯ ಚಿನ್ನ, ಈಗ ",
+   "."
+  ],
+  "hero_uses": [
+   "ಮನೆಯ ಮದುವೆಗೆ",
+   "ಮಕ್ಕಳ ವಿದ್ಯಾಭ್ಯಾಸಕ್ಕೆ",
+   "ಹೊಸ ಮನೆಗೆ",
+   "ಸ್ವಂತ ವ್ಯಾಪಾರಕ್ಕೆ",
+   "ತುರ್ತು ಚಿಕಿತ್ಸೆಗೆ",
+   "ಸಾಲದಿಂದ ಮುಕ್ತಿಗೆ"
+  ],
+  "hero_family": "ಇದನ್ನು ನಿಮ್ಮ ಕುಟುಂಬದ ನಾಳೆಗಾಗಿ ನಿಮಗೆ ಒಪ್ಪಿಸಲಾಗಿತ್ತು. ಈಗ, ಇದು ನಿಮ್ಮ ಇಂದಿಗಾಗಿ.",
+  "hero_photo_alt": "ಮನೆಯಲ್ಲಿ ಪತ್ನಿ ತನ್ನ ಚಿನ್ನದ ಬಳೆಗಳನ್ನು ಪ್ರೀತಿಯಿಂದ ಪತಿಯ ಕೈಗೆ ಇಡುತ್ತಿರುವುದು.",
+  "rate_title": "ನಮ್ಮ ಲೈವ್ ದರ",
+  "rate_loading": "ಲೋಡ್ ಆಗುತ್ತಿದೆ…",
+  "rate_updated": "{time} ಕ್ಕೆ ಅಪ್‌ಡೇಟ್",
+  "rate_fetching": "ಲೈವ್ ದರ ಪಡೆಯಲಾಗುತ್ತಿದೆ…",
+  "rate_unavailable": "ಲೈವ್ ದರ ತಾತ್ಕಾಲಿಕವಾಗಿ ಲಭ್ಯವಿಲ್ಲ",
+  "rate_refresh": "ಪ್ರತಿ ನಿಮಿಷ ಅಪ್‌ಡೇಟ್ ಆಗುತ್ತದೆ · GST ಸಹಿತ",
+  "est_live": "ಲೈವ್ 24K",
+  "est_w": "ತೂಕ",
+  "why_photo": "ಪ್ರತಿ ಪರೀಕ್ಷೆಯೂ ನಿಮ್ಮ ಮುಂದೆಯೇ ಪರದೆಯ ಮೇಲೆ: ಇಲ್ಲಿ 91.6% ಚಿನ್ನ, ಅಂದರೆ 22K.",
+  "gst_excl": "GST ಇಲ್ಲದೆ 24K:",
+  "gst_note": "ಮೇಲೆ ತೋರಿಸಿರುವ ದರ GST ಸಹಿತ. ನೀವು GST ನೋಂದಾಯಿತರಾಗಿದ್ದರೆ, ತೆರಿಗೆ ಕ್ರೆಡಿಟ್ ಅನ್ನು ನಿಮಗೆ ಹಿಂತಿರುಗಿಸುತ್ತೇವೆ.",
+  "gst_incl": "ದರಗಳಲ್ಲಿ GST ಸೇರಿದೆ",
+  "gst_excl_k": "GST ಇಲ್ಲದೆ, {k}K:",
+  "next_title": "ನೀವು ಮೊದಲು ಏನು ತಿಳಿಯಲು ಬಯಸುತ್ತೀರಿ?",
+  "next_cards": [
+   "ನನ್ನ ಬೆಲೆ ಹೇಗೆ ಲೆಕ್ಕವಾಗುತ್ತದೆ?",
+   "ಆ ದಿನ ಏನಾಗುತ್ತದೆ?",
+   "ಇತರರು ಏನು ಹೇಳುತ್ತಾರೆ?",
+   "ನನಗೊಂದು ಪ್ರಶ್ನೆ ಇದೆ"
+  ],
+  "calc_title": "ನಿಮ್ಮ ಚಿನ್ನದ ಈಗಿನ ಮೌಲ್ಯ ಎಷ್ಟು?",
+  "calc_weight": "ತೂಕ (ಗ್ರಾಂ)",
+  "calc_weight_ph": "ಉದಾ. 10",
+  "calc_karat": "ಶುದ್ಧತೆ ಆಯ್ಕೆಮಾಡಿ",
+  "calc_est": "ನಿಮ್ಮ ಅಂದಾಜು",
+  "calc_at": "{k}K ಗೆ ₹{rate}/ಗ್ರಾಂ ದರದಲ್ಲಿ",
+  "calc_cta": "WhatsApp ನಲ್ಲಿ ನನ್ನ ಅಂದಾಜು ಪಡೆಯಿರಿ",
+  "calc_disclaimer": "ಇದು ಅಂದಾಜು. ಅಂತಿಮ ಆಫರ್ ನಿಮ್ಮ ಮುಂದೆಯೇ XRF ಪರೀಕ್ಷೆಯ ನಂತರ ಸಿಗುತ್ತದೆ.",
+  "calc_margin": "ಬೇರೆ ಖರೀದಿದಾರರಿಂದ ಆಫರ್ ಸಿಕ್ಕಿದೆಯೇ? ಅವರ ಮಾರ್ಜಿನ್ ಪರಿಶೀಲಿಸಿ →",
+  "est_chips": [
+   "ಯಾವುದೇ ಒತ್ತಾಯವಿಲ್ಲ",
+   "ನಿಮ್ಮ ಮುಂದೆಯೇ 0.001 ಗ್ರಾಂವರೆಗೆ ತೂಕ",
+   "ಕಲ್ಲುಗಳು ನಿಮಗೆ ವಾಪಸ್"
+  ],
+  "soft_t": "ಇನ್ನೂ ಸಿದ್ಧವಿಲ್ಲವೇ? ಪರವಾಗಿಲ್ಲ.",
+  "soft_d": "ಪ್ರತಿದಿನ ಬೆಳಿಗ್ಗೆ WhatsApp ನಲ್ಲಿ ಲೈವ್ ದರ ಪಡೆಯಿರಿ, ಸರಿಯಾದ ಸಮಯ ಯಾವಾಗ ಎಂದು ತಿಳಿಯಲು.",
+  "soft_cta": "ನನಗೆ WhatsApp ನಲ್ಲಿ ದಿನದ ಚಿನ್ನದ ದರ ಕಳುಹಿಸಿ",
+  "soft_cta_save": "ನನ್ನ ಅಂದಾಜು ಉಳಿಸಿ, ದಿನದ ಚಿನ್ನದ ದರ ಪಡೆಯಿರಿ",
+  "rate_daily": "ಈ ದರವನ್ನು ಪ್ರತಿದಿನ WhatsApp ನಲ್ಲಿ ಪಡೆಯಿರಿ",
+  "xrf_photo": "ಫೋಟೋ ತೆಗೆಯಲಾಗಿದೆ",
+  "xrf_gold": "ಚಿನ್ನ (Au)",
+  "git_title": "ಉಚಿತ ಭೇಟಿ ಬುಕ್ ಮಾಡಿ",
+  "git_sub": "ನಿಮ್ಮ ವಿವರಗಳನ್ನು ನೀಡಿ, ನಾವು WhatsApp ನಲ್ಲಿ ಸಮಯವನ್ನು ದೃಢಪಡಿಸುತ್ತೇವೆ. ವಿನಂತಿಯ ಮೇರೆಗೆ ಗೌಪ್ಯ ಭೇಟಿ ಮತ್ತು ಮಹಿಳಾ ಎಕ್ಸಿಕ್ಯೂಟಿವ್.",
+  "git_name": "ನಿಮ್ಮ ಹೆಸರು",
+  "git_name_ph": "ಉದಾ. ಪ್ರಿಯಾ ಎಸ್",
+  "git_mobile": "ಮೊಬೈಲ್ ಸಂಖ್ಯೆ",
+  "git_mobile_ph": "10 ಅಂಕಿಯ ಸಂಖ್ಯೆ",
+  "git_pref": "ನನ್ನ ಆಯ್ಕೆ",
+  "git_doorstep": "ಮನೆ ಭೇಟಿ",
+  "git_centre": "ನಮ್ಮ ಖಾರ್‌ಘರ್ ಕೇಂದ್ರ",
+  "git_book": "ಉಚಿತ ಭೇಟಿ ಬುಕ್ ಮಾಡಿ",
+  "git_call": "ಈಗ ಕರೆ ಮಾಡಿ",
+  "git_consent": "ಸಲ್ಲಿಸುವ ಮೂಲಕ, ನಿಮ್ಮ ಚಿನ್ನ ಮಾರಾಟದ ಕುರಿತು ನಿಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಲು ನೀವು ಒಪ್ಪುತ್ತೀರಿ.",
+  "git_err": "ನಿಮ್ಮ ಹೆಸರು ಮತ್ತು ಸರಿಯಾದ 10 ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ.",
+  "git_done_t": "ವಿನಂತಿ ಸ್ವೀಕರಿಸಲಾಗಿದೆ",
+  "git_done_d": "ನಿಮ್ಮ ವಿವರಗಳೊಂದಿಗೆ WhatsApp ತೆರೆಯಲಾಗಿದೆ. ಅಲ್ಲಿ ಕಳುಹಿಸಿ ಒತ್ತಿ, ನಾವು ಶೀಘ್ರದಲ್ಲೇ ಸಮಯ ದೃಢಪಡಿಸುತ್ತೇವೆ. ಆ ದಿನ ಪರೀಕ್ಷೆ ಮತ್ತು ಪಾವತಿಗೆ ಸುಮಾರು 15 ನಿಮಿಷ ಸಾಕು.",
+  "git_again": "ಇನ್ನೊಂದು ಭೇಟಿ ಬುಕ್ ಮಾಡಿ",
+  "ty_title": "ಧನ್ಯವಾದಗಳು! ನಿಮ್ಮ ವಿನಂತಿ ನಮಗೆ ತಲುಪಿದೆ.",
+  "ty_sub": "30 ನಿಮಿಷಗಳೊಳಗೆ ನಿಮಗೆ ಕರೆ ಮಾಡುತ್ತೇವೆ (ಬೆಳಿಗ್ಗೆ 9 ರಿಂದ ರಾತ್ರಿ 9). ನಿಮ್ಮ ಆಭರಣಗಳನ್ನು ಸಿದ್ಧವಾಗಿಡಿ — ಅವುಗಳನ್ನು ಸ್ವಚ್ಛಗೊಳಿಸುವ ಅಗತ್ಯವಿಲ್ಲ.",
+  "ty_wa": "ಈಗಲೇ WhatsApp ಮಾಡಿ",
+  "ty_call": "ಕರೆ ಮಾಡಿ: 816 987 4545",
+  "ty_back": "← ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ",
+  "ty_rate": "ಲೈವ್ 24K ದರ",
+  "git_sending": "ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ…",
+  "git_send_err": "ನಿಮ್ಮ ವಿನಂತಿಯನ್ನು ಕಳುಹಿಸಲು ಆಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ, ಅಥವಾ ನಮಗೆ ಕರೆ ಮಾಡಿ.",
+  "git_prefs": "ಭೇಟಿಯ ಆದ್ಯತೆಗಳು (ಐಚ್ಛಿಕ)",
+  "git_p_discreet": "ಗೌಪ್ಯ ಭೇಟಿ",
+  "git_p_discreet_d": "ಸಾಮಾನ್ಯ ಉಡುಪು, ಬ್ಯಾಗ್ ಅಥವಾ ವಾಹನದ ಮೇಲೆ ಲೋಗೋ ಇಲ್ಲ.",
+  "git_p_woman": "ಮಹಿಳಾ ಎಕ್ಸಿಕ್ಯೂಟಿವ್",
+  "git_p_urgent": "ತುರ್ತು, ಅದೇ ದಿನ",
+  "git_urgent_note": "ಸಂಜೆ 4 ಗಂಟೆಯೊಳಗೆ ಬುಕ್ ಮಾಡಿದರೆ ಇಂದೇ ಬರುತ್ತೇವೆ. 30 ನಿಮಿಷಗಳೊಳಗೆ ನಿಮಗೆ ಕರೆ ಮಾಡುತ್ತೇವೆ.",
+  "git_done_thanks": "ಇಷ್ಟು ಅಮೂಲ್ಯವಾದುದಕ್ಕೆ ನಮ್ಮನ್ನು ನಂಬಿದ್ದಕ್ಕಾಗಿ ಧನ್ಯವಾದಗಳು.",
+  "git_done_urgent": "ತುರ್ತು ಎಂದು ದಾಖಲಿಸಲಾಗಿದೆ: 30 ನಿಮಿಷಗಳೊಳಗೆ ನಿಮಗೆ ಕರೆ ಮಾಡುತ್ತೇವೆ.",
+  "why_title": "ಜನರು Carat Money ಅನ್ನು ಏಕೆ ನಂಬುತ್ತಾರೆ",
+  "why_intro": "ಹಳೆಯ ಚಿನ್ನ ಮಾರುವಾಗ ಸಾಮಾನ್ಯವಾಗಿ ಅಂದಾಜು, ಗುಪ್ತ ಕಡಿತಗಳು ಮತ್ತು ಯಾವುದೇ ದಾಖಲೆ ಇರುವುದಿಲ್ಲ. ನಮ್ಮಲ್ಲಿ ಪ್ರತಿ ಹಂತವನ್ನೂ ಅಳೆದು, ನಿಮಗೆ ತೋರಿಸಿ, ಬರೆದು ಕೊಡಲಾಗುತ್ತದೆ.",
+  "why_them": "ಹೆಚ್ಚಿನ ಸ್ಥಳೀಯ ಖರೀದಿದಾರರು",
+  "why_tag": "ಬೆಲೆ ಗ್ಯಾರಂಟಿ",
+  "why_rows": [
+   {
+    "k": "ಶುದ್ಧತೆ ಪರೀಕ್ಷೆ",
+    "us": "XRF ಪರೀಕ್ಷೆ, ಯಾವುದೇ ಹಾನಿಯಿಲ್ಲದೆ, ರೀಡಿಂಗ್ ಅನ್ನು ಪರದೆಯ ಮೇಲೆ ನಿಮಗೆ ತೋರಿಸಲಾಗುತ್ತದೆ.",
+    "them": "ಒರೆಗಲ್ಲಿನ ಪರೀಕ್ಷೆ, ಅಥವಾ ನಿಮಗೆ ತೋರಿಸದ ರೀಡಿಂಗ್."
+   },
+   {
+    "k": "ತೂಕ",
+    "us": "ನಿಮ್ಮ ಮುಂದೆಯೇ ತೂಕ, 0.001 ಗ್ರಾಂವರೆಗೆ ನಿಖರ.",
+    "them": "ತೂಕವನ್ನು ಕಡಿಮೆಗೆ ರೌಂಡ್ ಮಾಡಲಾಗುತ್ತದೆ, ಕಲ್ಲುಗಳ ತೂಕವನ್ನು ಕೇವಲ ಅಂದಾಜಿಸಲಾಗುತ್ತದೆ."
+   },
+   {
+    "k": "ಬೆಲೆ ನಿಗದಿ",
+    "us": "ಲೈವ್ ಮಾರುಕಟ್ಟೆಗೆ ಜೋಡಿಸಿದ ದರ, ಬಹಿರಂಗವಾಗಿ ಪ್ರಕಟಿತ.",
+    "them": "ಹಳೆಯ ಅಥವಾ ಅಸ್ಪಷ್ಟ ದರಗಳು, ಕೌಂಟರ್‌ನಲ್ಲಿ ಬದಲಾಗುತ್ತವೆ."
+   },
+   {
+    "k": "ಕಡಿತಗಳು",
+    "us": "ಯಾವುದೇ ಹೆಚ್ಚುವರಿ \"ವೇಸ್ಟೇಜ್\" ಕಡಿತವಿಲ್ಲ.",
+    "them": "ಬೇರೆ ಬೇರೆ ಹೆಸರಿನಲ್ಲಿ ಮರೆಮಾಚಿದ ಕಡಿತಗಳು: ಕಲ್ಲುಗಳ ಅತಿಯಾದ ಕಡಿತ, ಕರಗಿಸುವಾಗಿನ ನಷ್ಟ, ಸೇವಾ ಶುಲ್ಕ ಇತ್ಯಾದಿ."
+   },
+   {
+    "k": "ಕಲ್ಲುಗಳು",
+    "us": "ಕಲ್ಲುಗಳು ಮತ್ತು ಚಿನ್ನವಲ್ಲದ ಭಾಗಗಳನ್ನು ಜಾಗರೂಕತೆಯಿಂದ ತೆಗೆದು ನಿಮಗೆ ಹಿಂತಿರುಗಿಸಲಾಗುತ್ತದೆ.",
+    "them": "ಕಲ್ಲುಗಳನ್ನು ಹೆಚ್ಚಾಗಿ ಖರೀದಿದಾರರೇ ಇಟ್ಟುಕೊಳ್ಳುತ್ತಾರೆ."
+   },
+   {
+    "k": "ಪಾವತಿ",
+    "us": "ತಕ್ಷಣ ಬ್ಯಾಂಕ್ ಅಥವಾ UPI ವರ್ಗಾವಣೆ + ಉಚಿತ ಮೌಲ್ಯಮಾಪನ ಪ್ರಮಾಣಪತ್ರ.",
+    "them": "ನಗದು, ಯಾವುದೇ ದಾಖಲೆಗಳಿಲ್ಲ, ಇನ್‌ವಾಯ್ಸ್ ಇಲ್ಲ."
+   },
+   {
+    "k": "ಸ್ವೀಕರಿಸುವ ಆಭರಣಗಳು",
+    "us": "ಎಲ್ಲಾ ಆಭರಣಗಳೂ ಸ್ವೀಕಾರ, ಮುರಿದ ಅಥವಾ ಹಳೆಯ, BIS ಹಾಲ್‌ಮಾರ್ಕ್ ಇರಲಿ ಇಲ್ಲದಿರಲಿ. ಶುದ್ಧತೆಯ ವೈಜ್ಞಾನಿಕ ಪರಿಶೀಲನೆ.",
+    "them": "ಹಾಲ್‌ಮಾರ್ಕ್ ಇಲ್ಲದ ಅಥವಾ ಬೇರೆ ಬ್ರ್ಯಾಂಡ್‌ನ ಆಭರಣಗಳನ್ನು ತಿರಸ್ಕರಿಸುತ್ತಾರೆ."
+   },
+   {
+    "k": "ಗೌಪ್ಯತೆ",
+    "us": "ವಿನಂತಿಯ ಮೇರೆಗೆ ಬ್ರ್ಯಾಂಡಿಂಗ್ ಇಲ್ಲದ ಗೌಪ್ಯ ಭೇಟಿ, ಮತ್ತು ಕೇಂದ್ರದಲ್ಲಿ ಖಾಸಗಿ ಸಮಾಲೋಚನಾ ಕೊಠಡಿ.",
+    "them": "ಜನಸಂದಣಿಯ ಅಂಗಡಿ ಕೌಂಟರ್, ಎಲ್ಲರ ಮುಂದೆ."
+   }
+  ],
+  "proc_title": "ಇದು ಹೇಗೆ ನಡೆಯುತ್ತದೆ: 15 ನಿಮಿಷಗಳಲ್ಲಿ ಮುಗಿಯುತ್ತದೆ",
+  "proc_sub": "ನಾಲ್ಕು ಸರಳ ಹಂತಗಳು, ಎಲ್ಲವೂ ನಿಮ್ಮ ಮುಂದೆ.",
+  "proc_steps": [
+   {
+    "t": "ಉಚಿತ ಮನೆ ಭೇಟಿ ಬುಕ್ ಮಾಡಿ, ಅಥವಾ ಕೇಂದ್ರಕ್ಕೆ ಬನ್ನಿ",
+    "d": "ನಿಮಗೆ ಅನುಕೂಲವಾದ ಸಮಯಕ್ಕೆ ನಾವು ನಿಮ್ಮ ಮನೆಗೆ ಬರುತ್ತೇವೆ, ಅಥವಾ ನಮ್ಮ ಖಾರ್‌ಘರ್ ಕೇಂದ್ರಕ್ಕೆ ಬನ್ನಿ."
+   },
+   {
+    "t": "ನಿಮ್ಮ ಮುಂದೆಯೇ ಚಿನ್ನ ಪರೀಕ್ಷಿಸುತ್ತೇವೆ",
+    "d": "ಸ್ಪಷ್ಟ ದಾಖಲೆಗಾಗಿ ಪ್ರತಿ ಆಭರಣದ ಫೋಟೋ, ನಂತರ XRF ಪರೀಕ್ಷೆ ಮತ್ತು 0.001 ಗ್ರಾಂವರೆಗೆ ತೂಕ."
+   },
+   {
+    "t": "ನಿರ್ಧರಿಸುವ ಮೊದಲು ಅಂತಿಮ ಆಫರ್ ನೋಡಿ",
+    "d": "ಶುದ್ಧತೆ, ತೂಕ ಮತ್ತು ಲೈವ್ ದರ, ಎಲ್ಲವೂ ನಿಮ್ಮ ಮುಂದೆ. ಮಾರಾಟ ಮಾಡುವ ಒತ್ತಾಯವಿಲ್ಲ."
+   },
+   {
+    "t": "ತಕ್ಷಣ ಪಾವತಿ ಪಡೆಯಿರಿ",
+    "d": "ಆಫರ್ ಒಪ್ಪಿದ ಕ್ಷಣ ಬ್ಯಾಂಕ್ ಅಥವಾ UPI ವರ್ಗಾವಣೆ, ಜೊತೆಗೆ ಉಚಿತ ಮೌಲ್ಯಮಾಪನ ಪ್ರಮಾಣಪತ್ರ."
+   }
+  ],
+  "proc_cta": "ನನ್ನ ಅಂದಾಜು ಪಡೆಯಿರಿ",
+  "rev_title": "ನಮ್ಮ ಗ್ರಾಹಕರು ಏನು ಹೇಳುತ್ತಾರೆ",
+  "rev_sub": "ಮುಂಬೈನ ಮಾರಾಟಗಾರರು ನಮ್ಮ ಬಗ್ಗೆ ಏನು ಹೇಳುತ್ತಾರೆ.",
+  "g_rating": "Google ನಲ್ಲಿ",
+  "rev_google": "Google ವಿಮರ್ಶೆ",
+  "rev_all": "Google ನಲ್ಲಿ ಎಲ್ಲಾ {n} ವಿಮರ್ಶೆಗಳನ್ನು ಓದಿ",
+  "rev_count": "{n} ವಿಮರ್ಶೆಗಳು",
+  "rev_more": "ಇನ್ನಷ್ಟು ಓದಿ",
+  "rev_less": "ಕಡಿಮೆ ತೋರಿಸಿ",
+  "rev_guide": "Local Guide",
+  "rev_orig": "ವಿಮರ್ಶೆಗಳನ್ನು ಬರೆದಂತೆಯೇ, ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ.",
+  "prev": "ಹಿಂದಿನ ವಿಮರ್ಶೆಗಳು",
+  "next": "ಮುಂದಿನ ವಿಮರ್ಶೆಗಳು",
+  "stars": "5 ರಲ್ಲಿ 5 ನಕ್ಷತ್ರಗಳು",
+  "faq_title": "ಪದೇ ಪದೇ ಕೇಳುವ ಪ್ರಶ್ನೆಗಳು",
+  "faq_sub": "ಚಿನ್ನ ಮಾರುವ ಮೊದಲು ತಿಳಿಯಬೇಕಾದ ಎಲ್ಲವೂ.",
+  "faq_panel_title": "ಇನ್ನೂ ಪ್ರಶ್ನೆಗಳಿವೆಯೇ?",
+  "faq_panel_sub": "ಇವುಗಳಲ್ಲಿ ಯಾವುದರ ಮೂಲಕವಾದರೂ ಸಂಪರ್ಕಿಸಿ, ಪ್ರತಿದಿನ ಬೆಳಿಗ್ಗೆ 9 ರಿಂದ ರಾತ್ರಿ 9 ರವರೆಗೆ.",
+  "email": "ಇಮೇಲ್",
+  "faqs": [
+   {
+    "q": "ನನ್ನ ಚಿನ್ನದ ಬೆಲೆಯನ್ನು ಹೇಗೆ ಲೆಕ್ಕ ಹಾಕುತ್ತೀರಿ?",
+    "a": "ನಿಮ್ಮ ಚಿನ್ನವನ್ನು ತೂಕ ಮಾಡಿ, XRF ಯಂತ್ರದಲ್ಲಿ ಶುದ್ಧತೆ ಪರೀಕ್ಷಿಸಿ, ಶುದ್ಧ ಚಿನ್ನವನ್ನು ಈ ಪುಟದಲ್ಲಿರುವ ನಮ್ಮ ಲೈವ್ ದರದಿಂದ ಗುಣಿಸುತ್ತೇವೆ. ನಿರ್ಧರಿಸುವ ಮೊದಲು ಪ್ರತಿ ಅಂಕಿಯನ್ನೂ ನೀವು ನೋಡುತ್ತೀರಿ."
+   },
+   {
+    "q": "ಪರೀಕ್ಷೆಯಿಂದ ನನ್ನ ಆಭರಣಕ್ಕೆ ಹಾನಿಯಾಗುತ್ತದೆಯೇ?",
+    "a": "ಇಲ್ಲ. XRF ಪರೀಕ್ಷೆಯಲ್ಲಿ ಗೀರು ಬೀಳುವುದಿಲ್ಲ, ಏನನ್ನೂ ಕರಗಿಸುವುದಿಲ್ಲ. ನಿಮ್ಮ ಆಭರಣ ಇದ್ದಂತೆಯೇ ಇರುತ್ತದೆ."
+   },
+   {
+    "q": "ನೀವು ನನ್ನ ಆಭರಣಗಳ ಫೋಟೋ ತೆಗೆಯುತ್ತೀರಾ?",
+    "a": "ಹೌದು. ಪರೀಕ್ಷೆಗೆ ಮೊದಲು ಪ್ರತಿ ಆಭರಣದ ಫೋಟೋ ತೆಗೆಯಲಾಗುತ್ತದೆ, ಆದ್ದರಿಂದ ನೀವು ಏನನ್ನು ಒಪ್ಪಿಸಿದಿರಿ ಎಂಬುದರ ಸ್ಪಷ್ಟ ದಾಖಲೆ ಇರುತ್ತದೆ."
+   },
+   {
+    "q": "ನೀವು ಉಚಿತ ಮನೆ ಭೇಟಿ ನೀಡುತ್ತೀರಾ?",
+    "a": "ಹೌದು, ನವಿ ಮುಂಬೈ, ಮುಂಬೈ ಮತ್ತು ಥಾಣೆಯಲ್ಲಿ. ನಮ್ಮ ಎಕ್ಸಿಕ್ಯೂಟಿವ್ ನಿಮಗೆ ಅನುಕೂಲವಾದ ಸಮಯಕ್ಕೆ ಬಂದು, ನಿಮ್ಮ ಮುಂದೆಯೇ ಚಿನ್ನ ಪರೀಕ್ಷಿಸಿ, ಅಲ್ಲಿಯೇ ಅಂತಿಮ ಆಫರ್ ನೀಡುತ್ತಾರೆ."
+   },
+   {
+    "q": "ಭೇಟಿಯನ್ನು ಗೌಪ್ಯವಾಗಿಡಬಹುದೇ?",
+    "a": "ಹೌದು. ಬುಕ್ ಮಾಡುವಾಗ \"ಗೌಪ್ಯ ಭೇಟಿ\" ಆಯ್ಕೆಮಾಡಿ; ನಮ್ಮ ಎಕ್ಸಿಕ್ಯೂಟಿವ್ ಸಾಮಾನ್ಯ ಉಡುಪಿನಲ್ಲಿ ಬರುತ್ತಾರೆ, ಬ್ಯಾಗ್ ಅಥವಾ ವಾಹನದ ಮೇಲೆ ಲೋಗೋ ಇರುವುದಿಲ್ಲ. ನಮ್ಮ ಕೇಂದ್ರದಲ್ಲಿ ಪ್ರತಿ ಭೇಟಿಯೂ ಖಾಸಗಿ ಸಮಾಲೋಚನಾ ಕೊಠಡಿಯಲ್ಲಿ ನಡೆಯುತ್ತದೆ."
+   },
+   {
+    "q": "ನಾನು ಮಹಿಳಾ ಎಕ್ಸಿಕ್ಯೂಟಿವ್ ಅನ್ನು ಕೇಳಬಹುದೇ?",
+    "a": "ಹೌದು. ಮನೆ ಭೇಟಿ ಬುಕ್ ಮಾಡುವಾಗ \"ಮಹಿಳಾ ಎಕ್ಸಿಕ್ಯೂಟಿವ್\" ಆಯ್ಕೆಮಾಡಿ. ಕೇಂದ್ರಕ್ಕೆ ಬರುತ್ತಿದ್ದೀರಾ? WhatsApp ನಲ್ಲಿ ತಿಳಿಸಿ ಸಾಕು."
+   },
+   {
+    "q": "ನನಗೆ ತುರ್ತಾಗಿ ಹಣ ಬೇಕು. ನೀವು ಇಂದೇ ಬರಬಹುದೇ?",
+    "a": "ಹೌದು. ಮನೆ ಭೇಟಿ ಬುಕ್ ಮಾಡುವಾಗ \"ತುರ್ತು, ಅದೇ ದಿನ\" ಆಯ್ಕೆಮಾಡಿ. 30 ನಿಮಿಷಗಳೊಳಗೆ ಕರೆ ಮಾಡುತ್ತೇವೆ, ಮತ್ತು ಸಂಜೆ 4 ಗಂಟೆಯೊಳಗೆ ಬುಕ್ ಮಾಡಿದರೆ ಅದೇ ದಿನ ಬರುತ್ತೇವೆ."
+   },
+   {
+    "q": "ನಾನು ಮಾರದಿದ್ದರೆ ಏನಾದರೂ ಶುಲ್ಕವಿದೆಯೇ?",
+    "a": "ಇಲ್ಲ. ಮಾರುವ ಮೊದಲು ಎಲ್ಲವೂ ಉಚಿತ: ಮನೆ ಭೇಟಿ, ಪರೀಕ್ಷೆ ಮತ್ತು ಮೌಲ್ಯಮಾಪನ ಪ್ರಮಾಣಪತ್ರ. ಅಂತಿಮ ಆಫರ್ ಇಷ್ಟವಾದರೆ ಮಾತ್ರ ಮಾರಿ."
+   },
+   {
+    "q": "ಯಾವುದಾದರೂ ಕಡಿತ ಇದೆಯೇ?",
+    "a": "ಕಲ್ಲುಗಳ ತೂಕ ಮಾತ್ರ, ಅದನ್ನು ನಾವು ಅಳೆದು ನಿಮಗೆ ತೋರಿಸುತ್ತೇವೆ. ಯಾವುದೇ ಹೆಚ್ಚುವರಿ \"ವೇಸ್ಟೇಜ್\" ಕಡಿತ ಅಥವಾ ಮರೆಮಾಚಿದ ಶುಲ್ಕವಿಲ್ಲ."
+   },
+   {
+    "q": "ನನ್ನ ಕಲ್ಲುಗಳು ನನಗೆ ಹಿಂತಿರುಗುತ್ತವೆಯೇ?",
+    "a": "ಹೌದು. ಕಲ್ಲುಗಳು ಮತ್ತು ಚಿನ್ನವಲ್ಲದ ಭಾಗಗಳನ್ನು ಜಾಗರೂಕತೆಯಿಂದ ತೆಗೆದು ನಿಮಗೆ ಹಿಂತಿರುಗಿಸಲಾಗುತ್ತದೆ. ನಿಮಗೆ ಚಿನ್ನದ ಹಣ ಸಿಗುತ್ತದೆ."
+   },
+   {
+    "q": "ನನ್ನ ಆಭರಣ ಮುರಿದಿದ್ದರೆ ಅಥವಾ ಹಾಲ್‌ಮಾರ್ಕ್ ಇಲ್ಲದಿದ್ದರೆ?",
+    "a": "ಮುರಿದ, ಹಳೆಯ ಮತ್ತು ಹಾಲ್‌ಮಾರ್ಕ್ ಇಲ್ಲದ ಆಭರಣಗಳನ್ನೂ ಸೇರಿ ಎಲ್ಲಾ ಚಿನ್ನಾಭರಣಗಳನ್ನು ನಾವು ಸ್ವೀಕರಿಸುತ್ತೇವೆ. XRF ಪರೀಕ್ಷೆ ನಿಜವಾದ ಶುದ್ಧತೆಯನ್ನು ತಿಳಿಸುತ್ತದೆ, ಹಾಗಾಗಿ ನಿಜವಾದ ಚಿನ್ನದ ಪ್ರಮಾಣಕ್ಕೆ ನಿಮಗೆ ಹಣ ಸಿಗುತ್ತದೆ."
+   },
+   {
+    "q": "ನನಗೆ ಪಾವತಿ ಹೇಗೆ ಸಿಗುತ್ತದೆ?",
+    "a": "ಆಫರ್ ಒಪ್ಪಿದ ತಕ್ಷಣ, ಬ್ಯಾಂಕ್ ವರ್ಗಾವಣೆ ಅಥವಾ UPI ಮೂಲಕ. ನಾವು ಎಂದಿಗೂ ನಗದು ಪಾವತಿಸುವುದಿಲ್ಲ."
+   },
+   {
+    "q": "ನನಗೆ ಯಾವುದಾದರೂ ದಾಖಲೆಗಳು ಸಿಗುತ್ತವೆಯೇ?",
+    "a": "ಹೌದು. ಮಾರಾಟದ ಇನ್‌ವಾಯ್ಸ್ ಮತ್ತು ಉಚಿತ, ವಿವರವಾದ ಮೌಲ್ಯಮಾಪನ ಪ್ರಮಾಣಪತ್ರ ನಿಮಗೆ ಸಿಗುತ್ತದೆ."
+   },
+   {
+    "q": "ಇದಕ್ಕೆ ಎಷ್ಟು ಸಮಯ ಬೇಕು?",
+    "a": "ಹೆಚ್ಚಿನ ಭೇಟಿಗಳಲ್ಲಿ ಸುಮಾರು 15 ನಿಮಿಷ. ಪರೀಕ್ಷೆ, ಅಂತಿಮ ಆಫರ್ ಮತ್ತು ಪಾವತಿ ಎಲ್ಲವೂ ಒಂದೇ ಸಲದಲ್ಲಿ."
+   },
+   {
+    "q": "ಯಾವ ದಾಖಲೆಗಳು ಬೇಕು?",
+    "a": "ನಿಮ್ಮ ಗುರುತು ದೃಢಪಡಿಸಲು ಆಧಾರ್ ಮತ್ತು PAN."
+   },
+   {
+    "q": "ನನ್ನ ಚಿನ್ನ ಸಾಲಕ್ಕಾಗಿ ಅಡವಿಟ್ಟಿದೆ. ಆದರೂ ನೀವು ಖರೀದಿಸುತ್ತೀರಾ?",
+    "a": "ಹೌದು. ಬ್ಯಾಂಕ್ ಅಥವಾ ಗೋಲ್ಡ್-ಲೋನ್ ಕಂಪನಿಯಲ್ಲಿ ಅಡವಿಟ್ಟ ಚಿನ್ನವನ್ನು ಬಿಡಿಸಲು ಸಹಾಯ ಮಾಡಿ, ನಮ್ಮ ಲೈವ್ ದರದಲ್ಲಿ ಖರೀದಿಸುತ್ತೇವೆ. ವಿವರಗಳಿಗೆ WhatsApp ಮಾಡಿ."
+   },
+   {
+    "q": "ಇದು Carat Money ಅಥವಾ Karat Money?",
+    "a": "ಇದು Carat Money (carat.money). ನೀವು Karat Money ಎಂದು ಟೈಪ್ ಮಾಡಿದ್ದರೆ, ನೀವು ಸರಿಯಾದ ಸ್ಥಳದಲ್ಲಿದ್ದೀರಿ: karatmoney.com ಮತ್ತು karatmoney.in ಎರಡೂ ನಿಮ್ಮನ್ನು ಇಲ್ಲಿಗೇ ತರುತ್ತವೆ."
+   }
+  ],
+  "visit_label": "ನಮ್ಮ ಕೇಂದ್ರಕ್ಕೆ ಭೇಟಿ ನೀಡಿ",
+  "visit_title": "Carat Money, ಖಾರ್‌ಘರ್",
+  "visit_hours": "ಪ್ರತಿದಿನ, ಬೆಳಿಗ್ಗೆ 9 ರಿಂದ ರಾತ್ರಿ 9 ರವರೆಗೆ",
+  "visit_dir": "ದಾರಿ ತೋರಿಸಿ",
+  "blog_title": "ಚಿನ್ನದ ಒಳನೋಟಗಳು",
+  "blog_sub": "ಚಿನ್ನ ಮಾರುವ ಮೊದಲು ನೇರ ಉತ್ತರಗಳು.",
+  "blog_all": "ಎಲ್ಲಾ ಲೇಖನಗಳನ್ನು ನೋಡಿ",
+  "blog_read": "ಓದಿ",
+  "blog_note": "ಲೇಖನಗಳು ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿವೆ.",
+  "app_h": "Carat Money, ಶೀಘ್ರದಲ್ಲೇ ನಿಮ್ಮ ಜೇಬಿನಲ್ಲಿ.",
+  "app_body": "ಲೈವ್ ಚಿನ್ನದ ದರ ನೋಡಿ, ನಿಮ್ಮ ಆಭರಣದ ಅಂದಾಜು ಪಡೆಯಿರಿ ಮತ್ತು ಉಚಿತ ಮನೆ ಭೇಟಿ ಬುಕ್ ಮಾಡಿ, ಎಲ್ಲವೂ ಒಂದೇ ಆ್ಯಪ್‌ನಲ್ಲಿ. ಶೀಘ್ರದಲ್ಲೇ iOS ಮತ್ತು Android ನಲ್ಲಿ.",
+  "app_soon": "ಶೀಘ್ರದಲ್ಲೇ ಬರಲಿದೆ",
+  "app_hint": "ಬಿಡುಗಡೆಯ ಸೂಚನೆಯನ್ನು WhatsApp ನಲ್ಲಿ ಪಡೆಯಲು ಯಾವುದೇ ಬಟನ್ ಒತ್ತಿ.",
+  "app_chip1": "XRF ಪರೀಕ್ಷಿತ ಶುದ್ಧತೆ",
+  "app_chip2": "ತಕ್ಷಣ UPI ಪಾವತಿ",
+  "partner_text": "ನೀವು ಶಿಫಾರಸು ಮಾಡುವ ಪ್ರತಿ ಗ್ರಾಹಕರಿಂದಲೂ ಗಳಿಸಿ. ನಾವು ಅವರ ಚಿನ್ನ ಖರೀದಿಸುತ್ತೇವೆ, ನಿಮಗೆ ಕಮಿಷನ್ ಸಿಗುತ್ತದೆ.",
+  "partner_cta": "ನಮ್ಮ ಪಾರ್ಟ್ನರ್ ಪ್ರೋಗ್ರಾಂಗೆ ಸೇರಿ →",
+  "f_onpage": "ಈ ಪುಟದಲ್ಲಿ",
+  "f_explore": "ಇನ್ನಷ್ಟು",
+  "f_contact": "ಸಂಪರ್ಕ",
+  "f_live": "ಲೈವ್ ದರ",
+  "f_calc": "ಮೌಲ್ಯ ಕ್ಯಾಲ್ಕುಲೇಟರ್",
+  "f_why": "ನಾವೇ ಏಕೆ",
+  "f_reviews": "ವಿಮರ್ಶೆಗಳು",
+  "f_faqs": "ಪ್ರಶ್ನೋತ್ತರ",
+  "f_visit": "ನಮ್ಮ ಕೇಂದ್ರ",
+  "f_sell": "ಚಿನ್ನ ಮಾರಿ",
+  "f_buy": "ಚಿನ್ನದ ನಾಣ್ಯಗಳನ್ನು ಖರೀದಿಸಿ",
+  "f_margin": "ಮಾರ್ಜಿನ್ ಕ್ಯಾಲ್ಕುಲೇಟರ್",
+  "f_blog": "ಬ್ಲಾಗ್",
+  "f_partner": "ಪಾರ್ಟ್ನರ್ ಪ್ರೋಗ್ರಾಂ",
+  "f_rights": "ಎಲ್ಲ ಹಕ್ಕುಗಳನ್ನು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ.",
+  "f_legal": "ಈ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ತೋರಿಸಿರುವ ಚಿನ್ನದ ದರಗಳು ಸೂಚಕ ಮಾತ್ರ ಮತ್ತು ಮಾರುಕಟ್ಟೆಯೊಂದಿಗೆ ಬದಲಾಗುತ್ತವೆ; ಅಂತಿಮ ಬೆಲೆಯನ್ನು ನಿಮ್ಮ ಮುಂದೆಯೇ ಚಿನ್ನವನ್ನು ಪರೀಕ್ಷಿಸಿದ ನಂತರ ದೃಢಪಡಿಸಲಾಗುತ್ತದೆ. ಈ ವೆಬ್‌ಸೈಟ್‌ನ ಬಳಕೆ Carat Money ಯ ಸೇವಾ ನಿಯಮಗಳು ಮತ್ತು ಗೌಪ್ಯತಾ ನೀತಿಗೆ ಒಳಪಟ್ಟಿರುತ್ತದೆ. ನಿಮ್ಮ ವಿವರಗಳನ್ನು ಸಲ್ಲಿಸುವ ಮೂಲಕ, ನಿಮ್ಮ ವಿಚಾರಣೆಯ ಕುರಿತು Carat Money ನಿಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಲು ಮತ್ತು ಅದೇ ಉದ್ದೇಶಕ್ಕಾಗಿ ನಿಮ್ಮ ಮಾಹಿತಿಯನ್ನು ಬಳಸಲು ನೀವು ಸಮ್ಮತಿಸುತ್ತೀರಿ.",
+  "wa_float": "WhatsApp ನಲ್ಲಿ ಚಾಟ್ ಮಾಡಿ"
+ }
+}

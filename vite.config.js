@@ -6,6 +6,8 @@ import path from 'node:path';
 const ROUTES = JSON.parse(fs.readFileSync(new URL('./src/routes.json', import.meta.url), 'utf8'));
 const FAQS_EN = JSON.parse(fs.readFileSync(new URL('./src/faqs-en.json', import.meta.url), 'utf8'));
 const ARTICLES = JSON.parse(fs.readFileSync(new URL('./src/articles.json', import.meta.url), 'utf8'));
+const STRINGS = JSON.parse(fs.readFileSync(new URL('./src/strings.json', import.meta.url), 'utf8'));
+const PAGE_CONTENT = JSON.parse(fs.readFileSync(new URL('./src/page-content.json', import.meta.url), 'utf8'));
 
 // The static JSON-LD @graph in index.html (<script id="cm-schema">): read, change, write back.
 const SCHEMA_RE = /(<script type="application\/ld\+json" id="cm-schema">)([\s\S]*?)(<\/script>)/;
@@ -49,6 +51,8 @@ html,body{margin:0;background:#f6f2ea}
 .ssr p{font-size:16px;line-height:1.75;margin:0 0 18px;color:#3a3346}.ssr ul{list-style:none;padding:0;margin:0}
 .ssr li{padding:14px 0;border-bottom:1px solid rgba(26,20,38,.08)}.ssr li a{font-family:Fraunces,Georgia,serif;font-size:19px;text-decoration:none}
 .ssr li p{font-size:14px;margin:6px 0 0}
+.ssr nav,.ssr footer{font-size:14px;line-height:1.9}.ssr footer{margin-top:40px;border-top:1px solid rgba(26,20,38,.1);padding-top:18px}
+.ssr .ssr-ph{font-style:italic;color:#7a7184}.ssr dt{font-weight:600;margin-top:14px}.ssr dd{margin:4px 0 0;line-height:1.6}
 </style>`;
 const bySlug = Object.fromEntries(ARTICLES.map(a => [a.slug, a]));
 const sorted = () => [...ARTICLES].sort((a, b) => (Date.parse(b.date) - Date.parse(a.date)) || (ARTICLES.indexOf(b) - ARTICLES.indexOf(a)));
@@ -69,6 +73,68 @@ function articleHtml(a) {
 ${body}
 <nav aria-label="Related articles"><h2>Related articles</h2><ul>${related}</ul></nav>
 </article></main>`;
+}
+// ─── Server-rendered main pages: homepage family (from src/strings.json) and /sell, /buy, /margin
+// (from src/page-content.json). Live numbers (rate, calculator) are a placeholder line only.
+const PHONE = '+918169874545', PHONE_TXT = '816 987 4545', PHONE2 = '+919653456868', PHONE2_TXT = '965 345 6868';
+const ADDRESS = '304, Zion, Sector 10, Kharghar, Navi Mumbai - 410210';
+const DIRECTIONS_URL = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent('Carat Money, Kharghar, Navi Mumbai') + '&destination_place_id=ChIJwyM3JM_D5zsR0sJuxAFPJ6c';
+const WA_VALUATION = "Hi Carat Money, I'd like a valuation for my gold ornaments.";
+const wa = text => `https://wa.me/918169874545?text=${encodeURIComponent(text)}`;
+const tr = lang => k => (STRINGS[lang] && STRINGS[lang][k] !== undefined ? STRINGS[lang][k] : STRINGS.en[k]);
+const list = items => `<ul>${items.map(i => `<li>${i}</li>`).join('')}</ul>`;
+function siteChrome(lang, inner) {
+  const t = tr(lang), home = lang === 'en' ? '/' : `/${lang}`;
+  return `<main class="ssr"><div class="ssr-w wide">
+<nav aria-label="Carat Money"><a href="${home}">Carat Money</a> · <a href="/sell">${h(t('f_sell'))}</a> · <a href="/buy">${h(t('f_buy'))}</a> · <a href="/margin">${h(t('f_margin'))}</a> · <a href="/blog">${h(t('f_blog'))}</a> · <a href="tel:${PHONE}">${h(t('call'))} ${PHONE_TXT}</a></nav>
+${inner}
+<footer>
+<p><a href="tel:${PHONE}">${PHONE_TXT}</a> · <a href="tel:${PHONE2}">${PHONE2_TXT}</a> · <a href="${wa(WA_VALUATION)}">WhatsApp</a> · <a href="mailto:hi@carat.money">hi@carat.money</a></p>
+<p>${h(ADDRESS)} · ${h(t('visit_hours'))}</p>
+<p>${h(t('f_explore'))}: <a href="/sell">${h(t('f_sell'))}</a> · <a href="/buy">${h(t('f_buy'))}</a> · <a href="/margin">${h(t('f_margin'))}</a> · <a href="/blog">${h(t('f_blog'))}</a></p>
+<p>${h(t('f_legal'))}</p>
+</footer>
+</div></main>`;
+}
+function homeHtml(lang) {
+  const t = tr(lang);
+  const faqs = (STRINGS[lang] && STRINGS[lang].faqs) || FAQS_EN;
+  const s = [];
+  s.push(`<p class="ssr-k">${h(t('hero_eyebrow'))}</p>`);
+  s.push(`<h1>${h(t('hero_h1').join(''))}</h1>`);
+  s.push(list(t('hero_points').map(h)));
+  s.push(`<p><a href="${wa(WA_VALUATION)}">${h(t('hero_cta_wa'))}</a> · <a href="tel:${PHONE}">${h(t('call'))} ${PHONE_TXT}</a></p>`);
+  s.push(`<p>${h(t('hero_stats'))} · ${h(t('hero_pickup'))}</p>`);
+  s.push(`<h2>${h(t('rate_title'))}</h2><p class="ssr-ph">${h(t('rate_fetching'))}</p>`);
+  s.push(`<h2>${h(t('calc_title'))}</h2><p class="ssr-ph">${h(t('rate_loading'))}</p><p>${h(t('calc_disclaimer'))}</p><p><a href="/margin">${h(t('calc_margin'))}</a></p>`);
+  s.push(`<h2>${h(t('why_title'))}</h2><p>${h(t('why_intro'))}</p>`);
+  s.push(list(t('why_rows').map(r => `<strong>${h(r.k)}:</strong> ${h(r.us)}`)));
+  s.push(`<h2>${h(t('proc_title'))}</h2><p>${h(t('proc_sub'))}</p>`);
+  s.push(`<ol>${t('proc_steps').map(st => `<li><strong>${h(st.t)}</strong> ${h(st.d)}</li>`).join('')}</ol>`);
+  s.push(`<h2>${h(t('rev_title'))}</h2><p>${h(t('rev_sub'))}</p><p><a href="https://search.google.com/local/reviews?placeid=ChIJwyM3JM_D5zsR0sJuxAFPJ6c">${h(String(t('rev_all')).replace('{n}', '13'))}</a></p>`);
+  s.push(`<h2>${h(t('git_title'))}</h2><p>${h(t('git_sub'))}</p><p><a href="${wa(WA_VALUATION)}">${h(t('git_book'))}</a> · <a href="tel:${PHONE}">${h(t('git_call'))}</a></p>`);
+  s.push(`<h2>${h(t('faq_title'))}</h2><p>${h(t('faq_sub'))}</p>`);
+  s.push(`<dl>${faqs.map(f => `<dt>${h(f.q)}</dt><dd>${h(f.a)}</dd>`).join('')}</dl>`);
+  s.push(`<h2>${h(t('visit_label'))}: ${h(t('visit_title'))}</h2><p>${h(ADDRESS)} · ${h(t('visit_hours'))}</p><p><a href="${DIRECTIONS_URL}">${h(t('visit_dir'))}</a></p>`);
+  s.push(`<h2>${h(t('blog_title'))}</h2><p>${h(t('blog_sub'))}</p>`);
+  s.push(list(sorted().map(a => `<a href="/blog/${a.slug}">${h(a.title)}</a>`)));
+  s.push(`<p><a href="/blog">${h(t('blog_all'))}</a></p>`);
+  return siteChrome(lang, s.join('\n'));
+}
+function pageHtml(route) {
+  const c = PAGE_CONTENT[route], s = [`<h1>${h(c.h1)}</h1>`];
+  for (const b of c.blocks) {
+    if (b.p) s.push(`<p>${h(b.p)}</p>`);
+    else if (b.h2) s.push(`<h2>${h(b.h2)}</h2>`);
+    else if (b.placeholder) s.push(`<p class="ssr-ph">${h(b.placeholder)}</p>`);
+    else if (b.ul) s.push(list(b.ul.map(h)));
+    else if (b.wa) s.push(`<p><a href="${wa(b.text)}">${h(b.wa)}</a> · <a href="tel:${PHONE}">Call ${PHONE_TXT}</a></p>`);
+    else if (b.links) s.push(`<h2>${h(b.links)}</h2>` + list(b.items.map(([href, label]) => {
+      const a = href.startsWith('/blog/') && bySlug[href.slice(6)];
+      return `<a href="${href}">${h(a ? a.title : label)}</a>`;
+    })));
+  }
+  return siteChrome('en', s.join('\n'));
 }
 function blogIndexHtml() {
   const items = sorted().map(a => `<li><a href="/blog/${a.slug}">${h(a.title)}</a><p>${h(a.excerpt)}</p></li>`).join('\n');
@@ -122,15 +188,16 @@ function routeHtml() {
 
       // Homepage family: language paths (self-canonical) and sitelink paths (canonical /), with hreflang
       for (const [p, lang] of Object.entries(ROUTES.langPaths))
-        write(p.slice(1) + '.html', render({ lang, canon: p, seo: ROUTES.homeSeo[lang], hreflang: true }));
+        write(p.slice(1) + '.html', render({ lang, canon: p, seo: ROUTES.homeSeo[lang], hreflang: true, root: homeHtml(lang), extraHead: SSR_CSS }));
       for (const p of Object.keys(ROUTES.sectionPaths))
-        write(p.slice(1) + '.html', render({ canon: '/', seo: ROUTES.homeSeo.en, hreflang: true }));
+        write(p.slice(1) + '.html', render({ canon: '/', seo: ROUTES.homeSeo.en, hreflang: true, root: homeHtml('en'), extraHead: SSR_CSS }));
 
       // Other pages (/sell, /buy, /margin, /blog, /partner, /thank-you): self-canonical, no hreflang.
       // /blog also carries a plain list of <a href> links to every article.
       for (const [p, seo] of Object.entries(ROUTES.pages))
         write(p.slice(1) + '.html', render({ canon: p, seo, hreflang: false, noindex: seo.noindex,
-          root: p === '/blog' ? blogIndexHtml() : null, extraHead: p === '/blog' ? SSR_CSS : '' }));
+          root: p === '/blog' ? blogIndexHtml() : PAGE_CONTENT[p] ? pageHtml(p) : null,
+          extraHead: p === '/blog' || PAGE_CONTENT[p] ? SSR_CSS : '' }));
 
       // Blog articles: /blog/<slug> → blog/<slug>.html with the full article text in the HTML
       fs.mkdirSync(path.join(outDir, 'blog'), { recursive: true });
@@ -154,6 +221,11 @@ function routeHtml() {
       // Unknown paths that hit a missing file (e.g. a non-existent /blog/<slug>) get a real 404 status;
       // the SPA still loads and shows its "Article not found" page.
       write('404.html', fs.readFileSync(path.join(outDir, 'app.html'), 'utf8'));
+      // "/" itself: same tags as before, plus the homepage text (written last: the files above use
+      // the clean shell, and api/ code doesn't read index.html any more)
+      write('index.html', shell
+        .replace('</head>', () => `${SSR_CSS}\n</head>`)
+        .replace('<div id="root"></div>', () => `<div id="root">${homeHtml('en')}</div>`));
     },
   };
 }

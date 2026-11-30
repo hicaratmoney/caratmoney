@@ -1,0 +1,39 @@
+{
+  "_note": "Plain-text mirror of the visible copy on /sell, /buy and /margin (copied verbatim from App.jsx). The build writes it into each page's static HTML for crawlers; React replaces it on load. Update here if that copy changes.",
+  "/sell": {
+    "h1": "Sell your gold to Carat Money",
+    "blocks": [
+      { "p": "Share your details and we'll reach out on WhatsApp." },
+      { "h2": "Your Details" },
+      { "placeholder": "Quote form loads here." },
+      { "wa": "Get your WhatsApp quote", "text": "Hi Carat Money — I'd like to sell my gold." }
+    ]
+  },
+  "/buy": {
+    "h1": "Buy 24K gold coins",
+    "blocks": [
+      { "p": "BIS-hallmarked · 999.9 purity · 48-hr open-box return" },
+      { "h2": "Today's Coin Prices" },
+      { "placeholder": "Live coin prices load here." },
+      { "h2": "Why Carat Money" },
+      { "ul": ["BIS-hallmarked, 999.9 purity", "48-hour open-box delivery", "Assay certificate included"] },
+      { "p": "Coin prices include 3% GST · Free doorstep delivery within Bangalore" },
+      { "wa": "Place your order", "text": "Hi Carat Money — I want to buy gold coins." }
+    ]
+  },
+  "/margin": {
+    "h1": "Is your gold buyer cheating you?",
+    "blocks": [
+      { "p": "Check your gold buyer's margin. See exactly what they're keeping above today's spot price." },
+      { "h2": "What Your Buyer Told You" },
+      { "placeholder": "Margin calculator loads here. Fill in what your buyer told you." },
+      { "h2": "Get the fair price from Carat Money" },
+      { "p": "Share your number and we'll send you a quote on WhatsApp." },
+      { "wa": "Get a better offer on WhatsApp", "text": "Hi Carat Money — I used the margin checker." },
+      { "links": "Learn more", "items": [
+        ["/blog/what-is-gold-buyer-margin", "What is gold buyer margin and why it matters"],
+        ["/blog/why-gold-buyers-pay-less-than-spot", "Why gold buyers pay less than today's rate"]
+      ] }
+    ]
+  }
+}
