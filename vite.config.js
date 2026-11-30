@@ -55,7 +55,19 @@ html,body{margin:0;background:#f6f2ea}
 .ssr .ssr-ph{font-style:italic;color:#7a7184}.ssr dt{font-weight:600;margin-top:14px}.ssr dd{margin:4px 0 0;line-height:1.6}
 </style>`;
 const bySlug = Object.fromEntries(ARTICLES.map(a => [a.slug, a]));
-const sorted = () => [...ARTICLES].sort((a, b) => (Date.parse(b.date) - Date.parse(a.date)) || (ARTICLES.indexOf(b) - ARTICLES.indexOf(a)));
+const sorted = () => [...ARTICLES].sort((a, b) => b.datePublished.localeCompare(a.datePublished) || (ARTICLES.indexOf(b) - ARTICLES.indexOf(a)));
+const MONTH_ABBR = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmtDate = iso => { const [y, m, d] = String(iso).split('-'); return `${+d} ${MONTH_ABBR[+m - 1]} ${y}`; };
+// Article JSON-LD for the prerendered page (App.jsx keeps the same shape at runtime)
+const articleSchemaTag = a => `<script type="application/ld+json" id="cm-article-schema">${JSON.stringify({
+  '@context': 'https://schema.org', '@type': 'Article',
+  headline: a.title, description: a.excerpt,
+  datePublished: a.datePublished, dateModified: a.dateModified,
+  author: { '@type': 'Organization', name: 'Carat Money', url: 'https://carat.money' },
+  publisher: { '@type': 'Organization', name: 'Carat Money', logo: { '@type': 'ImageObject', url: 'https://carat.money/logo.png' } },
+  image: 'https://carat.money/logo.png',
+  mainEntityOfPage: `https://carat.money/blog/${a.slug}`,
+}).replace(/</g, '\\u003c')}</script>`;
 function articleHtml(a) {
   const body = a.body.map(b => {
     if (b.type === 'h2') return `<h2>${h(b.text)}</h2>`;
@@ -69,7 +81,7 @@ function articleHtml(a) {
 <p><a href="/blog">← Blog</a></p>
 <p class="ssr-k">${h(a.category)} · ${h(a.readTime)}</p>
 <h1>${h(a.title)}</h1>
-<p class="ssr-k">Carat Money · ${h(a.date)}</p>
+<p class="ssr-k">Carat Money · Updated ${h(fmtDate(a.dateModified))}</p>
 ${body}
 <nav aria-label="Related articles"><h2>Related articles</h2><ul>${related}</ul></nav>
 </article></main>`;
@@ -137,7 +149,7 @@ function pageHtml(route) {
   return siteChrome('en', s.join('\n'));
 }
 function blogIndexHtml() {
-  const items = sorted().map(a => `<li><a href="/blog/${a.slug}">${h(a.title)}</a><p>${h(a.excerpt)}</p></li>`).join('\n');
+  const items = sorted().map(a => `<li><a href="/blog/${a.slug}">${h(a.title)}</a><p>${h(a.excerpt)}</p><p class="ssr-k">Updated ${h(fmtDate(a.dateModified))}</p></li>`).join('\n');
   return `<main class="ssr"><div class="ssr-w wide">
 <p><a href="/">← Carat Money</a></p>
 <p class="ssr-k">Gold insights</p>
@@ -210,7 +222,7 @@ function routeHtml() {
           `<meta name="twitter:image" content="${ROUTES.site}/logo.png" />`,
         ].join('\n');
         write(`blog/${a.slug}.html`, render({ canon: `/blog/${a.slug}`, seo, hreflang: false, ogType: 'article',
-          root: articleHtml(a), extraHead: SSR_CSS + '\n' + twitter }));
+          root: articleHtml(a), extraHead: SSR_CSS + '\n' + twitter + '\n' + articleSchemaTag(a) }));
       }
 
       // Catch-all shell for any other path: no canonical and no hreflang in the raw HTML

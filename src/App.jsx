@@ -1915,7 +1915,7 @@ function BlogCard({ a, navigate, readLabel = 'Read', clamp = 2, i = 0 }) {
         <h3 style={{ fontFamily:SERIF, fontSize:'21px', fontWeight:350, lineHeight:1.25, letterSpacing:'-0.015em', margin:'0 0 10px', color:C.ink }}>{a.title}</h3>
         <p style={{ fontFamily:SANS, fontSize:'14px', color:C.mute, lineHeight:1.6, margin:'0 0 16px', display:'-webkit-box', WebkitLineClamp:clamp, WebkitBoxOrient:'vertical', overflow:'hidden' }}>{a.excerpt}</p>
         <div style={{ marginTop:'auto', display:'flex', justifyContent:'space-between', alignItems:'center' }}>
-          <div style={{ fontFamily:MONO, fontSize:'10px', color:C.mute, letterSpacing:'0.06em' }}>{a.date}</div>
+          <div style={{ fontFamily:MONO, fontSize:'10px', color:C.mute, letterSpacing:'0.06em' }}>Updated {fmtArticleDate(a.dateModified)}</div>
           <div style={{ fontFamily:MONO, fontSize:'11px', color:C.goldInk, fontWeight:500, letterSpacing:'0.08em', textTransform:'uppercase' }}>{readLabel} →</div>
         </div>
       </div>
@@ -2204,17 +2204,28 @@ function HomePage({ navigate, spot }) {
 // Swap body + meta for CMS API response later — structure stays identical.
 // src/articles.json is shared with vite.config.js, which writes each article's full text into its
 // static HTML (/blog/<slug>) so crawlers see the content before JavaScript runs.
+// Dates: datePublished = original publish date (never changes); dateModified = the day the
+// article's content was last edited. ALWAYS set dateModified to today when editing an article.
+// Only "Updated <dateModified>" is shown on the site; both dates go into the Article JSON-LD.
 const ARTICLES = ARTICLES_DATA;
 
-const MONTHS = { Jan:0, Feb:1, Mar:2, Apr:3, May:4, Jun:5, Jul:6, Aug:7, Sep:8, Oct:9, Nov:10, Dec:11 };
+const MONTH_ABBR = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+// '2026-11-30' → '30 Nov 2026'
+const fmtArticleDate = iso => { const [y, m, d] = String(iso).split('-'); return `${+d} ${MONTH_ABBR[+m - 1]} ${y}`; };
 
-const articleDate = (d) => {
-  const [day, mon, year] = d.split(' ');
-  return new Date(+year, MONTHS[mon] ?? 0, +day);
-};
+// Article JSON-LD (same shape as the prerendered HTML writes in vite.config.js)
+const articleSchema = a => ({
+  '@context': 'https://schema.org', '@type': 'Article',
+  headline: a.title, description: a.excerpt,
+  datePublished: a.datePublished, dateModified: a.dateModified,
+  author: { '@type': 'Organization', name: 'Carat Money', url: 'https://carat.money' },
+  publisher: { '@type': 'Organization', name: 'Carat Money', logo: { '@type': 'ImageObject', url: 'https://carat.money/logo.png' } },
+  image: 'https://carat.money/logo.png',
+  mainEntityOfPage: `https://carat.money/blog/${a.slug}`,
+});
 
-// newest first; same date → later entry in articles.json first (keeps the existing order)
-const ARTICLES_SORTED = [...ARTICLES].sort((a, b) => (articleDate(b.date) - articleDate(a.date)) || (ARTICLES.indexOf(b) - ARTICLES.indexOf(a)));
+// newest first by original publish date (same order as before); ties keep articles.json order reversed
+const ARTICLES_SORTED = [...ARTICLES].sort((a, b) => b.datePublished.localeCompare(a.datePublished) || (ARTICLES.indexOf(b) - ARTICLES.indexOf(a)));
 
 // ─── Blog Back Button ─────────────────────────────────────────────────────────
 function BlogBackBtn({ navigate }) {
@@ -2270,6 +2281,11 @@ function BlogArticlePage({ navigate, slug }) {
     em('meta[property="og:description"]', 'property', 'og:description', article.excerpt);
     em('meta[property="og:url"]',         'property', 'og:url',         `https://carat.money/blog/${article.slug}`);
     em('meta[property="og:type"]',        'property', 'og:type',        'article');
+    // Article JSON-LD: update the prerendered one (same id) or add it; removed when leaving the page
+    let ld = document.getElementById('cm-article-schema');
+    if (!ld) { ld = document.createElement('script'); ld.type = 'application/ld+json'; ld.id = 'cm-article-schema'; document.head.appendChild(ld); }
+    ld.textContent = JSON.stringify(articleSchema(article));
+    return () => { document.getElementById('cm-article-schema')?.remove(); };
   }, [article]);
 
   if (!article) {
@@ -2317,7 +2333,7 @@ function BlogArticlePage({ navigate, slug }) {
           </div>
           <h1 style={{ fontFamily:SERIF, fontSize:'34px', fontWeight:350, lineHeight:1.08, letterSpacing:'-0.02em', margin:'0 0 14px', color:C.ink }}>{article.title}</h1>
           <div style={{ fontFamily:MONO, fontSize:'10px', color:C.mute, letterSpacing:'0.06em', paddingBottom:'20px', borderBottom:`1px solid rgba(26,20,38,.08)` }}>
-            Carat Money · {article.date}
+            Carat Money · Updated {fmtArticleDate(article.dateModified)}
           </div>
         </div>
 
