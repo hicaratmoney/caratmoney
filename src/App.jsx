@@ -2641,7 +2641,8 @@ const articleDate = (d) => {
   return new Date(+year, MONTHS[mon] ?? 0, +day);
 };
 
-const ARTICLES_SORTED = [...ARTICLES].sort((a, b) => articleDate(b.date) - articleDate(a.date));
+// newest first; same date → later entry in articles.json first (keeps the existing order)
+const ARTICLES_SORTED = [...ARTICLES].sort((a, b) => (articleDate(b.date) - articleDate(a.date)) || (ARTICLES.indexOf(b) - ARTICLES.indexOf(a)));
 
 // ─── Blog Back Button ─────────────────────────────────────────────────────────
 function BlogBackBtn({ navigate }) {

@@ -51,7 +51,7 @@ html,body{margin:0;background:#f6f2ea}
 .ssr li p{font-size:14px;margin:6px 0 0}
 </style>`;
 const bySlug = Object.fromEntries(ARTICLES.map(a => [a.slug, a]));
-const sorted = () => [...ARTICLES].sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+const sorted = () => [...ARTICLES].sort((a, b) => (Date.parse(b.date) - Date.parse(a.date)) || (ARTICLES.indexOf(b) - ARTICLES.indexOf(a)));
 function articleHtml(a) {
   const body = a.body.map(b => {
     if (b.type === 'h2') return `<h2>${h(b.text)}</h2>`;
