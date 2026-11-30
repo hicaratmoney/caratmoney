@@ -48,7 +48,7 @@
     {
       "source": "/blog/gold-selling-tips-bangalore",
       "destination": "/blog/gold-selling-tips",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/p1",
@@ -139,8 +139,8 @@
       "destination": "/visit.html"
     },
     {
-      "source": "/blog/:slug+",
-      "destination": "/api/social?path=/blog/:slug+"
+      "source": "/blog/:slug",
+      "destination": "/blog/:slug.html"
     },
     {
       "source": "/((?!api/).*)",

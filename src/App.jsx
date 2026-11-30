@@ -1,10 +1,11 @@
 import { createPortal } from 'react-dom';
 import ROUTES from './routes.json';
 import FAQS_EN from './faqs-en.json';
+import ARTICLES_DATA from './articles.json';
 import React, { useState, useMemo, useRef, useEffect, useLayoutEffect, useCallback, useContext, createContext } from 'react';
 import {
   MessageCircle, TrendingDown, Shield, Sparkles, Info,
-  Plus, Minus, Trash2, ChevronDown, ChevronUp, ArrowLeft, Zap,
+  Plus, Minus, Trash2, ChevronDown, ChevronUp, ArrowLeft, ArrowRight, Zap,
   KeyRound, Search, ShieldCheck, X, Share2, Copy, AlertCircle, Check, Phone,
   ChevronLeft, ChevronRight, Menu, Mail, MapPin, Clock, Star, Quote, TrendingUp,
   Microscope, Scale, IndianRupee, Gem, Wallet, Percent, Store, Navigation, Smartphone,
@@ -2629,159 +2630,9 @@ function HomePage({ navigate, spot }) {
 
 // ─── Articles Data ────────────────────────────────────────────────────────────
 // Swap body + meta for CMS API response later — structure stays identical.
-const ARTICLES = [
-  {
-    slug:            'is-your-gold-buyer-cheating-you',
-    title:           'Is your gold buyer cheating you?',
-    excerpt:         "Most gold buyers keep 10–15% above the spot rate. Here's exactly how to check their margin before you sell.",
-    category:        'BUYER MARGINS',
-    readTime:        '4 MIN READ',
-    date:            '27 Apr 2026',
-    primaryCTA:      'margin',
-    midArticleNudge: true,
-    body: [
-      { type:'p',  text:"When you walk into a gold buyer's shop, they have one advantage over you: they know exactly what your gold is worth and you don't. That information gap is where their profit lives — and it's often much larger than most sellers realise." },
-      { type:'h2', text:'What is a buyer\'s margin?' },
-      { type:'p',  text:"Every gold buyer purchases your gold at a price below the market spot rate. The difference between what they pay you and what they can sell it for is their margin. A fair margin covers their operational costs — testing equipment, shop rent, staff. An unfair margin is simply excess profit taken from you." },
-      { type:'p',  text:'In India, buyer margins typically range from 6% to 18% above the spot rate. A margin below 8% is considered fair. Anything above 12% is high. Above 15%, you should walk away.' },
-      { type:'h2', text:'How buyers hide the margin' },
-      { type:'p',  text:'The most common tactics gold buyers use to widen their margin without you noticing:' },
-      { type:'p',  text:'1. Overstating stone weight — they weigh your stones at full value and deduct it entirely, even though they recover a significant portion when melting.' },
-      { type:'p',  text:'2. Understating purity — a machine that reads 91.6% might be reported to you as 89% or 90%. Even a 1% difference on purity translates to hundreds of rupees on a 20g piece.' },
-      { type:'p',  text:'3. Using a stale rate — some buyers use a rate from earlier in the day, even if the live spot rate has moved up significantly since morning.' },
-      { type:'nudge' },
-      { type:'h2', text:'How to check the margin yourself' },
-      { type:'p',  text:"You need four numbers: gross weight, stone weight, wastage, and purity — all of which the buyer must show you. Once you have those, compare what they're offering against the live spot rate." },
-      { type:'p',  text:"Carat Money's margin calculator does this in seconds. Enter what your buyer told you and it shows you exactly what percentage above spot they're keeping. If it's above 12%, push back or walk away." },
-      { type:'p',  text:'Knowledge is your only leverage in a gold buying transaction. Use it.' },
-    ],
-  },
-  {
-    slug:            'what-is-gold-buyer-margin',
-    title:           'What is gold buyer margin and why it matters',
-    excerpt:         'Understanding the margin your buyer keeps is the single most important thing you can do before selling your gold.',
-    category:        'GOLD BASICS',
-    readTime:        '3 MIN READ',
-    date:            '28 Apr 2026',
-    primaryCTA:      'margin',
-    midArticleNudge: false,
-    body: [
-      { type:'p',  text:"Gold buyer margin is the percentage difference between what a buyer pays you and what they can recover when they sell or melt your gold at the current market rate. It's how every gold buyer makes money — and knowing this number puts you in control of the transaction." },
-      { type:'h2', text:'Why the spot rate matters' },
-      { type:'p',  text:'The spot rate is the internationally traded price of 24K gold per gram at any given moment. Every reputable gold buyer in India uses it as their benchmark. When a buyer offers you ₹13,500 per gram for 22K gold and the spot rate implies ₹14,200, they\'re keeping a 4.9% margin.' },
-      { type:'p',  text:"That sounds small. On 50 grams of gold worth ₹7,10,000, that's ₹34,800 in their pocket that could have been yours." },
-      { type:'h2', text:"What's a fair margin?" },
-      { type:'p',  text:'A margin of 5–8% is considered fair in the industry — it covers testing, operations, and a reasonable profit. Margins of 10–15% are on the higher side. Anything above 15% is exploitative, particularly for sellers who don\'t know the spot rate.' },
-      { type:'h2', text:'How to use this information' },
-      { type:'p',  text:"Before you agree to any offer, ask the buyer for their exact purity reading, the stone weight they're deducting, and the rate they're offering per gram. With those three numbers, you can calculate their margin in seconds using our free tool." },
-      { type:'p',  text:'Walk in informed. Walk out with a fair price.' },
-    ],
-  },
-  {
-    slug:            'gold-selling-tips',
-    title:           'Selling gold: 5 things to know first',
-    excerpt:         "The gold buying market is active — but knowing these five things before you sell can make a significant difference to what you walk away with.",
-    category:        'SELLING TIPS',
-    readTime:        '5 MIN READ',
-    date:            '29 Apr 2026',
-    primaryCTA:      'sell',
-    midArticleNudge: true,
-    body: [
-      { type:'p',  text:'Selling gold can feel overwhelming — dozens of buyers, wildly different offers, and very little transparency. Most sellers accept the first reasonable-sounding offer without realising they could do significantly better. Here\'s what to know before you walk in.' },
-      { type:'h2', text:'1. Check the live rate first' },
-      { type:'p',  text:'Before you visit any buyer, check the live spot rate for gold. This is your benchmark. Any buyer offering more than 10–12% below this rate is taking an unfair margin. Carat Money shows you the live rate on our homepage — free, no registration required.' },
-      { type:'h2', text:'2. Get multiple quotes' },
-      { type:'p',  text:"Don't sell to the first buyer you visit. Get at least two or three quotes. The difference between a 7% margin buyer and a 14% margin buyer on 40 grams of gold is approximately ₹40,000. That's worth a few extra hours." },
-      { type:'nudge' },
-      { type:'h2', text:'3. Ask for the purity reading' },
-      { type:'p',  text:'Insist on seeing the XRF machine reading yourself. Some buyers will show you a number — make sure it matches what\'s printed on the machine screen, not just what they tell you verbally. Even a 1% understatement in purity can cost you thousands.' },
-      { type:'h2', text:'4. Understand the deductions' },
-      { type:'p',  text:"Buyers deduct stone weight and wastage from your gross weight before calculating your payout. Ask exactly how much they're deducting and why. Stone deductions should be weighed separately, not estimated." },
-      { type:'h2', text:'5. You can negotiate' },
-      { type:'p',  text:"Most sellers don't realise that gold buying is negotiable. If you know the margin the buyer is keeping (use our calculator), you have a number to push back on. A buyer keeping 14% will often come down to 10–11% if you simply ask — and know your numbers." },
-    ],
-  },
-    {
-    slug:            'how-is-gold-valued-step-by-step',
-    title:           'How is gold valued? A simple step-by-step guide',
-    excerpt:         "Walk through exactly how a buyer values your gold — and the four points where they quietly cheat you.",
-    category:        'GOLD BASICS',
-    readTime:        '3 MIN READ',
-    date:            '23 May 2026',
-    primaryCTA:      'whatsapp',
-    midArticleNudge: true,
-    body: [
-      { type:'p',  text:"You walk into a shop with a 25g gold chain. What happens next decides how much money you take home — and most of it happens in steps you can't see. Here's the whole process, in plain language, with the exact points where buyers cheat." },
-      { type:'h2', text:'Step 1: They weigh your gold' },
-      { type:'p',  text:"First, your chain goes on a scale. Say it weighs 25 grams. This is the gross weight — everything together, gold plus any stones." },
-      { type:'p',  text:"Where they cheat: if your chain has stones, the buyer estimates the stone weight instead of weighing it separately. They'll say your 25g chain has 4g of stones when it really has 2g — and you just lost 2g of gold value." },
-      { type:'h2', text:'Step 2: They remove stone and wastage weight' },
-      { type:'p',  text:"Buyers subtract the stone weight and a 'wastage' amount (gold supposedly lost when melting). On our 25g chain, take out 2g stones and 1g wastage — you're left with 22g of net weight. This 22g is what you actually get paid for." },
-      { type:'p',  text:"Where they cheat: wastage should be tiny or zero with modern melting. Some buyers deduct 5–8% as wastage for no reason. On 25g, a 2g excess wastage deduction is roughly ₹2,000 gone." },
-      { type:'nudge' },
-      { type:'h2', text:'Step 3: They test the purity' },
-      { type:'p',  text:"Your gold is checked on an XRF machine — a spectrometer that shows exactly how pure it is, like 91.6% for 22K. The machine displays the number on a screen." },
-      { type:'p',  text:"Where they cheat: the buyer reads the screen, not you. The machine shows 91.6% but they tell you 89%. That 2.6% gap on 22g of gold is over ₹3,000 — and you'd never know. Always ask to see the screen yourself." },
-      { type:'h2', text:"Step 4: They apply the day's rate" },
-      { type:'p',  text:"Finally, they multiply your net weight by the purity by the day's gold rate. If 24K gold is ₹15,000 per gram, your 22g at 91.6% purity is worth roughly 22 × 0.916 × 15,000 = about ₹3,02,000 before any margin." },
-      { type:'p',  text:"Where they cheat: they use an old rate from the morning when prices have risen, or quote a rate well below the live market price. A 3% lower rate on a ₹3,00,000 chain is ₹9,000 straight out of your pocket." },
-      { type:'h2', text:'Putting it all together' },
-      { type:'p',  text:"Four steps, four places to lose money: inflated stone weight, excess wastage, an understated purity reading, and a stale or low rate. Each one looks small. Together they can cost you 15–20% of your gold's real value." },
-      { type:'p',  text:"The only way to catch it is to know what a fair number looks like before you walk in. Our margin calculator does that in 30 seconds — and factors in a few extra details for a precise figure. Then message us and we'll give you an offer you can compare against." },
-    ],
-  },
-
-  {
-    slug:            'why-gold-buyers-pay-less-than-spot',
-    title:           'Why gold buyers pay less than today\'s rate',
-    excerpt:         "Every buyer pays below the market rate. Here's exactly where the gap comes from — and the margin we keep, published.",
-    category:        'OUR PRICING',
-    readTime:        '5 MIN READ',
-    date:            '29 Jul 2026',
-    primaryCTA:      'margin',
-    midArticleNudge: true,
-    body: [
-      { type:'p',  text:"Search 'gold rate today' and you'll get a number — somewhere around ₹14,000 per gram for 24K. Walk into a shop with a pair of bangles and the offer will be lower. Often noticeably lower. Most sellers read that gap as being cheated. Sometimes it is. Usually it isn't. But almost nobody in this trade will explain the gap in numbers, which is exactly why it feels like being cheated." },
-      { type:'p',  text:"So here is the explanation, with our own arithmetic attached." },
-
-      { type:'h2', text:'The rate you saw isn\'t the rate for your bangle' },
-      { type:'p',  text:"The quoted rate is a benchmark for pure, refined, investment-grade gold — a 999 bar, in a vault, ready to trade. Your bangles are not that. They're roughly 91.6% gold by design, mixed with copper and silver for hardness, held together with solder that's a different alloy again, possibly set with stones, and shaped into something that has to be melted and refined before it becomes the thing the benchmark actually prices." },
-      { type:'p',  text:"The distance between those two objects is the gap. It isn't one deduction, and it isn't all margin." },
-
-      { type:'h2', text:'Where the gap actually comes from' },
-      { type:'p',  text:"First, purity is measured, not assumed. A piece stamped 916 is nominally 91.6% gold. Tested, it's often slightly different — 91.2%, 91.4%, occasionally higher. Older pieces, pieces made outside the hallmarking regime, and pieces that have been repaired vary more, because solder joints are usually a lower-grade alloy than the body of the piece. This is why any buyer worth dealing with tests in front of you, and why you should never accept a price based on the stamp alone." },
-      { type:'p',  text:"Second, jewellery isn't bullion yet. Before your gold can be sold at the benchmark rate it has to be assayed, melted and refined. That costs money, and it's a real cost the buyer carries, not a fee invented to take from you." },
-      { type:'p',  text:"Third, the buyer's margin. We're a business. We buy below the rate and sell at or near it, and the difference funds the testing equipment, the premises, the staff, the insurance on holding other people's gold, and a profit. Every buyer has this margin. The only question worth asking is whether they'll tell you what it is. Ours is 3–5% below live spot, depending on the piece and the quantity." },
-      { type:'p',  text:"For context, our own guides put a fair industry margin at 5–8%, and anything above 12% as a reason to walk away. We're publishing a number below the range we call fair, because the point of publishing it is that you can check it." },
-
-      { type:'h2', text:'Our formula, written out' },
-      { type:'p',  text:"Gross weight, minus stone and solder weight, gives net gold weight. Net gold weight multiplied by tested purity gives your pure gold content. Pure gold content multiplied by the live spot rate gives gross value. Take 3–5% off that, and you have your payout." },
-      { type:'p',  text:"That's the whole thing. Five lines. There's nothing behind it. If a buyer can't write their own version of this on a piece of paper for you, that tells you something worth knowing." },
-
-      { type:'nudge' },
-
-      { type:'h2', text:'A worked example, every number shown' },
-      { type:'p',  text:"A customer brings in a pair of 22K bangles with stone work. Figures below are illustrative — the rate moves daily." },
-      { type:'p',  text:"The bangles weigh 47.200g on the scale. That's the gross weight. The stones and lac are removed and weighed separately: 3.400g. That leaves a net gold weight of 43.800g." },
-      { type:'p',  text:"XRF puts the purity at 91.4%. So 43.800g at 91.4% gives 40.033g of actual pure gold." },
-      { type:'p',  text:"With live spot at ₹14,300 per gram, that gold is worth about ₹5,72,500 gross. At a 4% margin, the payout is roughly ₹5,49,500." },
-      { type:'p',  text:"Look at what happened at the top of that calculation. 47.2 grams of jewellery contained just over 40 grams of actual gold. That single line — gross weight versus pure gold content — accounts for more of the gap than our margin does, and it's the line most sellers have never had explained to them." },
-      { type:'p',  text:"And for comparison: the same bangles at a 12% margin would pay about ₹5,03,700. That's a difference of roughly ₹45,800 on one transaction, for gold that was tested identically." },
-
-      { type:'h2', text:'What we don\'t deduct' },
-      { type:'p',  text:"Making charges. When you bought that piece you paid for the goldsmith's labour and the showroom's design. That value is real, but it doesn't survive melting — the labour is gone the moment the piece goes into the crucible. Some buyers deduct a further percentage for making charges on resale anyway. There's no basis for it, and we don't." },
-      { type:'p',  text:"A separate wastage percentage. Modern refining recovers almost all of the gold that goes in. Buyers who deduct 5–8% as 'wastage' on top of their margin are charging you twice for the same thing. Our margin is the margin — there is no second deduction behind it under a different name." },
-      { type:'p',  text:"Anything discovered after you've agreed. The number we quote after testing is the number you're paid. If something changes the calculation, you see it before you agree, not after." },
-      { type:'p',  text:"The general principle: if you can't get a deduction explained in weight or percentage terms, it isn't a deduction — it's a discount being taken quietly." },
-
-      { type:'h2', text:'How to check any offer, including ours' },
-      { type:'p',  text:"You don't need a calculator for this. Ask the buyer for two numbers: your net gold weight and your tested purity. Multiply them, and you have your pure gold content in grams." },
-      { type:'p',  text:"Now divide the offer by that number. What you get is the effective rate per gram of pure gold you're actually being paid. Compare it to the day's 24K rate. The difference, as a percentage, is the buyer's entire take — margin, refining, and anything they didn't mention, all in one honest number." },
-      { type:'p',  text:"Run it on our offer. Run it on the shop down the road. It's the only comparison that means anything, because it strips out every difference in how deductions are named and just asks what you actually receive per gram of gold." },
-      { type:'p',  text:"If a buyer won't give you the net weight and the purity reading, you can't run this check — and that refusal is your answer." },
-    ],
-  },
-];
+// src/articles.json is shared with vite.config.js, which writes each article's full text into its
+// static HTML (/blog/<slug>) so crawlers see the content before JavaScript runs.
+const ARTICLES = ARTICLES_DATA;
 
 const MONTHS = { Jan:0, Feb:1, Mar:2, Apr:3, May:4, Jun:5, Jul:6, Aug:7, Sep:8, Oct:9, Nov:10, Dec:11 };
 
@@ -2948,8 +2799,28 @@ function BlogArticlePage({ navigate, slug }) {
             </button>
           </div>
         </div>
+
+        {/* Related articles: real <a href> links (crawlable), opened in-app via Link */}
+        <RelatedArticles slugs={article.related} navigate={navigate}/>
       </div>
     </div>
+  );
+}
+
+function RelatedArticles({ slugs, navigate, label = 'Related articles' }) {
+  const list = (slugs || []).map(s => ARTICLES.find(a => a.slug === s)).filter(Boolean);
+  if (!list.length) return null;
+  return (
+    <nav aria-label={label} style={{ marginTop:'28px', borderTop:'1px solid rgba(26,20,38,.08)', paddingTop:'22px' }}>
+      <div style={{ fontFamily:MONO, fontSize:'9px', fontWeight:500, letterSpacing:'0.16em', color:C.mute, marginBottom:'12px', textTransform:'uppercase' }}>{label}</div>
+      {list.map(a => (
+        <Link key={a.slug} to={`/blog/${a.slug}`} navigate={navigate}
+          style={{ display:'flex', alignItems:'center', justifyContent:'space-between', gap:'12px', padding:'14px 0', borderBottom:'1px solid rgba(26,20,38,.06)' }}>
+          <span style={{ fontFamily:SERIF, fontSize:'17px', fontWeight:350, lineHeight:1.3, letterSpacing:'-0.01em', color:C.ink }}>{a.title}</span>
+          <ArrowRight size={16} color={C.gold} style={{ flexShrink:0 }}/>
+        </Link>
+      ))}
+    </nav>
   );
 }
 
@@ -3636,6 +3507,11 @@ function MarginPage({ navigate, spot }) {
         )}
 
         {margin1 !== null && <ShareSection/>}
+
+        {/* bottom padding keeps the last link clear of the floating Share button */}
+        <div style={{ paddingBottom:'72px' }}>
+          <RelatedArticles slugs={['what-is-gold-buyer-margin', 'why-gold-buyers-pay-less-than-spot']} navigate={navigate} label="Learn more"/>
+        </div>
       </div>
 
       <FloatingShareButton highlighted={shareHighlighted}/>
