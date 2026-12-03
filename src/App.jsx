@@ -2248,46 +2248,23 @@ function HomePage({ navigate, spot }) {
       </main>
       <SiteFooter navigate={navigate}/>
       <FloatingWA/>
-      <DeferredBookingLayer spot={spot}/>
+      <BookingLayer spot={spot}/>
     </div>
   );
 }
 
 // ─── Sticky CTA bar + booking bottom sheet (homepage paths only) ──────────────────
-// Auto-open: once per session, when the visitor has been idle (no scroll, tap, click or key)
-// for IDLE_SECONDS. The timer restarts on every interaction, so active readers aren't interrupted.
-const BOOKING_SHEET = { IDLE_SECONDS: 5 };
+// Auto-open: once per session, only when BOTH thresholds are met: AUTO_OPEN_SECONDS on the
+// page AND AUTO_OPEN_SCROLL scroll depth (0–1). Tune here.
+const BOOKING_SHEET = { AUTO_OPEN_SECONDS: 5, AUTO_OPEN_SCROLL: 0.05 };
 const SHEET_SEEN_KEY = 'cm_sheet_seen';   // set on any open or submit → no auto-open again this session
-// Last interaction time, tracked from page load (the bar/sheet layer itself mounts a little later)
-let lastActivityAt = 0;
-if (typeof window !== 'undefined') {
-  const mark = () => { lastActivityAt = performance.now(); };
-  ['scroll', 'wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(ev => window.addEventListener(ev, mark, { passive:true, capture:true }));
-}
 const ssGet = k => { try { return sessionStorage.getItem(k); } catch { return null; } };
 const ssSet = (k, v) => { try { sessionStorage.setItem(k, v); } catch { /* storage blocked */ } };
 
-// Mounts the bar + sheet only after the page has loaded and gone idle, so they add nothing to
-// first paint. Its own state, so mounting re-renders only this wrapper, not the homepage.
-// (The auto-open timer counts from page load either way.)
-function DeferredBookingLayer({ spot }) {
-  const [ready, setReady] = useState(false);
-  useEffect(() => {
-    let cancelled = false, h = null;
-    const go = () => { if (!cancelled) setReady(true); };
-    const idle = () => { h = window.requestIdleCallback ? window.requestIdleCallback(go, { timeout:3000 }) : setTimeout(go, 1500); };
-    if (document.readyState === 'complete') idle(); else window.addEventListener('load', idle, { once:true });
-    return () => {
-      cancelled = true; window.removeEventListener('load', idle);
-      if (h !== null) { if (window.cancelIdleCallback && window.requestIdleCallback) window.cancelIdleCallback(h); else clearTimeout(h); }
-    };
-  }, []);
-  return ready ? <BookingLayer spot={spot}/> : null;
-}
-
+// The bar renders with the page (visible from first paint); the sheet's content mounts only
+// when it is first opened.
 function BookingLayer({ spot }) {
   const { t } = useT();
-  const [barOn, setBarOn]     = useState(false);
   const [open, setOpen]       = useState(false);
   const [mounted, setMounted] = useState(false);   // sheet content renders on first open only
   const trigger = useRef('tap');
@@ -2299,39 +2276,29 @@ function BookingLayer({ spot }) {
     track('booking_sheet_open', { trigger: trig });
   }, []);
   const closeSheet = useCallback(method => {
-    setOpen(false); setSeen(true);
+    setOpen(false);
     track('booking_sheet_dismiss', { trigger: trigger.current, method });
   }, []);
 
-  // Bar shows once the hero has scrolled out of view, or anywhere on the page once the
-  // sheet has been seen this session (opened and closed)
-  const [seen, setSeen] = useState(() => !!ssGet(SHEET_SEEN_KEY));
-  useEffect(() => {
-    const onScroll = () => {
-      const hero = document.getElementById('top');
-      setBarOn(hero ? hero.getBoundingClientRect().bottom < 0 : window.scrollY > 600);
-    };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive:true });
-    window.addEventListener('resize', onScroll);
-    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); };
-  }, []);
   // Lift the floating WhatsApp button above the bar while the bar is visible
-  useEffect(() => {
-    document.body.classList.toggle('cm-bar-on', (barOn || seen) && !open);
+  // (layout effect: applied before the first paint, so the button doesn't jump = no layout shift)
+  useLayoutEffect(() => {
+    document.body.classList.toggle('cm-bar-on', !open);
     return () => document.body.classList.remove('cm-bar-on');
-  }, [barOn, seen, open]);
+  }, [open]);
 
-  // Auto-open: once per session after IDLE_SECONDS without interaction; skipped while the
-  // visitor is at the booking form or typing, or while the page is scroll-locked (menu open)
+  // Auto-open: once per session after BOTH thresholds (time on page counts from navigation);
+  // skipped while the booking form is on screen, a field is focused, the page is
+  // scroll-locked (menu open) or the tab is in the background
   useEffect(() => {
     if (ssGet(SHEET_SEEN_KEY)) return undefined;
     let done = false;
-    function stop() { done = true; clearInterval(iv); }
+    const depth = () => { const max = document.documentElement.scrollHeight - window.innerHeight; return max > 0 ? window.scrollY / max : 0; };
+    function stop() { done = true; clearInterval(iv); window.removeEventListener('scroll', check); }
     function check() {
       if (done) return;
       if (ssGet(SHEET_SEEN_KEY)) { stop(); return; }
-      if ((performance.now() - lastActivityAt) / 1000 < BOOKING_SHEET.IDLE_SECONDS) return;
+      if (performance.now() / 1000 < BOOKING_SHEET.AUTO_OPEN_SECONDS || depth() < BOOKING_SHEET.AUTO_OPEN_SCROLL) return;
       if (document.visibilityState !== 'visible') return;
       if (document.body.style.overflow === 'hidden') return;
       const book = document.getElementById('book');
@@ -2341,10 +2308,11 @@ function BookingLayer({ spot }) {
       stop(); openSheet('auto');
     }
     const iv = setInterval(check, 250);
+    window.addEventListener('scroll', check, { passive:true });
     return stop;
   }, [openSheet]);
 
-  const barVisible = (barOn || seen) && !open;
+  const barVisible = !open;
   return (
     <>
       <div className="sbar" data-on={barVisible ? '' : undefined} aria-hidden={!barVisible} data-loc="sticky_bar">
