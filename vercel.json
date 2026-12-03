@@ -143,7 +143,7 @@
       "destination": "/blog/:slug.html"
     },
     {
-      "source": "/((?!api/).*)",
+      "source": "/((?!api/|\\.well-known/).*)",
       "destination": "/app.html"
     }
   ],

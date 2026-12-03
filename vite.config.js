@@ -43,6 +43,10 @@ const h = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>
 // before React renders the real page.
 const SSR_CSS = `<style>
 html,body{margin:0;background:#f6f2ea}
+/* Hidden from people: React replaces it within a moment. Crawlers read the HTML text regardless.
+   If JavaScript fails or is very slow, it becomes visible after 4s as a readable fallback. */
+.ssr{visibility:hidden;animation:ssrShow 0s linear 4s forwards}
+@keyframes ssrShow{to{visibility:visible}}
 .ssr{min-height:100vh;background:#f6f2ea;color:#1a1426;font-family:Inter,system-ui,sans-serif}
 .ssr-w{max-width:520px;margin:0 auto;padding:72px 18px 48px}.ssr-w.wide{max-width:760px}
 .ssr a{color:#2b1450}.ssr-k{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#b8883a;margin:0 0 12px}

@@ -297,7 +297,8 @@ function useTween(target, ms = 450) {
     const start = performance.now(), a = from.current ?? 0;
     let raf;
     const step = now => {
-      const p = Math.min(1, (now - start) / ms), e = 1 - Math.pow(1 - p, 3);
+      // rAF's timestamp can be slightly earlier than `start`; clamp so the first frame never goes negative
+      const p = Math.max(0, Math.min(1, (now - start) / ms)), e = 1 - Math.pow(1 - p, 3);
       const v = a + (target - a) * e;
       setVal(v); from.current = v;
       if (p < 1) raf = requestAnimationFrame(step);
@@ -1595,7 +1596,9 @@ function HeroEstimator({ spot, navigate }) {
     <div id="calculator" className="est" style={{ background:C.white, border:'1px solid rgba(184,136,58,.35)', borderRadius:'10px', boxShadow:'0 12px 32px rgba(43,20,80,.10)', padding:'18px', margin:'22px 0 16px', textAlign:'left' }}>
       <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', gap:'8px 16px', flexWrap:'wrap', marginBottom:'14px' }}>
         <div style={{ fontFamily:SERIF, fontSize:'19px', fontWeight:350, color:C.ink, letterSpacing:'-0.01em' }}>{t('calc_title')}</div>
-        <div style={{ display:'inline-flex', alignItems:'center', gap:'6px', fontFamily:SANS, fontSize:'12px', color:C.mute, whiteSpace:'nowrap' }}>
+        {/* fixed box: the rate counting up ("₹0" → "₹14,909") must not change its width or height,
+            or the row flips between one and two lines and the calculator jumps (CLS) */}
+        <div style={{ display:'inline-flex', alignItems:'center', justifyContent:'flex-end', gap:'6px', fontFamily:SANS, fontSize:'12px', lineHeight:'18px', height:'18px', minWidth:'150px', fontVariantNumeric:'tabular-nums', color:C.mute, whiteSpace:'nowrap' }}>
           <span key={r24} style={{ width:'6px', height:'6px', borderRadius:'50%', background:C.green, animation:'dotPing 1.2s ease-out 1' }}/>
           {t('est_live')} <b style={{ color:C.plum, fontWeight:600 }}>{r24 ? <>₹{fmt(Math.round(r24A || 0),0)}/g</> : <RateWait/>}</b>
         </div>
