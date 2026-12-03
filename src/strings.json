@@ -232,7 +232,16 @@
   "f_partner": "Partner Program",
   "f_rights": "All rights reserved.",
   "f_legal": "Gold rates shown on this website are indicative and update with the market; the final offer is made after testing your gold in front of you. Use of this website is subject to Carat Money's Terms of Service and Privacy Policy. By submitting your details, you consent to Carat Money contacting you about your enquiry and processing your information for that purpose.",
-  "wa_float": "Chat on WhatsApp"
+  "wa_float": "Chat on WhatsApp",
+  "sb_text": "Free gold valuation · Paid in 15 min",
+  "sb_btn": "Book free visit",
+  "bs_p2": "XRF purity test in front of you",
+  "bs_p3": "Paid in 15 min — UPI / bank",
+  "bs_p4": "Free home visit across Navi Mumbai",
+  "bs_close": "Close",
+  "git_grams": "Approx. gold weight (grams) · optional",
+  "git_grams_ph": "e.g. 25",
+  "bs_asof": "as of {time}"
  },
  "hi": {
   "nav_calc": "वैल्यू कैलकुलेटर",
@@ -537,7 +546,16 @@
   "f_partner": "पार्टनर प्रोग्राम",
   "f_rights": "सर्वाधिकार सुरक्षित।",
   "f_legal": "इस वेबसाइट पर दिखाए गए सोने के रेट सांकेतिक हैं और बाज़ार के साथ बदलते रहते हैं; अंतिम कीमत आपके सामने सोने की जाँच के बाद तय होती है। इस वेबसाइट का उपयोग Carat Money की सेवा की शर्तों और गोपनीयता नीति के अधीन है। अपनी जानकारी सबमिट करके, आप Carat Money द्वारा आपकी पूछताछ के बारे में संपर्क किए जाने और इसी उद्देश्य से आपकी जानकारी के उपयोग के लिए सहमति देते हैं।",
-  "wa_float": "WhatsApp पर चैट करें"
+  "wa_float": "WhatsApp पर चैट करें",
+  "sb_text": "मुफ़्त गोल्ड वैल्यूएशन · 15 मिनट में पेमेंट",
+  "sb_btn": "मुफ़्त विज़िट बुक करें",
+  "bs_p2": "आपके सामने XRF शुद्धता जाँच",
+  "bs_p3": "15 मिनट में पेमेंट — UPI / बैंक",
+  "bs_p4": "पूरे नवी मुंबई में मुफ़्त होम विज़िट",
+  "bs_close": "बंद करें",
+  "git_grams": "सोने का लगभग वज़न (ग्राम) · वैकल्पिक",
+  "git_grams_ph": "जैसे 25",
+  "bs_asof": "{time} के अनुसार"
  },
  "mr": {
   "nav_calc": "मूल्य कॅल्क्युलेटर",
@@ -842,7 +860,16 @@
   "f_partner": "पार्टनर प्रोग्राम",
   "f_rights": "सर्व हक्क राखीव.",
   "f_legal": "या वेबसाइटवर दाखवलेले सोन्याचे दर सूचक आहेत आणि बाजारानुसार बदलतात; अंतिम किंमत तुमच्यासमोर सोन्याची चाचणी केल्यानंतर निश्चित होते. या वेबसाइटचा वापर Carat Money च्या सेवा अटी आणि गोपनीयता धोरणाच्या अधीन आहे. तुमची माहिती सबमिट करून, तुमच्या चौकशीबद्दल Carat Money ने तुमच्याशी संपर्क साधण्यास आणि त्याच उद्देशासाठी तुमची माहिती वापरण्यास तुम्ही संमती देता.",
-  "wa_float": "WhatsApp वर चॅट करा"
+  "wa_float": "WhatsApp वर चॅट करा",
+  "sb_text": "मोफत सोन्याचे मूल्यांकन · 15 मिनिटांत पेमेंट",
+  "sb_btn": "मोफत भेट बुक करा",
+  "bs_p2": "तुमच्यासमोर XRF शुद्धता तपासणी",
+  "bs_p3": "15 मिनिटांत पेमेंट — UPI / बँक",
+  "bs_p4": "संपूर्ण नवी मुंबईत मोफत होम व्हिजिट",
+  "bs_close": "बंद करा",
+  "git_grams": "सोन्याचे अंदाजे वजन (ग्रॅम) · ऐच्छिक",
+  "git_grams_ph": "उदा. 25",
+  "bs_asof": "{time} नुसार"
  },
  "kn": {
   "nav_calc": "ಮೌಲ್ಯ ಕ್ಯಾಲ್ಕುಲೇಟರ್",
@@ -1147,6 +1174,15 @@
   "f_partner": "ಪಾರ್ಟ್ನರ್ ಪ್ರೋಗ್ರಾಂ",
   "f_rights": "ಎಲ್ಲ ಹಕ್ಕುಗಳನ್ನು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ.",
   "f_legal": "ಈ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ತೋರಿಸಿರುವ ಚಿನ್ನದ ದರಗಳು ಸೂಚಕ ಮಾತ್ರ ಮತ್ತು ಮಾರುಕಟ್ಟೆಯೊಂದಿಗೆ ಬದಲಾಗುತ್ತವೆ; ಅಂತಿಮ ಬೆಲೆಯನ್ನು ನಿಮ್ಮ ಮುಂದೆಯೇ ಚಿನ್ನವನ್ನು ಪರೀಕ್ಷಿಸಿದ ನಂತರ ದೃಢಪಡಿಸಲಾಗುತ್ತದೆ. ಈ ವೆಬ್‌ಸೈಟ್‌ನ ಬಳಕೆ Carat Money ಯ ಸೇವಾ ನಿಯಮಗಳು ಮತ್ತು ಗೌಪ್ಯತಾ ನೀತಿಗೆ ಒಳಪಟ್ಟಿರುತ್ತದೆ. ನಿಮ್ಮ ವಿವರಗಳನ್ನು ಸಲ್ಲಿಸುವ ಮೂಲಕ, ನಿಮ್ಮ ವಿಚಾರಣೆಯ ಕುರಿತು Carat Money ನಿಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಲು ಮತ್ತು ಅದೇ ಉದ್ದೇಶಕ್ಕಾಗಿ ನಿಮ್ಮ ಮಾಹಿತಿಯನ್ನು ಬಳಸಲು ನೀವು ಸಮ್ಮತಿಸುತ್ತೀರಿ.",
-  "wa_float": "WhatsApp ನಲ್ಲಿ ಚಾಟ್ ಮಾಡಿ"
+  "wa_float": "WhatsApp ನಲ್ಲಿ ಚಾಟ್ ಮಾಡಿ",
+  "sb_text": "ಉಚಿತ ಚಿನ್ನದ ಮೌಲ್ಯಮಾಪನ · 15 ನಿಮಿಷದಲ್ಲಿ ಪಾವತಿ",
+  "sb_btn": "ಉಚಿತ ಭೇಟಿ ಬುಕ್ ಮಾಡಿ",
+  "bs_p2": "ನಿಮ್ಮ ಮುಂದೆಯೇ XRF ಶುದ್ಧತೆ ಪರೀಕ್ಷೆ",
+  "bs_p3": "15 ನಿಮಿಷದಲ್ಲಿ ಪಾವತಿ — UPI / ಬ್ಯಾಂಕ್",
+  "bs_p4": "ನವಿ ಮುಂಬೈನಾದ್ಯಂತ ಉಚಿತ ಹೋಮ್ ವಿಸಿಟ್",
+  "bs_close": "ಮುಚ್ಚಿ",
+  "git_grams": "ಅಂದಾಜು ಚಿನ್ನದ ತೂಕ (ಗ್ರಾಂ) · ಐಚ್ಛಿಕ",
+  "git_grams_ph": "ಉದಾ. 25",
+  "bs_asof": "{time} ರ ಪ್ರಕಾರ"
  }
 }

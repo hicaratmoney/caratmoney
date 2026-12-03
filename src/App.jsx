@@ -766,6 +766,50 @@ const GLOBAL_CSS = `
   .git-fields { display:grid; gap:14px; grid-template-columns:1fr; }
   @media (min-width:768px)  { .git-fields { grid-template-columns:1fr 1fr; } .git-fields .git-pref { grid-column:1 / -1; } }
     .git-actions { display:grid; gap:10px; grid-template-columns:1fr; margin-top:18px; }
+  /* booking sheet + sticky bar */
+  .git.git-sheet { margin-top:12px; box-shadow:none; grid-template-columns:1fr; }
+  .git-sheet .git-body { padding:18px 16px; }
+  .git-sheet .git-actions { grid-template-columns:1fr; }
+  .sbar { position:fixed; left:0; right:0; bottom:0; z-index:95; display:flex; align-items:center; justify-content:space-between; gap:12px;
+    padding:10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); background:${C.plum}; color:${C.gold3};
+    border-top:1px solid rgba(224,183,101,.35); box-shadow:0 -6px 24px rgba(43,20,80,.25); transform:translateY(110%); visibility:hidden; transition:transform .3s ease, visibility 0s linear .3s; }
+  .sbar[data-on] { transform:none; visibility:visible; transition:transform .3s ease, visibility 0s; }
+  .sbar-t { font:500 13px/1.35 var(--f-sans); }
+  .sbar-b { flex-shrink:0; padding:11px 16px; border-radius:999px; border:none; cursor:pointer; background:${C.gold2}; color:${C.plum}; font:700 14px/1 var(--f-sans); white-space:nowrap; }
+  @media (min-width:768px) {
+    .sbar { left:auto; right:20px; bottom:20px; max-width:280px; flex-direction:column; align-items:stretch; padding:16px; border-radius:10px; border:1px solid rgba(224,183,101,.45); box-shadow:0 10px 30px rgba(43,20,80,.3); transform:translateY(calc(100% + 30px)); }
+    .sbar-b { padding:12px 16px; }
+  }
+  .wa-float { transition:bottom .3s ease; }
+  body.cm-bar-on .wa-float { bottom:calc(84px + env(safe-area-inset-bottom, 0px)) !important; }
+  .bs { position:fixed; inset:0; z-index:200; visibility:hidden; transition:visibility 0s linear .3s; }
+  .bs[data-open] { visibility:visible; transition:visibility 0s; }
+  .bs-backdrop { position:absolute; inset:0; background:rgba(26,20,38,.55); opacity:0; transition:opacity .3s ease; }
+  .bs[data-open] .bs-backdrop { opacity:1; }
+  .bs-panel { position:absolute; left:0; right:0; bottom:0; max-height:92dvh; overflow-y:auto; overscroll-behavior:contain; background:${C.plum}; color:${C.gold3};
+    border-radius:16px 16px 0 0; padding:8px 16px calc(16px + env(safe-area-inset-bottom, 0px)); transform:translateY(100%); transition:transform .3s cubic-bezier(.2,.8,.2,1); }
+  .bs[data-open] .bs-panel { transform:none; }
+  @media (min-width:768px) { .bs-panel { left:50%; right:auto; width:min(520px, calc(100vw - 40px)); transform:translate(-50%, calc(100% + 40px)); bottom:20px; border-radius:16px; max-height:calc(100dvh - 40px); }
+    .bs[data-open] .bs-panel { transform:translate(-50%, 0); } }
+  .bs-grab { width:40px; height:4px; border-radius:2px; background:rgba(241,215,141,.35); margin:4px auto 10px; }
+  .bs-head { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .bs-title { margin:0; font:350 24px/1.15 var(--f-serif); color:${C.white}; letter-spacing:-.01em; }
+  .bs-x { width:40px; height:40px; border-radius:50%; border:1px solid rgba(224,183,101,.35); background:transparent; color:${C.gold3}; display:flex; align-items:center; justify-content:center; cursor:pointer; flex-shrink:0; }
+  .bs-rate { margin-top:14px; padding:12px 14px; border:1px solid rgba(224,183,101,.3); border-radius:10px; background:rgba(255,255,255,.04); }
+  .bs-rate-k { font:600 11px/1 var(--f-mono); letter-spacing:.12em; text-transform:uppercase; color:rgba(241,215,141,.7); }
+  .bs-rate-row { display:flex; align-items:center; flex-wrap:wrap; gap:4px 10px; margin-top:8px; }
+  .bs-dot { width:9px; height:9px; border-radius:50%; background:${C.green}; box-shadow:0 0 0 0 rgba(37,211,102,.6), 0 0 8px rgba(37,211,102,.8); animation:bsPulse 2s ease-out infinite; flex-shrink:0; }
+  @keyframes bsPulse { 0% { box-shadow:0 0 0 0 rgba(37,211,102,.55), 0 0 8px rgba(37,211,102,.8); } 70% { box-shadow:0 0 0 8px rgba(37,211,102,0), 0 0 8px rgba(37,211,102,.8); } 100% { box-shadow:0 0 0 0 rgba(37,211,102,0), 0 0 8px rgba(37,211,102,.8); } }
+  @media (prefers-reduced-motion: reduce) { .bs-dot { animation:none; } }
+  .bs-rate-v { font:400 30px/1.05 var(--f-serif); color:${C.white}; letter-spacing:-.02em; }
+  .bs-rate-v small { font:500 14px/1 var(--f-sans); color:rgba(241,215,141,.75); margin-left:2px; }
+  .bs-rate-t { font:400 12px/1.3 var(--f-sans); color:rgba(241,215,141,.6); }
+  .bs-points { list-style:none; margin:14px 0 0; padding:0; display:grid; gap:10px; }
+  .bs-points li { display:flex; align-items:center; gap:10px; font:500 14px/1.4 var(--f-sans); color:${C.gold3}; }
+  .bs-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
+  .bs-btn { display:flex; align-items:center; justify-content:center; gap:8px; padding:13px 12px; border-radius:6px; font:600 15px/1 var(--f-sans); text-decoration:none; }
+  .bs-wa { background:${C.green}; color:${C.ink}; }
+  .bs-call { background:transparent; color:${C.gold3}; border:1.5px solid rgba(224,183,101,.45); }
   @media (min-width:768px) { .git-actions { grid-template-columns:auto auto; justify-content:start; align-items:center; gap:12px; } .git-actions .git-consent { grid-column:1 / -1; } }
   .seg { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
 
@@ -1256,10 +1300,14 @@ function BankDrop() {
   );
 }
 
-function GetInTouch() {
+// inSheet: the same form rendered inside the booking bottom sheet (no image, no #book id,
+// field ids prefixed so labels stay unique). Same fields, validation and submit flow.
+function GetInTouch({ inSheet = false }) {
   const { t, lang } = useT();
+  const fid = k => `${inSheet ? 'bs' : 'git'}-${k}`;
   const [name, setName]         = useState('');
   const [mobile, setMobile]     = useState('');
+  const [grams, setGrams]       = useState('');
   const [pref, setPref]         = useState('');
   const [urgent, setUrgent]     = useState(false);
   const [discreet, setDiscreet] = useState(false);
@@ -1268,6 +1316,7 @@ function GetInTouch() {
   const [tried, setTried]       = useState(false);
   const [sending, setSending]   = useState(false);
   const [sendErr, setSendErr]   = useState(false);
+  // required: name, mobile · optional: approximate grams, visit preference
   const valid    = name.trim().length >= 2 && /^[6-9]\d{9}$/.test(mobile);
   const prefEn   = pref === 'doorstep' ? 'Home visit' : pref === 'centre' ? 'Kharghar centre' : 'Not specified';
   const door     = pref === 'doorstep';
@@ -1281,10 +1330,10 @@ function GetInTouch() {
     if (!valid) { setTried(true); return; }
     if (hp || sending) return;
     setSending(true); setSendErr(false);
-    const ok = await postLead({ name:name.trim(), mobile, preference:prefEn, urgent:isUrgent, discreet:isDisc, woman_executive:isWoman, source:'Homepage · Book a free visit', lang, page:window.location.href });
+    const ok = await postLead({ name:name.trim(), mobile, grams:grams.trim(), preference:prefEn, urgent:isUrgent, discreet:isDisc, woman_executive:isWoman, source: inSheet ? 'Homepage · Booking sheet' : 'Homepage · Book a free visit', lang, page:window.location.href });
     if (!ok) { setSending(false); setSendErr(true); return; }
     // Mark a real submission: /thank-you fires generate_lead only when this flag is present
-    try { sessionStorage.setItem('cm_lead_ok', '1'); } catch { /* storage blocked */ }
+    try { sessionStorage.setItem('cm_lead_ok', '1'); sessionStorage.setItem(SHEET_SEEN_KEY, '1'); } catch { /* storage blocked */ }
     goTo(`/thank-you?lang=${encodeURIComponent(lang)}`);
   };
 
@@ -1304,23 +1353,27 @@ function GetInTouch() {
   );
 
   return (
-    <div id="book" className="git rv">
-      <div className="git-img hide-lt-lg">
+    <div id={inSheet ? undefined : 'book'} className={inSheet ? 'git git-sheet' : 'git rv'}>
+      {!inSheet && <div className="git-img hide-lt-lg">
         <img src="/img-sell.jpg" alt="" width="1310" height="701" loading="lazy" decoding="async" style={{ position:'absolute', inset:0, width:'100%', height:'100%', objectFit:'cover', objectPosition:'30% 25%' }}/>
         <div style={{ position:'absolute', inset:0, background:`linear-gradient(90deg, rgba(43,20,80,0) 75%, ${C.plum})` }}/>
-      </div>
+      </div>}
       <div className="git-body">
         <div className="git-fields">
           <div>
-            <label htmlFor="git-name" style={LBLD}>{t('git_name')}</label>
-            <input id="git-name" type="text" autoComplete="name" placeholder={t('git_name_ph')} value={name} onChange={e => setName(e.target.value)} style={INP}/>
+            <label htmlFor={fid('name')} style={LBLD}>{t('git_name')}</label>
+            <input id={fid('name')} type="text" autoComplete="name" placeholder={t('git_name_ph')} value={name} onChange={e => setName(e.target.value)} style={INP}/>
           </div>
           <div>
-            <label htmlFor="git-mobile" style={LBLD}>{t('git_mobile')}</label>
+            <label htmlFor={fid('mobile')} style={LBLD}>{t('git_mobile')}</label>
             <div style={{ display:'flex', alignItems:'center', background:C.white, borderRadius:'4px', border:'1.5px solid rgba(26,20,38,.18)', overflow:'hidden' }}>
               <span style={{ padding:'13px 12px 13px 14px', fontSize:'16px', color:C.mute, fontWeight:500, borderRight:'1px solid rgba(26,20,38,.12)', flexShrink:0, fontFamily:SANS }}>+91</span>
-              <input id="git-mobile" type="tel" inputMode="numeric" autoComplete="tel-national" placeholder={t('git_mobile_ph')} value={mobile} onChange={e => setMobile(e.target.value.replace(/\D/g,'').slice(0,10))} style={{ ...INP, border:'none', borderRadius:0, flex:1, minWidth:0 }}/>
+              <input id={fid('mobile')} type="tel" inputMode="numeric" autoComplete="tel-national" placeholder={t('git_mobile_ph')} value={mobile} onChange={e => setMobile(e.target.value.replace(/\D/g,'').slice(0,10))} style={{ ...INP, border:'none', borderRadius:0, flex:1, minWidth:0 }}/>
             </div>
+          </div>
+          <div>
+            <label htmlFor={fid('grams')} style={LBLD}>{t('git_grams')}</label>
+            <input id={fid('grams')} type="text" inputMode="decimal" autoComplete="off" placeholder={t('git_grams_ph')} value={grams} onChange={e => setGrams(e.target.value.replace(/[^\d.]/g, '').slice(0, 6))} style={INP}/>
           </div>
           <div className="git-pref">
             <div style={LBLD}>{t('git_pref')}</div>
@@ -1349,7 +1402,7 @@ function GetInTouch() {
           style={{ position:'absolute', left:'-9999px', width:'1px', height:'1px', opacity:0 }}/>
         <div className="git-actions">
           <BtnWhatsApp onClick={onBook} disabled={sending}><WhatsAppGlyph size={18} color={C.white}/> {sending ? t('git_sending') : t('git_book')}</BtnWhatsApp>
-          <CallPicker variant="gold-outline" full label={t('git_call')} source="get_in_touch" align="left"/>
+          {!inSheet && <CallPicker variant="gold-outline" full label={t('git_call')} source="get_in_touch" align="left"/>}
           <div className="git-consent" style={{ fontFamily:SANS, fontSize:'12px', color:'rgba(241,215,141,.7)', lineHeight:1.5 }}>{t('git_consent')}</div>
         </div>
         {tried && !valid && <div role="alert" style={{ marginTop:'10px', fontFamily:SANS, fontSize:'13px', color:'#FCA5A5', fontWeight:500 }}>{t('git_err')}</div>}
@@ -2127,7 +2180,7 @@ function SiteFooter({ navigate }) {
 function FloatingWA() {
   const { t } = useT();
   return (
-    <a href={WA_LINK} target="_blank" rel="noreferrer" data-loc="floating" aria-label={t('wa_float')} className="hide-d"
+    <a href={WA_LINK} target="_blank" rel="noreferrer" data-loc="floating" aria-label={t('wa_float')} className="hide-d wa-float"
       style={{ position:'fixed', right:'16px', bottom:'calc(16px + env(safe-area-inset-bottom, 0px))', zIndex:90, width:'56px', height:'56px', borderRadius:'50%', background:C.green, display:'flex', alignItems:'center', justifyContent:'center', boxShadow:'0 6px 20px rgba(37,211,102,.4)' }}>
       <WhatsAppGlyph size={28} color={C.white}/>
     </a>
@@ -2192,9 +2245,193 @@ function HomePage({ navigate, spot }) {
       </main>
       <SiteFooter navigate={navigate}/>
       <FloatingWA/>
+      <DeferredBookingLayer spot={spot}/>
     </div>
   );
 }
+
+// ─── Sticky CTA bar + booking bottom sheet (homepage paths only) ──────────────────
+// Auto-open thresholds: the sheet opens by itself once per session only after BOTH
+// AUTO_OPEN_SECONDS on the page AND AUTO_OPEN_SCROLL scroll depth (0–1).
+const BOOKING_SHEET = { AUTO_OPEN_SECONDS: 5, AUTO_OPEN_SCROLL: 0.10 };
+const SHEET_SEEN_KEY = 'cm_sheet_seen';   // set on any open or submit → no auto-open again this session
+const ssGet = k => { try { return sessionStorage.getItem(k); } catch { return null; } };
+const ssSet = (k, v) => { try { sessionStorage.setItem(k, v); } catch { /* storage blocked */ } };
+
+// Mounts the bar + sheet only after the page has loaded and gone idle, so they add nothing to
+// first paint. Its own state, so mounting re-renders only this wrapper, not the homepage.
+// (The auto-open timer counts from page load either way.)
+function DeferredBookingLayer({ spot }) {
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    let cancelled = false, h = null;
+    const go = () => { if (!cancelled) setReady(true); };
+    const idle = () => { h = window.requestIdleCallback ? window.requestIdleCallback(go, { timeout:3000 }) : setTimeout(go, 1500); };
+    if (document.readyState === 'complete') idle(); else window.addEventListener('load', idle, { once:true });
+    return () => {
+      cancelled = true; window.removeEventListener('load', idle);
+      if (h !== null) { if (window.cancelIdleCallback && window.requestIdleCallback) window.cancelIdleCallback(h); else clearTimeout(h); }
+    };
+  }, []);
+  return ready ? <BookingLayer spot={spot}/> : null;
+}
+
+function BookingLayer({ spot }) {
+  const { t } = useT();
+  const [barOn, setBarOn]     = useState(false);
+  const [open, setOpen]       = useState(false);
+  const [mounted, setMounted] = useState(false);   // sheet content renders on first open only
+  const trigger = useRef('tap');
+
+  const openSheet = useCallback(trig => {
+    trigger.current = trig;
+    ssSet(SHEET_SEEN_KEY, '1');
+    setMounted(true); setOpen(true);
+    track('booking_sheet_open', { trigger: trig });
+  }, []);
+  const closeSheet = useCallback(method => {
+    setOpen(false);
+    track('booking_sheet_dismiss', { trigger: trigger.current, method });
+  }, []);
+
+  // Bar shows once the hero has scrolled out of view
+  useEffect(() => {
+    const onScroll = () => {
+      const hero = document.getElementById('top');
+      setBarOn(hero ? hero.getBoundingClientRect().bottom < 0 : window.scrollY > 600);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive:true });
+    window.addEventListener('resize', onScroll);
+    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); };
+  }, []);
+  // Lift the floating WhatsApp button above the bar while the bar is visible
+  useEffect(() => {
+    document.body.classList.toggle('cm-bar-on', barOn && !open);
+    return () => document.body.classList.remove('cm-bar-on');
+  }, [barOn, open]);
+
+  // Auto-open: once per session, after BOTH thresholds; skipped while the visitor is at the form
+  useEffect(() => {
+    if (ssGet(SHEET_SEEN_KEY)) return undefined;
+    let done = false;
+    const depth = () => { const max = document.documentElement.scrollHeight - window.innerHeight; return max > 0 ? window.scrollY / max : 0; };
+    function stop() { done = true; clearInterval(iv); window.removeEventListener('scroll', check); }
+    function check() {
+      if (done) return;
+      if (ssGet(SHEET_SEEN_KEY)) { stop(); return; }
+      // seconds since the page started loading (performance.now() counts from navigation)
+      if (performance.now() / 1000 < BOOKING_SHEET.AUTO_OPEN_SECONDS || depth() < BOOKING_SHEET.AUTO_OPEN_SCROLL) return;
+      const book = document.getElementById('book');
+      if (book) { const r = book.getBoundingClientRect(); if (r.top < window.innerHeight && r.bottom > 0) return; }
+      const a = document.activeElement;
+      if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return;
+      stop(); openSheet('auto');
+    }
+    const iv = setInterval(check, 1000);
+    window.addEventListener('scroll', check, { passive:true });
+    return stop;
+  }, [openSheet]);
+
+  const barVisible = barOn && !open;
+  return (
+    <>
+      <div className="sbar" data-on={barVisible ? '' : undefined} aria-hidden={!barVisible} data-loc="sticky_bar">
+        <span className="sbar-t">{t('sb_text')}</span>
+        <button type="button" className="sbar-b" tabIndex={barVisible ? 0 : -1} onClick={() => openSheet('tap')}>{t('sb_btn')}</button>
+      </div>
+      {mounted && <BookingSheet open={open} onClose={closeSheet} spot={spot}/>}
+    </>
+  );
+}
+
+function BookingSheet({ open, onClose, spot }) {
+  const { t } = useT();
+  const panel = useRef(null), closeBtn = useRef(null), returnTo = useRef(null), drag = useRef(null);
+  // Live 24K rate: the same value as the header pill and hero (GST-inclusive display rate)
+  const r24 = spot && spot.display ? spot.display : null;
+  const asOf = spot && spot.updatedAt ? String(fmtTime(spot.updatedAt)).toUpperCase() : null;
+
+  // While open: lock page scroll, move focus in, Esc to close, keep Tab inside; restore on close
+  useEffect(() => {
+    if (!open) return undefined;
+    returnTo.current = document.activeElement;
+    const html = document.documentElement, body = document.body;
+    const prev = [html.style.overflow, body.style.overflow];
+    html.style.overflow = 'hidden'; body.style.overflow = 'hidden';
+    const raf = requestAnimationFrame(() => closeBtn.current && closeBtn.current.focus({ preventScroll:true }));
+    const onKey = e => {
+      if (e.key === 'Escape') { e.preventDefault(); onClose('esc'); return; }
+      if (e.key !== 'Tab' || !panel.current) return;
+      const f = [...panel.current.querySelectorAll('a[href], button:not([disabled]), input:not([tabindex="-1"])')].filter(el => el.offsetParent !== null);
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (!panel.current.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+      else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => {
+      cancelAnimationFrame(raf);
+      document.removeEventListener('keydown', onKey);
+      html.style.overflow = prev[0]; body.style.overflow = prev[1];
+      const el = returnTo.current;
+      if (el && el.focus && document.body.contains(el)) el.focus({ preventScroll:true });
+    };
+  }, [open, onClose]);
+
+  // Swipe down to dismiss (only from the top of the sheet's own scroll)
+  const onTouchStart = e => { if (panel.current && panel.current.scrollTop <= 0) drag.current = { y: e.touches[0].clientY, dy: 0 }; };
+  const onTouchMove = e => {
+    if (!drag.current || !panel.current) return;
+    const dy = Math.max(0, e.touches[0].clientY - drag.current.y);
+    drag.current.dy = dy;
+    panel.current.style.transition = 'none';
+    panel.current.style.transform = `translateY(${dy}px)`;
+  };
+  const onTouchEnd = () => {
+    if (!drag.current || !panel.current) return;
+    const { dy } = drag.current; drag.current = null;
+    panel.current.style.transition = ''; panel.current.style.transform = '';
+    if (dy > 90) onClose('swipe');
+  };
+
+  const points = [
+    [Microscope, t('bs_p2')],
+    [Wallet, t('bs_p3')],
+    [MapPin, t('bs_p4')],
+  ];
+  return (
+    <div className="bs" data-open={open ? '' : undefined} aria-hidden={!open}>
+      <div className="bs-backdrop" onClick={() => onClose('backdrop')}/>
+      <div className="bs-panel" ref={panel} role="dialog" aria-modal="true" aria-labelledby="bs-title" data-loc="booking_sheet"
+        onTouchStart={onTouchStart} onTouchMove={onTouchMove} onTouchEnd={onTouchEnd} onTouchCancel={onTouchEnd}>
+        <div className="bs-grab" aria-hidden="true"/>
+        <div className="bs-head">
+          <h2 id="bs-title" className="bs-title">{t('git_title')}</h2>
+          <button type="button" ref={closeBtn} className="bs-x" aria-label={t('bs_close')} onClick={() => onClose('close')}><X size={20}/></button>
+        </div>
+        <div className="bs-rate">
+          <div className="bs-rate-k">{t('ty_rate')}</div>
+          <div className="bs-rate-row">
+            <span className="bs-dot" aria-hidden="true"/>
+            <span className="bs-rate-v">{r24 ? <>₹{fmt(r24, 0)}<small>/g</small></> : <RateWait/>}</span>
+            <span className="bs-rate-t">{asOf ? fill(t('bs_asof'), { time: asOf }) : spot && spot.error ? t('rate_unavailable') : t('rate_fetching')}</span>
+          </div>
+        </div>
+        <ul className="bs-points">
+          {points.map(([I, txt], i) => <li key={i}><I size={18} color={C.gold2} strokeWidth={1.9}/><span>{txt}</span></li>)}
+        </ul>
+        <GetInTouch inSheet/>
+        <div className="bs-row">
+          <a href={WA_LINK} target="_blank" rel="noreferrer" className="bs-btn bs-wa"><WhatsAppGlyph size={18} color={C.ink}/> WhatsApp</a>
+          <a href="tel:+918169874545" className="bs-btn bs-call"><Phone size={17}/> {t('call')}</a>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 
 // ═════════════════════════════════════════════════════════════════════════════
 //  OTHER PAGES (logic unchanged — only bug fixes)
