@@ -782,7 +782,29 @@ const GLOBAL_CSS = `
     .sbar-b { padding:12px 16px; }
   }
   .wa-float { transition:bottom .3s ease; }
-  body.cm-bar-on .wa-float { bottom:calc(84px + env(safe-area-inset-bottom, 0px)) !important; }
+  body.cm-bar-on .wa-float { bottom:calc(var(--cm-bottom-ui, 68px) + 16px) !important; }
+  /* small auto card: the bar grows upward to show the live rate (stays well under 25% of a phone screen) */
+  .sbar.sbar-peek { flex-wrap:wrap; row-gap:6px; padding-top:10px; border-radius:14px 14px 0 0; }
+  .pk-top, .pk-rate { animation:pkIn .35s cubic-bezier(.2,.8,.2,1); }
+  @keyframes pkIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
+  .pk-top { flex-basis:100%; display:flex; align-items:center; justify-content:space-between; }
+  .pk-k { font:600 10.5px/1 var(--f-mono); letter-spacing:.12em; text-transform:uppercase; color:rgba(241,215,141,.7); }
+  .pk-x { width:32px; height:32px; margin:-6px -6px -6px 0; border-radius:50%; border:1px solid rgba(224,183,101,.35); background:transparent; color:${C.gold3}; display:flex; align-items:center; justify-content:center; cursor:pointer; }
+  .pk-rate { display:flex; align-items:center; gap:10px; min-width:0; }
+  .pk-v { font:400 26px/1.05 var(--f-serif); color:${C.white}; letter-spacing:-.02em; }
+  .pk-v small { font:500 13px/1 var(--f-sans); color:rgba(241,215,141,.75); margin-left:2px; }
+  .pk-t { font:400 11px/1 var(--f-sans); letter-spacing:0; text-transform:none; color:rgba(241,215,141,.6); }
+  @media (min-width:768px) { .sbar.sbar-peek { border-radius:10px; flex-direction:row; align-items:center; } .sbar.sbar-peek .pk-rate { flex:1; } }
+  /* gold dot running round the button's border, leaving a fading trail */
+  @property --cm-a { syntax:'<angle>'; inherits:false; initial-value:0deg; }
+  .sbar-b { position:relative; isolation:isolate; }
+  .sbar-b.glow::before, .sbar-b.glow::after { content:''; position:absolute; inset:-2px; border-radius:inherit; padding:2px; pointer-events:none;
+    background:conic-gradient(from var(--cm-a), transparent 0deg, transparent 230deg, rgba(241,215,141,.12) 280deg, rgba(241,215,141,.7) 340deg, #fff8dc 356deg, transparent 360deg);
+    -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude;
+    animation:cmTrail 2.6s linear infinite; }
+  .sbar-b.glow::after { inset:-4px; padding:4px; filter:blur(4px); opacity:.85; }
+  @keyframes cmTrail { to { --cm-a:360deg; } }
+  @media (prefers-reduced-motion: reduce) { .sbar-b.glow::before, .sbar-b.glow::after { animation:none; background:rgba(241,215,141,.6); } .sbar-b.glow::after { display:none; } }
   .bs { position:fixed; inset:0; z-index:200; visibility:hidden; transition:visibility 0s linear .3s; }
   .bs[data-open] { visibility:visible; transition:visibility 0s; }
   .bs-backdrop { position:absolute; inset:0; background:rgba(26,20,38,.55); opacity:0; transition:opacity .3s ease; }
@@ -2254,9 +2276,11 @@ function HomePage({ navigate, spot }) {
 }
 
 // ─── Sticky CTA bar + booking bottom sheet (homepage paths only) ──────────────────
-// Auto-open: once per session, only when BOTH thresholds are met: AUTO_OPEN_SECONDS on the
-// page AND AUTO_OPEN_SCROLL scroll depth (0–1). Tune here.
-const BOOKING_SHEET = { AUTO_OPEN_SECONDS: 5, AUTO_OPEN_SCROLL: 0.05 };
+// Auto prompt: once per session, AUTO_OPEN_SECONDS after the page content has rendered, a SMALL card
+// rises in place of the bar (live rate + "Book free visit" + close). It never covers the page: per
+// Google's guidance on intrusive dialogs, the full booking sheet opens only when the visitor taps.
+// GLOW_AFTER_MS: when the button's gold trail starts (also counted from render).
+const BOOKING_SHEET = { AUTO_OPEN_SECONDS: 5, GLOW_AFTER_MS: 3000 };
 const SHEET_SEEN_KEY = 'cm_sheet_seen';   // set on any open or submit → no auto-open again this session
 const ssGet = k => { try { return sessionStorage.getItem(k); } catch { return null; } };
 const ssSet = (k, v) => { try { sessionStorage.setItem(k, v); } catch { /* storage blocked */ } };
@@ -2267,14 +2291,36 @@ function BookingLayer({ spot }) {
   const { t } = useT();
   const [open, setOpen]       = useState(false);
   const [mounted, setMounted] = useState(false);   // sheet content renders on first open only
+  const [peek, setPeek]       = useState(false);   // the small auto card
+  const [glow, setGlow]       = useState(false);
   const trigger = useRef('tap');
+  const bottomUi = useRef(null);
 
   const openSheet = useCallback(trig => {
     trigger.current = trig;
     ssSet(SHEET_SEEN_KEY, '1');
-    setMounted(true); setOpen(true);
+    setPeek(false); setMounted(true); setOpen(true);
     track('booking_sheet_open', { trigger: trig });
   }, []);
+  // Small auto card (not the sheet): events carry view:'card' so they stay separate in GA4
+  const showPeek = useCallback(() => {
+    ssSet(SHEET_SEEN_KEY, '1');
+    setPeek(true);
+    track('booking_sheet_open', { trigger: 'auto', view: 'card' });
+  }, []);
+  const closePeek = useCallback(method => {
+    setPeek(false);
+    track('booking_sheet_dismiss', { trigger: 'auto', view: 'card', method });
+  }, []);
+  // Esc closes the card
+  useEffect(() => {
+    if (!peek) return undefined;
+    const onKey = e => { if (e.key === 'Escape') closePeek('esc'); };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [peek, closePeek]);
+  // Gold trail on the "Book free visit" button, GLOW_AFTER_MS after the page has rendered; keeps going
+  useEffect(() => { const tm = setTimeout(() => setGlow(true), BOOKING_SHEET.GLOW_AFTER_MS); return () => clearTimeout(tm); }, []);
   const closeSheet = useCallback(method => {
     setOpen(false);
     track('booking_sheet_dismiss', { trigger: trigger.current, method });
@@ -2284,8 +2330,13 @@ function BookingLayer({ spot }) {
   // (layout effect: applied before the first paint, so the button doesn't jump = no layout shift)
   useLayoutEffect(() => {
     document.body.classList.toggle('cm-bar-on', !open);
-    return () => document.body.classList.remove('cm-bar-on');
-  }, [open]);
+    const el = bottomUi.current;
+    const setH = () => { if (el) document.documentElement.style.setProperty('--cm-bottom-ui', `${el.getBoundingClientRect().height}px`); };
+    setH();
+    const ro = el && window.ResizeObserver ? new ResizeObserver(setH) : null;
+    if (ro) ro.observe(el);
+    return () => { document.body.classList.remove('cm-bar-on'); if (ro) ro.disconnect(); };
+  }, [open, peek]);
 
   // Auto-open: once per session after BOTH thresholds (time on page counts from navigation);
   // skipped while the booking form is on screen, a field is focused, the page is
@@ -2293,31 +2344,44 @@ function BookingLayer({ spot }) {
   useEffect(() => {
     if (ssGet(SHEET_SEEN_KEY)) return undefined;
     let done = false;
-    const depth = () => { const max = document.documentElement.scrollHeight - window.innerHeight; return max > 0 ? window.scrollY / max : 0; };
-    function stop() { done = true; clearInterval(iv); window.removeEventListener('scroll', check); }
+    const t0 = performance.now();   // this layer renders together with the page content
+    function stop() { done = true; clearInterval(iv); }
     function check() {
       if (done) return;
       if (ssGet(SHEET_SEEN_KEY)) { stop(); return; }
-      if (performance.now() / 1000 < BOOKING_SHEET.AUTO_OPEN_SECONDS || depth() < BOOKING_SHEET.AUTO_OPEN_SCROLL) return;
+      if ((performance.now() - t0) / 1000 < BOOKING_SHEET.AUTO_OPEN_SECONDS) return;
       if (document.visibilityState !== 'visible') return;
       if (document.body.style.overflow === 'hidden') return;
       const book = document.getElementById('book');
       if (book) { const r = book.getBoundingClientRect(); if (r.top < window.innerHeight && r.bottom > 0) return; }
       const a = document.activeElement;
       if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return;
-      stop(); openSheet('auto');
+      stop(); showPeek();
     }
     const iv = setInterval(check, 250);
-    window.addEventListener('scroll', check, { passive:true });
     return stop;
-  }, [openSheet]);
+  }, [showPeek]);
 
   const barVisible = !open;
+  const r24 = spot && spot.display ? spot.display : null;
+  const asOf = spot && spot.updatedAt ? String(fmtTime(spot.updatedAt)).toUpperCase() : null;
   return (
     <>
-      <div className="sbar" data-on={barVisible ? '' : undefined} aria-hidden={!barVisible} data-loc="sticky_bar">
-        <span className="sbar-t">{t('sb_text')}</span>
-        <button type="button" className="sbar-b" tabIndex={barVisible ? 0 : -1} onClick={() => openSheet('tap')}>{t('sb_btn')}</button>
+      <div ref={bottomUi} className={`sbar${peek ? ' sbar-peek' : ''}`} data-on={barVisible ? '' : undefined} aria-hidden={!barVisible} data-loc="sticky_bar"
+        role={peek ? 'region' : undefined} aria-label={peek ? t('sb_btn') : undefined}>
+        {peek && (
+          <div className="pk-top">
+            <span className="pk-k">{t('ty_rate')}{asOf && <span className="pk-t"> · {asOf}</span>}</span>
+            <button type="button" className="pk-x" aria-label={t('bs_close')} onClick={() => closePeek('close')}><X size={16}/></button>
+          </div>
+        )}
+        {peek ? (
+          <div className="pk-rate">
+            <span className="bs-dot" aria-hidden="true"/>
+            <span className="pk-v">{r24 ? <>₹{fmt(r24, 0)}<small>/g</small></> : <RateWait/>}</span>
+          </div>
+        ) : <span className="sbar-t">{t('sb_text')}</span>}
+        <button type="button" className={`sbar-b${glow ? ' glow' : ''}`} tabIndex={barVisible ? 0 : -1} onClick={() => openSheet(peek ? 'card' : 'tap')}>{t('sb_btn')}</button>
       </div>
       {mounted && <BookingSheet open={open} onClose={closeSheet} spot={spot}/>}
     </>
@@ -2395,7 +2459,7 @@ function BookingSheet({ open, onClose, spot }) {
           <div className="bs-rate-row">
             <span className="bs-dot" aria-hidden="true"/>
             <span className="bs-rate-v">{r24 ? <>₹{fmt(r24, 0)}<small>/g</small></> : <RateWait/>}</span>
-            <span className="bs-rate-t">{asOf ? fill(t('bs_asof'), { time: asOf }) : spot && spot.error ? t('rate_unavailable') : t('rate_fetching')}</span>
+            <span className="bs-rate-t">{asOf ? asOf : spot && spot.error ? t('rate_unavailable') : t('rate_fetching')}</span>
           </div>
         </div>
         <ul className="bs-points">

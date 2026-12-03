@@ -240,8 +240,7 @@
   "bs_p4": "Free home visit across Navi Mumbai",
   "bs_close": "Close",
   "git_grams": "Approx. gold weight (grams) · optional",
-  "git_grams_ph": "e.g. 25",
-  "bs_asof": "as of {time}"
+  "git_grams_ph": "e.g. 25"
  },
  "hi": {
   "nav_calc": "वैल्यू कैलकुलेटर",
@@ -554,8 +553,7 @@
   "bs_p4": "पूरे नवी मुंबई में मुफ़्त होम विज़िट",
   "bs_close": "बंद करें",
   "git_grams": "सोने का लगभग वज़न (ग्राम) · वैकल्पिक",
-  "git_grams_ph": "जैसे 25",
-  "bs_asof": "{time} के अनुसार"
+  "git_grams_ph": "जैसे 25"
  },
  "mr": {
   "nav_calc": "मूल्य कॅल्क्युलेटर",
@@ -868,8 +866,7 @@
   "bs_p4": "संपूर्ण नवी मुंबईत मोफत होम व्हिजिट",
   "bs_close": "बंद करा",
   "git_grams": "सोन्याचे अंदाजे वजन (ग्रॅम) · ऐच्छिक",
-  "git_grams_ph": "उदा. 25",
-  "bs_asof": "{time} नुसार"
+  "git_grams_ph": "उदा. 25"
  },
  "kn": {
   "nav_calc": "ಮೌಲ್ಯ ಕ್ಯಾಲ್ಕುಲೇಟರ್",
@@ -1182,7 +1179,6 @@
   "bs_p4": "ನವಿ ಮುಂಬೈನಾದ್ಯಂತ ಉಚಿತ ಹೋಮ್ ವಿಸಿಟ್",
   "bs_close": "ಮುಚ್ಚಿ",
   "git_grams": "ಅಂದಾಜು ಚಿನ್ನದ ತೂಕ (ಗ್ರಾಂ) · ಐಚ್ಛಿಕ",
-  "git_grams_ph": "ಉದಾ. 25",
-  "bs_asof": "{time} ರ ಪ್ರಕಾರ"
+  "git_grams_ph": "ಉದಾ. 25"
  }
 }
