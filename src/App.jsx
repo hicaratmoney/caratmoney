@@ -807,9 +807,10 @@ const GLOBAL_CSS = `
   .sbar-b.glow::before, .sbar-b.glow::after { content:''; position:absolute; inset:-2px; border-radius:inherit; padding:2px; pointer-events:none;
     background:conic-gradient(from var(--cm-a), transparent 0deg, transparent 230deg, rgba(241,215,141,.12) 280deg, rgba(241,215,141,.7) 340deg, #fff8dc 356deg, transparent 360deg);
     -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude;
-    animation:cmTrail 2.6s linear infinite; }
+    animation:cmTrail 8.8s linear infinite; }
   .sbar-b.glow::after { inset:-4px; padding:4px; filter:blur(4px); opacity:.85; }
-  @keyframes cmTrail { to { --cm-a:360deg; } }
+  /* 3 laps of 2.6s (7.8s), then the dot rests hidden for 1s; repeat (8.8s per cycle) */
+  @keyframes cmTrail { 0% { --cm-a:0deg; opacity:1; } 88.6% { --cm-a:1080deg; opacity:1; } 89.5% { --cm-a:1080deg; opacity:0; } 100% { --cm-a:1080deg; opacity:0; } }
   @media (prefers-reduced-motion: reduce) { .sbar-b.glow::before, .sbar-b.glow::after { animation:none; background:rgba(241,215,141,.6); } .sbar-b.glow::after { display:none; } }
   .bs { position:fixed; inset:0; z-index:200; visibility:hidden; transition:visibility 0s linear .3s; }
   .bs[data-open] { visibility:visible; transition:visibility 0s; }
