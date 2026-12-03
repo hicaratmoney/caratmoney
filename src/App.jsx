@@ -784,17 +784,23 @@ const GLOBAL_CSS = `
   .wa-float { transition:bottom .3s ease; }
   body.cm-bar-on .wa-float { bottom:calc(var(--cm-bottom-ui, 68px) + 16px) !important; }
   /* small auto card: the bar grows upward to show the live rate (stays well under 25% of a phone screen) */
-  .sbar.sbar-peek { flex-wrap:wrap; row-gap:6px; padding-top:10px; border-radius:14px 14px 0 0; }
+  /* card layout: grid, so the rate, the line and the button each keep their own cell (no squeezing) */
+  .sbar.sbar-peek { display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"top top" "rate btn" "txt btn";
+    column-gap:12px; row-gap:2px; align-items:center; padding-top:10px; border-radius:14px 14px 0 0; }
+  .sbar-peek .pk-top { grid-area:top; margin-bottom:4px; }
+  .sbar-peek .pk-rate { grid-area:rate; }
+  .sbar-peek .sbar-t { grid-area:txt; font-size:12px; line-height:1.3; }
+  .sbar-peek .sbar-b { grid-area:btn; align-self:center; }
   .pk-top, .pk-rate { animation:pkIn .35s cubic-bezier(.2,.8,.2,1); }
   @keyframes pkIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
-  .pk-top { flex-basis:100%; display:flex; align-items:center; justify-content:space-between; }
+  .pk-top { display:flex; align-items:center; justify-content:space-between; }
   .pk-k { font:600 10.5px/1 var(--f-mono); letter-spacing:.12em; text-transform:uppercase; color:rgba(241,215,141,.7); }
   .pk-x { width:32px; height:32px; margin:-6px -6px -6px 0; border-radius:50%; border:1px solid rgba(224,183,101,.35); background:transparent; color:${C.gold3}; display:flex; align-items:center; justify-content:center; cursor:pointer; }
-  .pk-rate { display:flex; align-items:center; gap:10px; min-width:0; }
+  .pk-rate { display:flex; align-items:center; gap:10px; white-space:nowrap; }
   .pk-v { font:400 26px/1.05 var(--f-serif); color:${C.white}; letter-spacing:-.02em; }
   .pk-v small { font:500 13px/1 var(--f-sans); color:rgba(241,215,141,.75); margin-left:2px; }
   .pk-t { font:400 11px/1 var(--f-sans); letter-spacing:0; text-transform:none; color:rgba(241,215,141,.6); }
-  @media (min-width:768px) { .sbar.sbar-peek { border-radius:10px; flex-direction:row; align-items:center; } .sbar.sbar-peek .pk-rate { flex:1; } }
+  @media (min-width:768px) { .sbar.sbar-peek { border-radius:10px; grid-template-columns:1fr; grid-template-areas:"top" "rate" "txt" "btn"; row-gap:6px; } .sbar-peek .sbar-b { align-self:stretch; margin-top:4px; } }
   /* gold dot running round the button's border, leaving a fading trail */
   @property --cm-a { syntax:'<angle>'; inherits:false; initial-value:0deg; }
   .sbar-b { position:relative; isolation:isolate; }
@@ -2375,12 +2381,13 @@ function BookingLayer({ spot }) {
             <button type="button" className="pk-x" aria-label={t('bs_close')} onClick={() => closePeek('close')}><X size={16}/></button>
           </div>
         )}
-        {peek ? (
+        {peek && (
           <div className="pk-rate">
             <span className="bs-dot" aria-hidden="true"/>
             <span className="pk-v">{r24 ? <>₹{fmt(r24, 0)}<small>/g</small></> : <RateWait/>}</span>
           </div>
-        ) : <span className="sbar-t">{t('sb_text')}</span>}
+        )}
+        <span className="sbar-t">{t('sb_text')}</span>
         <button type="button" className={`sbar-b${glow ? ' glow' : ''}`} tabIndex={barVisible ? 0 : -1} onClick={() => openSheet(peek ? 'card' : 'tap')}>{t('sb_btn')}</button>
       </div>
       {mounted && <BookingSheet open={open} onClose={closeSheet} spot={spot}/>}
