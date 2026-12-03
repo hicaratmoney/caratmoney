@@ -2254,10 +2254,16 @@ function HomePage({ navigate, spot }) {
 }
 
 // ─── Sticky CTA bar + booking bottom sheet (homepage paths only) ──────────────────
-// Auto-open thresholds: the sheet opens by itself once per session only after BOTH
-// AUTO_OPEN_SECONDS on the page AND AUTO_OPEN_SCROLL scroll depth (0–1).
-const BOOKING_SHEET = { AUTO_OPEN_SECONDS: 5, AUTO_OPEN_SCROLL: 0.10 };
+// Auto-open: once per session, when the visitor has been idle (no scroll, tap, click or key)
+// for IDLE_SECONDS. The timer restarts on every interaction, so active readers aren't interrupted.
+const BOOKING_SHEET = { IDLE_SECONDS: 5 };
 const SHEET_SEEN_KEY = 'cm_sheet_seen';   // set on any open or submit → no auto-open again this session
+// Last interaction time, tracked from page load (the bar/sheet layer itself mounts a little later)
+let lastActivityAt = 0;
+if (typeof window !== 'undefined') {
+  const mark = () => { lastActivityAt = performance.now(); };
+  ['scroll', 'wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(ev => window.addEventListener(ev, mark, { passive:true, capture:true }));
+}
 const ssGet = k => { try { return sessionStorage.getItem(k); } catch { return null; } };
 const ssSet = (k, v) => { try { sessionStorage.setItem(k, v); } catch { /* storage blocked */ } };
 
@@ -2293,11 +2299,13 @@ function BookingLayer({ spot }) {
     track('booking_sheet_open', { trigger: trig });
   }, []);
   const closeSheet = useCallback(method => {
-    setOpen(false);
+    setOpen(false); setSeen(true);
     track('booking_sheet_dismiss', { trigger: trigger.current, method });
   }, []);
 
-  // Bar shows once the hero has scrolled out of view
+  // Bar shows once the hero has scrolled out of view, or anywhere on the page once the
+  // sheet has been seen this session (opened and closed)
+  const [seen, setSeen] = useState(() => !!ssGet(SHEET_SEEN_KEY));
   useEffect(() => {
     const onScroll = () => {
       const hero = document.getElementById('top');
@@ -2310,33 +2318,33 @@ function BookingLayer({ spot }) {
   }, []);
   // Lift the floating WhatsApp button above the bar while the bar is visible
   useEffect(() => {
-    document.body.classList.toggle('cm-bar-on', barOn && !open);
+    document.body.classList.toggle('cm-bar-on', (barOn || seen) && !open);
     return () => document.body.classList.remove('cm-bar-on');
-  }, [barOn, open]);
+  }, [barOn, seen, open]);
 
-  // Auto-open: once per session, after BOTH thresholds; skipped while the visitor is at the form
+  // Auto-open: once per session after IDLE_SECONDS without interaction; skipped while the
+  // visitor is at the booking form or typing, or while the page is scroll-locked (menu open)
   useEffect(() => {
     if (ssGet(SHEET_SEEN_KEY)) return undefined;
     let done = false;
-    const depth = () => { const max = document.documentElement.scrollHeight - window.innerHeight; return max > 0 ? window.scrollY / max : 0; };
-    function stop() { done = true; clearInterval(iv); window.removeEventListener('scroll', check); }
+    function stop() { done = true; clearInterval(iv); }
     function check() {
       if (done) return;
       if (ssGet(SHEET_SEEN_KEY)) { stop(); return; }
-      // seconds since the page started loading (performance.now() counts from navigation)
-      if (performance.now() / 1000 < BOOKING_SHEET.AUTO_OPEN_SECONDS || depth() < BOOKING_SHEET.AUTO_OPEN_SCROLL) return;
+      if ((performance.now() - lastActivityAt) / 1000 < BOOKING_SHEET.IDLE_SECONDS) return;
+      if (document.visibilityState !== 'visible') return;
+      if (document.body.style.overflow === 'hidden') return;
       const book = document.getElementById('book');
       if (book) { const r = book.getBoundingClientRect(); if (r.top < window.innerHeight && r.bottom > 0) return; }
       const a = document.activeElement;
       if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return;
       stop(); openSheet('auto');
     }
-    const iv = setInterval(check, 1000);
-    window.addEventListener('scroll', check, { passive:true });
+    const iv = setInterval(check, 250);
     return stop;
   }, [openSheet]);
 
-  const barVisible = barOn && !open;
+  const barVisible = (barOn || seen) && !open;
   return (
     <>
       <div className="sbar" data-on={barVisible ? '' : undefined} aria-hidden={!barVisible} data-loc="sticky_bar">
