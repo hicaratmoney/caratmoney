@@ -605,7 +605,7 @@ const GLOBAL_CSS = `
   .cm-motion .rv[data-in] { opacity:1; transform:none; }
   @keyframes shimmer { 0%, 72% { transform:translateX(-130%) skewX(-18deg); } 100% { transform:translateX(230%) skewX(-18deg); } }
   .hero-mark-svg { overflow:hidden; border-radius:50%; }
-  .cm-menu-open .hero-fly { display:none; }
+  .cm-menu-open .hero-fly, .cm-sheet-open .hero-fly { display:none; }
   .cm-shimmer { position:absolute; top:0; left:0; width:45%; height:100%; pointer-events:none; background:linear-gradient(90deg, rgba(255,255,255,0), rgba(255,246,214,.55), rgba(255,255,255,0)); animation:shimmer 7s ease-in-out 4.2s infinite; transform:translateX(-130%) skewX(-18deg); mix-blend-mode:soft-light; }
   @keyframes popIn  { 0% { transform:scale(.6); opacity:0; } 70% { transform:scale(1.08); opacity:1; } 100% { transform:scale(1); } }
   @keyframes glowGreen { 0% { box-shadow:0 0 0 0 rgba(37,211,102,.55); } 100% { box-shadow:0 0 0 16px rgba(37,211,102,0); } }
@@ -2406,6 +2406,8 @@ function BookingSheet({ open, onClose, spot }) {
   // While open: lock page scroll, move focus in, Esc to close, keep Tab inside; restore on close
   useEffect(() => {
     if (!open) return undefined;
+    // hide the hero's gold-bar → rupee animation while the sheet is open (same as with the menu)
+    document.documentElement.classList.add('cm-sheet-open');
     returnTo.current = document.activeElement;
     const html = document.documentElement, body = document.body;
     const prev = [html.style.overflow, body.style.overflow];
@@ -2424,6 +2426,7 @@ function BookingSheet({ open, onClose, spot }) {
     document.addEventListener('keydown', onKey);
     return () => {
       cancelAnimationFrame(raf);
+      document.documentElement.classList.remove('cm-sheet-open');
       document.removeEventListener('keydown', onKey);
       html.style.overflow = prev[0]; body.style.overflow = prev[1];
       const el = returnTo.current;
