@@ -328,8 +328,72 @@ function CountUp({ text, ms = 1400, delay = 300 }) {
 
 // ─── Contact, WhatsApp, analytics & lead capture ──────────────────────────────
 const WA_MSG  = "Hi. I'm interested in selling gold.";
-const waUrl   = text => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
-const WA_LINK = waUrl(WA_MSG);
+
+// ─── Ad-click attribution (for uploading qualified leads / deals back to Google Ads) ──
+// On landing, Google's click id (gclid, or gbraid/wbraid on iOS) is kept for 90 days.
+// Every WhatsApp message to us carries a short per-browser ref code ("Ref: K7Q2"); each
+// WhatsApp tap logs ref + click id to the "WhatsApp refs" tab, and form leads carry both,
+// so a chat or form lead can be matched to the ad click that brought it.
+const ATTR_KEY = 'cm_attr';
+const REF_KEY  = 'cm_ref';
+const ATTR_TTL = 90 * 24 * 3600 * 1000;
+function captureAttribution() {
+  try {
+    const q = new URLSearchParams(window.location.search);
+    const gclid = q.get('gclid'), gbraid = q.get('gbraid'), wbraid = q.get('wbraid');
+    if (!gclid && !gbraid && !wbraid) return;
+    localStorage.setItem(ATTR_KEY, JSON.stringify({
+      gclid: gclid || '', gbraid: gbraid || '', wbraid: wbraid || '',
+      click_ts: new Date().toISOString(), landing: window.location.pathname,
+    }));
+  } catch { /* storage blocked */ }
+}
+if (typeof window !== 'undefined') captureAttribution();
+function getAttribution() {
+  try {
+    const a = JSON.parse(localStorage.getItem(ATTR_KEY) || 'null');
+    if (a && Date.now() - Date.parse(a.click_ts) < ATTR_TTL) return a;
+  } catch { /* ignore */ }
+  return null;
+}
+function getRef() {
+  try {
+    let r = localStorage.getItem(REF_KEY);
+    if (!/^[A-Z2-9]{4}$/.test(r || '')) {
+      const abc = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', b = new Uint8Array(4);
+      crypto.getRandomValues(b);
+      r = Array.from(b, x => abc[x % abc.length]).join('');
+      localStorage.setItem(REF_KEY, r);
+    }
+    return r;
+  } catch { return ''; }
+}
+// Fields added to every lead row and WhatsApp log row.
+function attrFields() {
+  const a = getAttribution() || {};
+  return { ref: getRef(), gclid: a.gclid || '', gbraid: a.gbraid || '', wbraid: a.wbraid || '', click_ts: a.click_ts || '' };
+}
+function withRef(text) {
+  const r = getRef();
+  if (!r || /\bRef: [A-Z2-9]{4}\b/.test(text || '')) return text || '';
+  return `${text || 'Hi Carat Money.'}\n\nRef: ${r}`;
+}
+// Fire-and-forget row in the "WhatsApp refs" tab (no email). Never blocks WhatsApp opening.
+function logWaRef(location) {
+  if (!LEADS_URL) return;
+  try {
+    fetch(LEADS_URL, {
+      method:'POST', mode:'no-cors', keepalive:true,
+      headers:{ 'Content-Type':'text/plain;charset=utf-8' },
+      body: JSON.stringify({ type:'wa_ref', location: location || '', page: window.location.href, ...attrFields(), ts: new Date().toISOString() }),
+    }).catch(() => {});
+  } catch { /* ignore */ }
+}
+
+const waUrl   = text => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(withRef(text))}`;
+// Static links (header, menu, floating button…) carry no ref until clicked: the click
+// listener in useClickTracking adds it at tap time.
+const WA_LINK = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WA_MSG)}`;
 const CALL_NUMBERS = [
   { tel:'+918169874545', label:'816 987 4545' },
   { tel:'+919653456868', label:'965 345 6868' },
@@ -348,6 +412,13 @@ function openWA(text, location, extra) {
       location, ...(extra || {}), transport_type: 'beacon', event_callback: () => {}, event_timeout: 1500,
     });
   } catch { /* ignore */ }
+  logWaRef(location);
+  window.open(waUrl(text), '_blank');
+}
+// For WhatsApp buttons that don't count as a seller lead (blog, buy coins, margin tool):
+// adds the ref and logs it, without firing whatsapp_click.
+function openWABiz(text, location) {
+  logWaRef(location);
   window.open(waUrl(text), '_blank');
 }
 // Sends one lead row to the Google Sheet (the Apps Script also emails it).
@@ -358,7 +429,7 @@ function postLead(payload) {
   const send = fetch(LEADS_URL, {
     method:'POST', mode:'no-cors', keepalive:true,
     headers:{ 'Content-Type':'text/plain;charset=utf-8' },
-    body: JSON.stringify({ ...payload, ts: new Date().toISOString() }),
+    body: JSON.stringify({ ...payload, ...attrFields(), ts: new Date().toISOString() }),
   }).then(
     r => { console.info('[lead] backend responded', { type: r.type, status: r.status }); return true; },
     err => { console.warn('[lead] send failed', err); return false; });
@@ -387,7 +458,19 @@ function useClickTracking() {
       if (!a) return;
       const href = a.getAttribute('href') || '';
       if (/^tel:/i.test(href)) track('call_click', { location: clickLocation(a) });
-      else if (/wa\.me\/|api\.whatsapp\.com|^whatsapp:/i.test(href)) track('whatsapp_click', { location: clickLocation(a) });
+      else if (/wa\.me\/|api\.whatsapp\.com|^whatsapp:/i.test(href)) {
+        const loc = clickLocation(a);
+        // Our own number: add the ref code to the message just before WhatsApp opens.
+        if (href.includes(`wa.me/${WHATSAPP_NUMBER}`)) {
+          try {
+            const u = new URL(href);
+            const withR = waUrl(u.searchParams.get('text') || '');
+            if (withR !== href) a.setAttribute('href', withR);
+          } catch { /* leave link as is */ }
+          logWaRef(loc);
+        }
+        track('whatsapp_click', { location: loc });
+      }
     };
     document.addEventListener('click', onClick, true);
     return () => document.removeEventListener('click', onClick, true);
@@ -2637,7 +2720,7 @@ function BlogArticlePage({ navigate, slug }) {
           </div>
           {article.primaryCTA === 'whatsapp' ? (
             <>
-              <button onClick={() => window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hi Carat Money — I'd like to get an offer for my gold.")}`, '_blank')} style={{ width:'100%', padding:'15px 20px', background:C.gold2, color:C.plum, border:'none', borderRadius:'4px', fontSize:'15px', fontWeight:600, fontFamily:SANS, display:'flex', alignItems:'center', justifyContent:'center', gap:'8px', cursor:'pointer', marginBottom:'10px', letterSpacing:'0.01em' }}>
+              <button onClick={() => openWABiz("Hi Carat Money — I'd like to get an offer for my gold.", 'blog')} style={{ width:'100%', padding:'15px 20px', background:C.gold2, color:C.plum, border:'none', borderRadius:'4px', fontSize:'15px', fontWeight:600, fontFamily:SANS, display:'flex', alignItems:'center', justifyContent:'center', gap:'8px', cursor:'pointer', marginBottom:'10px', letterSpacing:'0.01em' }}>
                 <MessageCircle size={16}/> Get an offer on WhatsApp
               </button>
               <button onClick={() => navigate('/margin')} style={{ width:'100%', padding:'14px 20px', background:'transparent', color:C.gold, border:`1.5px solid ${C.gold}`, borderRadius:'4px', fontSize:'15px', fontWeight:600, fontFamily:SANS, display:'flex', alignItems:'center', justifyContent:'center', gap:'8px', cursor:'pointer', letterSpacing:'0.01em' }}>
@@ -2649,7 +2732,7 @@ function BlogArticlePage({ navigate, slug }) {
               <button onClick={() => navigate('/margin')} style={{ width:'100%', padding:'15px 20px', background:C.gold2, color:C.plum, border:'none', borderRadius:'4px', fontSize:'15px', fontWeight:600, fontFamily:SANS, display:'flex', alignItems:'center', justifyContent:'center', gap:'8px', cursor:'pointer', marginBottom:'10px', letterSpacing:'0.01em' }}>
                 <TrendingDown size={16}/> Check your buyer's margin now
               </button>
-              <button onClick={() => window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hi Carat Money — I'd like to get a quote for my gold.")}`, '_blank')} style={{ width:'100%', padding:'14px 20px', background:'transparent', color:C.green, border:`1.5px solid ${C.green}`, borderRadius:'999px', fontSize:'15px', fontWeight:600, fontFamily:SANS, display:'flex', alignItems:'center', justifyContent:'center', gap:'8px', cursor:'pointer', letterSpacing:'0.01em' }}>
+              <button onClick={() => openWABiz("Hi Carat Money — I'd like to get a quote for my gold.", 'blog')} style={{ width:'100%', padding:'14px 20px', background:'transparent', color:C.green, border:`1.5px solid ${C.green}`, borderRadius:'999px', fontSize:'15px', fontWeight:600, fontFamily:SANS, display:'flex', alignItems:'center', justifyContent:'center', gap:'8px', cursor:'pointer', letterSpacing:'0.01em' }}>
                 <MessageCircle size={16}/> Get a better offer on WhatsApp
               </button>
             </>
@@ -2658,7 +2741,7 @@ function BlogArticlePage({ navigate, slug }) {
               <button onClick={() => navigate('/sell')} style={{ width:'100%', padding:'15px 20px', background:C.gold2, color:C.plum, border:'none', borderRadius:'4px', fontSize:'15px', fontWeight:600, fontFamily:SANS, display:'flex', alignItems:'center', justifyContent:'center', gap:'8px', cursor:'pointer', marginBottom:'10px', letterSpacing:'0.01em' }}>
                 <MessageCircle size={16}/> Get your best price from Carat Money
               </button>
-              <button onClick={() => window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hi Carat Money — I'd like to get a quote for my gold.")}`, '_blank')} style={{ width:'100%', padding:'14px 20px', background:'transparent', color:C.green, border:`1.5px solid ${C.green}`, borderRadius:'999px', fontSize:'15px', fontWeight:600, fontFamily:SANS, display:'flex', alignItems:'center', justifyContent:'center', gap:'8px', cursor:'pointer', letterSpacing:'0.01em' }}>
+              <button onClick={() => openWABiz("Hi Carat Money — I'd like to get a quote for my gold.", 'blog')} style={{ width:'100%', padding:'14px 20px', background:'transparent', color:C.green, border:`1.5px solid ${C.green}`, borderRadius:'999px', fontSize:'15px', fontWeight:600, fontFamily:SANS, display:'flex', alignItems:'center', justifyContent:'center', gap:'8px', cursor:'pointer', letterSpacing:'0.01em' }}>
                 <MessageCircle size={16}/> Get a better offer on WhatsApp
               </button>
             </>
@@ -2718,7 +2801,7 @@ function SellPage({ navigate, spot }) {
     const lines = ["Hi Carat Money — I'd like to sell my gold.",'',`Name: ${name.trim()}`,`Phone: +91${mobile}`,`Approx. weight: ${weight}g`];
     if (city.trim()) lines.push(`City: ${city.trim()}`);
     lines.push('','Please send me a quote.');
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`,'_blank');
+    openWABiz(lines.join('\n'), 'sell_page');
   };
   return (
     <div style={{ minHeight:'100dvh', background:C.paper, fontFamily:SANS, color:C.ink }}>
@@ -2836,7 +2919,7 @@ function BuyPage({ navigate }) {
     if (qty['0.1']>0) lines.push(`${qty['0.1']} × 0.1g coin · ₹${fmt(qty['0.1']*prices['0.1'],0)}`);
     lines.push('',`Total: ₹${fmt(totalAmount,0)} (${totalCoins} coins)`,'');
     lines.push(`Name: ${name.trim()}`,`Phone: +91${mobile}`,`Pincode: ${pincode}`,`Address: ${address.trim()}`,'','Please confirm availability and delivery.');
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`,'_blank');
+    openWABiz(lines.join('\n'), 'buy_coins');
   };
 
   const StepperRow = ({ size, label }) => {
@@ -3150,7 +3233,7 @@ function MarginPage({ navigate, spot }) {
     if(revN)body.push(`Revised offer: ₹${fmt(revN,0)} total`);
     if(margin2)body.push(`Revised margin: ${margin2.value.toFixed(1)}%`);
     body.push('',`My number: +91${mobile}`,'Would like a better quote, please.');
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(body.join('\n'))}`,'_blank');
+    openWABiz(body.join('\n'), 'margin');
   };
 
   const t1 = tone(margin1?.value);
