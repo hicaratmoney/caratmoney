@@ -707,7 +707,9 @@ const GLOBAL_CSS = `
   @media (min-width:1024px)    { .hide-lg { display:none!important; } }
 
   /* top bar */
-  @media (max-width:599.98px)  { .tb-name { display:none; } }
+  @media (max-width:599.98px)  { .tb-name:not(.tb-name-on) { display:none; } }
+  @media (max-width:359.98px)  { .tb-name-on { font-size:14px!important; } }
+  @media (max-width:339.98px)  { .tb-name-on { display:none; } }
   @media (max-width:399.98px)  { .tb-k, .tb-live { display:none; } }
   @media (max-width:1279.98px) { .tb-links { display:none!important; } }
   @media (min-width:1280px)    { .tb-menu-btn { display:none!important; } }
@@ -878,8 +880,10 @@ const GLOBAL_CSS = `
   @keyframes pkIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
   .pk-top { display:flex; align-items:center; justify-content:space-between; }
   .pk-k { font:600 10.5px/1 var(--f-mono); letter-spacing:.12em; text-transform:uppercase; color:rgba(241,215,141,.7); }
-  .pk-x { width:32px; height:32px; margin:-6px -6px -6px 0; border-radius:50%; border:1px solid rgba(224,183,101,.35); background:transparent; color:${C.gold3}; display:flex; align-items:center; justify-content:center; cursor:pointer; }
-  .pk-rate { display:flex; align-items:center; gap:10px; white-space:nowrap; }
+  .pk-rate { display:flex; align-items:center; gap:10px; white-space:nowrap; background:none; border:none; padding:2px 0; margin:0; color:inherit; font:inherit; text-align:left; cursor:pointer; justify-self:start; }
+  .pk-go { color:rgba(241,215,141,.7); margin-left:-4px; }
+  @media (max-width:359.98px) { .pk-v { font-size:22px; } .pk-go { display:none; } .sbar-peek .sbar-b { padding:10px 12px; font-size:13px; } }
+  .pk-rate:focus-visible { outline:2px solid ${C.gold2}; outline-offset:3px; border-radius:4px; }
   .pk-v { font:400 26px/1.05 var(--f-serif); color:${C.white}; letter-spacing:-.02em; }
   .pk-v small { font:500 13px/1 var(--f-sans); color:rgba(241,215,141,.75); margin-left:2px; }
   .pk-t { font:400 11px/1 var(--f-sans); letter-spacing:0; text-transform:none; color:rgba(241,215,141,.6); }
@@ -1206,7 +1210,7 @@ function LangDropdown() {
 const RateWait = () => <span className="rate-wait" aria-label="Loading live rate">₹ – – –</span>;
 
 // ─── Top Bar (always visible) ────────────────────────────────────────────────
-function TopBar({ spot, navigate, showLang = false }) {
+function TopBar({ spot, navigate, showLang = false, showRate = true }) {
   const { t } = useT();
   const [menuOpen, setMenuOpen] = useState(false);
   const [active, setActive]     = useState('');
@@ -1265,17 +1269,17 @@ function TopBar({ spot, navigate, showLang = false }) {
       <div className="cm-wrap" style={{ height:'100%', display:'flex', alignItems:'center', gap:'8px' }}>
         <a href="/" onClick={home} aria-label="Carat Money home" style={{ display:'flex', alignItems:'center', gap:'6px', flexShrink:0, textDecoration:'none' }}>
           <CaratMark size={28} color={C.gold2}/>
-          <span className="tb-name" style={{ fontFamily:SERIF, fontSize:'16px', fontWeight:350, color:C.gold2, whiteSpace:'nowrap' }}>
+          <span className={showRate ? 'tb-name' : 'tb-name tb-name-on'} style={{ fontFamily:SERIF, fontSize:'16px', fontWeight:350, color:C.gold2, whiteSpace:'nowrap' }}>
             Carat <span style={{ fontStyle:'italic' }}>Money</span>
           </span>
         </a>
-        <button type="button" onClick={() => go('calculator')} aria-label={r24 ? `24K live rate ₹${fmt(r24,0)} per gram` : '24K live rate loading'}
+        {showRate && <button type="button" onClick={() => go('calculator')} aria-label={r24 ? `24K live rate ₹${fmt(r24,0)} per gram` : '24K live rate loading'}
           style={{ display:'flex', alignItems:'center', gap:'5px', padding:'5px 10px', borderRadius:'999px', background:'rgba(0,0,0,.22)', border:'1px solid rgba(224,183,101,.2)', fontFamily:MONO, fontSize:'11px', whiteSpace:'nowrap', flexShrink:0, cursor:'pointer' }}>
           <span key={r24} style={{ width:'6px', height:'6px', borderRadius:'50%', background:C.green, animation:'dotPing 1.2s ease-out 1' }}/>
           <span className="tb-k" style={{ color:'rgba(241,215,141,.7)' }}>24K</span>
           <span className="tb-live" style={{ color:C.gold2 }}>live</span>
           <span style={{ color:C.gold3 }}>{r24 ? <>₹{fmt(r24,0)}/g</> : <RateWait/>}</span>
-        </button>
+        </button>}
         <nav className="tb-links" aria-label="Sections" style={{ display:'flex', alignItems:'center', gap:'2px', marginLeft:'6px' }}>
           {links.map(([id, label]) => <button key={id} type="button" className={`tb-navlink${active === id ? ' on' : ''}`} aria-current={active === id ? 'true' : undefined} onClick={() => go(id)}>{label}</button>)}
           <Link to="/blog" navigate={navigate} className="tb-navlink" style={{ display:'inline-block' }}>{t('nav_blog')}</Link>
@@ -2340,7 +2344,7 @@ function HomePage({ navigate, spot }) {
 
   return (
     <div style={{ minHeight:'100dvh', background:C.paper, fontFamily:SANS, color:C.ink }}>
-      <TopBar spot={spot} navigate={navigate} showLang/>
+      <TopBar spot={spot} navigate={navigate} showLang showRate={false}/>
       <main>
         <Hero navigate={navigate} spot={spot}/>
         <section className="cm-sec" style={{ paddingTop:'8px' }}>
@@ -2371,7 +2375,8 @@ function HomePage({ navigate, spot }) {
 // Google's guidance on intrusive dialogs, the full booking sheet opens only when the visitor taps.
 // GLOW_AFTER_MS: when the button's gold trail starts (also counted from render).
 const BOOKING_SHEET = { AUTO_OPEN_SECONDS: 5, GLOW_AFTER_MS: 3000 };
-const SHEET_SEEN_KEY = 'cm_sheet_seen';   // set on any open or submit → no auto-open again this session
+const SHEET_SEEN_KEY = 'cm_sheet_seen';   // set on any sheet open or form submit
+const PEEK_KEY       = 'cm_peek_shown';   // rate card shown this session → it stays on later page loads
 const ssGet = k => { try { return sessionStorage.getItem(k); } catch { return null; } };
 const ssSet = (k, v) => { try { sessionStorage.setItem(k, v); } catch { /* storage blocked */ } };
 
@@ -2389,26 +2394,21 @@ function BookingLayer({ spot }) {
   const openSheet = useCallback(trig => {
     trigger.current = trig;
     ssSet(SHEET_SEEN_KEY, '1');
-    setPeek(false); setMounted(true); setOpen(true);
+    setMounted(true); setOpen(true);   // the rate card stays; it returns when the sheet closes
     track('booking_sheet_open', { trigger: trig });
   }, []);
-  // Small auto card (not the sheet): events carry view:'card' so they stay separate in GA4
+  // Rate card (not the sheet). Once shown it stays for the session — no close button (Dec 2026).
+  // GA4: booking_sheet_open {trigger:'auto', view:'card'} fires once per session, when it first appears.
   const showPeek = useCallback(() => {
-    ssSet(SHEET_SEEN_KEY, '1');
+    ssSet(PEEK_KEY, '1');
     setPeek(true);
     track('booking_sheet_open', { trigger: 'auto', view: 'card' });
   }, []);
-  const closePeek = useCallback(method => {
-    setPeek(false);
-    track('booking_sheet_dismiss', { trigger: 'auto', view: 'card', method });
+  // Tapping the rate scrolls to the live calculator
+  const goCalc = useCallback(() => {
+    track('sticky_rate_click', { location: 'sticky_bar' });
+    goSection('calculator');
   }, []);
-  // Esc closes the card
-  useEffect(() => {
-    if (!peek) return undefined;
-    const onKey = e => { if (e.key === 'Escape') closePeek('esc'); };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [peek, closePeek]);
   // Gold trail on the "Book free visit" button, GLOW_AFTER_MS after the page has rendered; keeps going
   useEffect(() => { const tm = setTimeout(() => setGlow(true), BOOKING_SHEET.GLOW_AFTER_MS); return () => clearTimeout(tm); }, []);
   const closeSheet = useCallback(method => {
@@ -2432,13 +2432,13 @@ function BookingLayer({ spot }) {
   // skipped while the booking form is on screen, a field is focused, the page is
   // scroll-locked (menu open) or the tab is in the background
   useEffect(() => {
-    if (ssGet(SHEET_SEEN_KEY)) return undefined;
+    if (ssGet(PEEK_KEY)) { setPeek(true); return undefined; }   // already shown this session: keep it
     let done = false;
     const t0 = performance.now();   // this layer renders together with the page content
     function stop() { done = true; clearInterval(iv); }
     function check() {
       if (done) return;
-      if (ssGet(SHEET_SEEN_KEY)) { stop(); return; }
+      if (ssGet(PEEK_KEY)) { stop(); setPeek(true); return; }
       if ((performance.now() - t0) / 1000 < BOOKING_SHEET.AUTO_OPEN_SECONDS) return;
       if (document.visibilityState !== 'visible') return;
       if (document.body.style.overflow === 'hidden') return;
@@ -2462,14 +2462,15 @@ function BookingLayer({ spot }) {
         {peek && (
           <div className="pk-top">
             <span className="pk-k">{t('ty_rate')}{asOf && <span className="pk-t"> · {asOf}</span>}</span>
-            <button type="button" className="pk-x" aria-label={t('bs_close')} onClick={() => closePeek('close')}><X size={16}/></button>
           </div>
         )}
         {peek && (
-          <div className="pk-rate">
+          <button type="button" className="pk-rate" onClick={goCalc} tabIndex={barVisible ? 0 : -1}
+            aria-label={r24 ? `24K live rate ₹${fmt(r24, 0)} per gram. Open the gold calculator` : 'Open the gold calculator'}>
             <span className="bs-dot" aria-hidden="true"/>
             <span className="pk-v">{r24 ? <>₹{fmt(r24, 0)}<small>/g</small></> : <RateWait/>}</span>
-          </div>
+            <ChevronRight size={16} className="pk-go" aria-hidden="true"/>
+          </button>
         )}
         <span className="sbar-t">{t('sb_text')}</span>
         <button type="button" className={`sbar-b${glow ? ' glow' : ''}`} tabIndex={barVisible ? 0 : -1} onClick={() => openSheet(peek ? 'card' : 'tap')}>{t('sb_btn')}</button>
