@@ -658,6 +658,8 @@ const GLOBAL_CSS = `
   :root[lang="hi"] h1, :root[lang="hi"] h2, :root[lang="hi"] h3, :root[lang="mr"] h1, :root[lang="mr"] h2, :root[lang="mr"] h3, :root[lang="kn"] h1, :root[lang="kn"] h2, :root[lang="kn"] h3 { line-height:1.35!important; }
 
   * { -webkit-tap-highlight-color:transparent; box-sizing:border-box; }
+  /* no sideways scrolling on small phones: decorative overflow (glows, carousels) is clipped, not scrollable */
+  html, body { overflow-x:clip; }
   html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
   body { margin:0; background:${C.paper}; }
   img { max-width:100%; }
@@ -710,6 +712,8 @@ const GLOBAL_CSS = `
   @media (max-width:599.98px)  { .tb-name:not(.tb-name-on) { display:none; } }
   @media (max-width:359.98px)  { .tb-name-on { font-size:14px!important; } }
   @media (max-width:339.98px)  { .tb-name-on { display:none; } }
+  /* very small phones (<360px, e.g. 320px): Call becomes icon-only so the header fits without sideways scroll */
+  @media (max-width:359.98px)  { .tb-call-t { display:none; } }
   @media (max-width:399.98px)  { .tb-k, .tb-live { display:none; } }
   @media (max-width:1279.98px) { .tb-links { display:none!important; } }
   @media (min-width:1280px)    { .tb-menu-btn { display:none!important; } }
@@ -1295,7 +1299,7 @@ function TopBar({ spot, navigate, showLang = false, showRate = true }) {
           <span className="tb-callnum">816 987 4545</span>
           <a href="tel:+918169874545" aria-label={`${t('call')} 816 987 4545`}
             style={{ display:'inline-flex', alignItems:'center', justifyContent:'center', gap:'7px', padding:'7px 12px', borderRadius:'999px', fontFamily:SANS, fontSize:'13px', fontWeight:600, whiteSpace:'nowrap', textDecoration:'none', background:C.gold2, color:C.plum, border:`1px solid ${C.gold2}` }}>
-            <Phone size={14}/> {t('call_short')}
+            <Phone size={14}/> <span className="tb-call-t">{t('call_short')}</span>
           </a>
           <button type="button" className="tb-menu-btn" onClick={() => setMenuOpen(v => !v)} aria-label={t('menu')} aria-expanded={menuOpen}
             style={{ width:'36px', height:'36px', display:'inline-flex', alignItems:'center', justifyContent:'center', background:'transparent', border:'1px solid rgba(255,255,255,.25)', borderRadius:'8px', color:C.gold3, cursor:'pointer', flexShrink:0 }}>
