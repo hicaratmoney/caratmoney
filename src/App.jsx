@@ -3201,10 +3201,11 @@ function MarginPage({ navigate, spot }) {
   const tone = v => {
     if(v==null||isNaN(v)||!isFinite(v)) return{fg:C.mute,bg:C.paper2,label:''};
     if(v<0)  return{fg:'#991B1B',bg:'#FEE2E2',label:'Above spot — verify this'};
-    if(v<6)  return{fg:'#15803D',bg:'#DCFCE7',label:'Fair margin'};
-    if(v<10) return{fg:'#B45309',bg:'#FEF3C7',label:'On the higher side'};
-    if(v<15) return{fg:'#B91C1C',bg:'#FEE2E2',label:'High — push back'};
-    return       {fg:'#991B1B',bg:'#FEE2E2',label:'Very high — push back hard'};
+    // One rule site-wide: fair margin is 5–8%; above 10%, get another quote
+    if(v<=8)  return{fg:'#15803D',bg:'#DCFCE7',label:'Fair margin'};
+    if(v<=10) return{fg:'#B45309',bg:'#FEF3C7',label:'On the higher side'};
+    if(v<=15) return{fg:'#B91C1C',bg:'#FEE2E2',label:'Above 10% — get another quote'};
+    return        {fg:'#991B1B',bg:'#FEE2E2',label:'Very high — get another quote'};
   };
 
   const updateOrnament = (id,field,value) => setOrnaments(prev=>prev.map(o=>o.id===id?{...o,[field]:value}:o));
