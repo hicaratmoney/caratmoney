@@ -67,63 +67,9 @@
       }
     ],
     "related": [
-      "what-is-gold-buyer-margin",
       "why-gold-buyers-pay-less-than-spot",
-      "how-is-gold-valued-step-by-step"
-    ]
-  },
-  {
-    "slug": "what-is-gold-buyer-margin",
-    "title": "What is gold buyer margin and why it matters",
-    "excerpt": "Understanding the margin your buyer keeps is the single most important thing you can do before selling your gold.",
-    "category": "GOLD BASICS",
-    "readTime": "3 MIN READ",
-    "datePublished": "2026-04-28",
-    "dateModified": "2026-11-30",
-    "primaryCTA": "margin",
-    "midArticleNudge": false,
-    "body": [
-      {
-        "type": "p",
-        "text": "Gold buyer margin is the percentage difference between what a buyer pays you and what they can recover when they sell or melt your gold at the current market rate. It's how every gold buyer makes money — and knowing this number puts you in control of the transaction."
-      },
-      {
-        "type": "h2",
-        "text": "Why the spot rate matters"
-      },
-      {
-        "type": "p",
-        "text": "The spot rate is the internationally traded price of 24K gold per gram at any given moment. Every reputable gold buyer in India uses it as their benchmark. When a buyer offers you ₹13,500 per gram for 22K gold and the spot rate implies ₹14,200, they're keeping a 4.9% margin."
-      },
-      {
-        "type": "p",
-        "text": "That sounds small. On 50 grams of gold worth ₹7,10,000, that's ₹34,800 in their pocket that could have been yours."
-      },
-      {
-        "type": "h2",
-        "text": "What's a fair margin?"
-      },
-      {
-        "type": "p",
-        "text": "A margin of 5–8% is considered fair in the industry — it covers testing, operations, and a reasonable profit. Margins of 10–15% are on the higher side. Anything above 15% is exploitative, particularly for sellers who don't know the spot rate."
-      },
-      {
-        "type": "h2",
-        "text": "How to use this information"
-      },
-      {
-        "type": "p",
-        "text": "Before you agree to any offer, ask the buyer for their exact purity reading, the stone weight they're deducting, and the rate they're offering per gram. With those three numbers, you can calculate their margin in seconds using our free tool."
-      },
-      {
-        "type": "p",
-        "text": "Walk in informed. Walk out with a fair price."
-      }
-    ],
-    "related": [
-      "why-gold-buyers-pay-less-than-spot",
-      "is-your-gold-buyer-cheating-you",
-      "how-is-gold-valued-step-by-step"
+      "how-is-gold-valued-step-by-step",
+      "gold-selling-tips"
     ]
   },
   {
@@ -187,8 +133,8 @@
     ],
     "related": [
       "how-is-gold-valued-step-by-step",
-      "what-is-gold-buyer-margin",
-      "why-gold-buyers-pay-less-than-spot"
+      "why-gold-buyers-pay-less-than-spot",
+      "is-your-gold-buyer-cheating-you"
     ]
   },
   {
@@ -272,8 +218,8 @@
     ],
     "related": [
       "why-gold-buyers-pay-less-than-spot",
-      "what-is-gold-buyer-margin",
-      "gold-selling-tips"
+      "gold-selling-tips",
+      "is-your-gold-buyer-cheating-you"
     ]
   },
   {
@@ -281,9 +227,9 @@
     "title": "Why gold buyers pay less than today's rate",
     "excerpt": "Every buyer pays below the market rate. Here's exactly where the gap comes from — and the margin we keep, published.",
     "category": "OUR PRICING",
-    "readTime": "5 MIN READ",
+    "readTime": "6 MIN READ",
     "datePublished": "2026-07-29",
-    "dateModified": "2026-11-30",
+    "dateModified": "2026-12-14",
     "primaryCTA": "margin",
     "midArticleNudge": true,
     "body": [
@@ -324,8 +270,24 @@
         "text": "Third, the buyer's margin. We're a business. We buy below the rate and sell at or near it, and the difference funds the testing equipment, the premises, the staff, the insurance on holding other people's gold, and a profit. Every buyer has this margin. The only question worth asking is whether they'll tell you what it is. Ours is 3–5% below live spot, depending on the piece and the quantity."
       },
       {
+        "type": "h2",
+        "text": "What is gold buyer margin?"
+      },
+      {
         "type": "p",
-        "text": "For context, our own guides put a fair industry margin at 5–8%, and anything above 12% as a reason to walk away. We're publishing a number below the range we call fair, because the point of publishing it is that you can check it."
+        "text": "Gold buyer margin is the percentage difference between what a buyer pays you and what they can recover when they sell or melt your gold at the current market rate. It's how every gold buyer makes money — and knowing the number puts you in control of the sale."
+      },
+      {
+        "type": "p",
+        "text": "It sounds small as a percentage. It isn't small in rupees. If a buyer offers ₹13,500 per gram where the live rate implies ₹14,200, they're keeping about 4.9%. On 50 grams, that's ₹35,000 that could have been yours."
+      },
+      {
+        "type": "p",
+        "text": "A margin of 5–8% is considered fair in the industry — it covers testing, operations and a reasonable profit. Margins of 10–15% are on the higher side, and above 12% is where we'd tell you to walk away. Anything above 15% is exploitative, particularly for sellers who don't know the live rate."
+      },
+      {
+        "type": "p",
+        "text": "Ours, at 3–5%, sits below the range we call fair. We publish it because the point of publishing a number is that you can check it."
       },
       {
         "type": "h2",
@@ -412,9 +374,9 @@
       }
     ],
     "related": [
-      "what-is-gold-buyer-margin",
       "is-your-gold-buyer-cheating-you",
-      "how-is-gold-valued-step-by-step"
+      "how-is-gold-valued-step-by-step",
+      "gold-selling-tips"
     ]
   }
 ]

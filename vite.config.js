@@ -234,9 +234,19 @@ function routeHtml() {
       write('app.html', editSchema(shell
         .replace(/\s*<link rel="canonical" href="[^"]*" \/>/, '')
         .replace(NO_HREFLANG, ''), d => ({ ...d, '@graph': d['@graph'].filter(n => n['@type'] === 'Organization') })));
-      // Unknown paths that hit a missing file (e.g. a non-existent /blog/<slug>) get a real 404 status;
-      // the SPA still loads and shows its "Article not found" page.
-      write('404.html', fs.readFileSync(path.join(outDir, 'app.html'), 'utf8'));
+      // Every unknown path gets HTTP 404 with this file (vercel.json has no catch-all rewrite):
+      // own title, noindex, no canonical or hreflang; the SPA then shows its "Page not found" page.
+      const nf = fs.readFileSync(path.join(outDir, 'app.html'), 'utf8')
+        .replace(/<title>[\s\S]*?<\/title>/, '<title>Page not found | Carat Money</title>')
+        .replace(/(<meta name="description" content=")[^"]*"/, '$1This page doesn\'t exist on carat.money."')
+        .replace(/\s*<meta property="og:url" content="[^"]*" \/>/, '');
+      write('404.html', (/<meta name="robots"/.test(nf)
+          ? nf.replace(/(<meta name="robots" content=")[^"]*"/, '$1noindex"')
+          : nf.replace('</head>', '<meta name="robots" content="noindex">\n</head>'))
+        .replace('</head>', () => `${SSR_CSS}\n</head>`)
+        .replace('<div id="root"></div>', () => `<div id="root"><main class="ssr"><h1>Page not found</h1>`
+          + `<p>The page you're looking for doesn't exist or has moved.</p>`
+          + `<p><a href="/">Go to homepage</a> · <a href="/blog">Read the blog</a></p></main></div>`));
       // "/" itself: same tags as before, plus the homepage text (written last: the files above use
       // the clean shell, and api/ code doesn't read index.html any more)
       write('index.html', shell

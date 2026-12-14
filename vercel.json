@@ -51,6 +51,11 @@
       "statusCode": 301
     },
     {
+      "source": "/blog/what-is-gold-buyer-margin",
+      "destination": "/blog/why-gold-buyers-pay-less-than-spot",
+      "statusCode": 301
+    },
+    {
       "source": "/p1",
       "destination": "/?utm_source=poster&utm_medium=sticker&utm_campaign=navi_mumbai&utm_content=en",
       "permanent": false
@@ -141,10 +146,6 @@
     {
       "source": "/blog/:slug",
       "destination": "/blog/:slug.html"
-    },
-    {
-      "source": "/((?!api/|\\.well-known/).*)",
-      "destination": "/app.html"
     }
   ],
   "headers": [

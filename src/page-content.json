@@ -31,8 +31,8 @@
       { "p": "Share your number and we'll send you a quote on WhatsApp." },
       { "wa": "Get a better offer on WhatsApp", "text": "Hi Carat Money — I used the margin checker." },
       { "links": "Learn more", "items": [
-        ["/blog/what-is-gold-buyer-margin", "What is gold buyer margin and why it matters"],
-        ["/blog/why-gold-buyers-pay-less-than-spot", "Why gold buyers pay less than today's rate"]
+        ["/blog/why-gold-buyers-pay-less-than-spot", "Why gold buyers pay less than today's rate"],
+        ["/blog/is-your-gold-buyer-cheating-you", "Is your gold buyer cheating you?"]
       ] }
     ]
   }

@@ -3478,7 +3478,7 @@ function MarginPage({ navigate, spot }) {
 
         {/* bottom padding keeps the last link clear of the floating Share button */}
         <div style={{ paddingBottom:'72px' }}>
-          <RelatedArticles slugs={['what-is-gold-buyer-margin', 'why-gold-buyers-pay-less-than-spot']} navigate={navigate} label="Learn more"/>
+          <RelatedArticles slugs={['why-gold-buyers-pay-less-than-spot', 'is-your-gold-buyer-cheating-you']} navigate={navigate} label="Learn more"/>
         </div>
       </div>
 
@@ -3560,6 +3560,44 @@ function ThankYouPage({ navigate, spot }) {
   );
 }
 
+// ─── 404 ──────────────────────────────────────────────────────────────────────
+// Shown for any path that isn't a real page (Vercel also returns HTTP 404 with 404.html).
+function NotFoundPage({ navigate, spot }) {
+  useEffect(() => {
+    const prevTitle = document.title;
+    document.title = 'Page not found | Carat Money';
+    document.querySelector('link[rel="canonical"]')?.remove();
+    let m = document.querySelector('meta[name="robots"]');
+    const prev = m ? m.getAttribute('content') : null;
+    if (!m) { m = document.createElement('meta'); m.setAttribute('name', 'robots'); document.head.appendChild(m); }
+    m.setAttribute('content', 'noindex');
+    return () => {
+      document.title = prevTitle;
+      m.setAttribute('content', prev && !/noindex/i.test(prev) ? prev : 'max-image-preview:large');
+    };
+  }, []);
+  const go = to => e => { e.preventDefault(); navigate(to); };
+  return (
+    <>
+      <TopBar spot={spot} navigate={navigate}/>
+      <main style={{ paddingTop:'56px', background:C.paper, minHeight:'70vh' }}>
+        <div className="cm-wrap ty-wrap">
+          <div className="ty-card">
+            <div style={{ fontFamily:MONO, fontSize:'12px', letterSpacing:'0.16em', color:C.gold2 }}>404</div>
+            <h1 className="ty-h1">Page not found</h1>
+            <p className="ty-sub">The page you're looking for doesn't exist or has moved.</p>
+            <div className="ty-ctas">
+              <a href="/" onClick={go('/')} className="ty-btn ty-call">Go to homepage</a>
+              <a href="/blog" onClick={go('/blog')} className="ty-btn" style={{ border:'1px solid rgba(224,183,101,.5)', color:C.gold3 }}>Read the blog</a>
+            </div>
+          </div>
+        </div>
+      </main>
+      <SiteFooter navigate={navigate}/>
+    </>
+  );
+}
+
 // ─── App ──────────────────────────────────────────────────────────────────────
 export default function App() {
   const { route, navigate, blogSlug } = useRoute();
@@ -3569,7 +3607,9 @@ export default function App() {
   const isHome   = isHomePath(route);
   // Canonical: /hi, /mr, /kn are self-canonical; / and the sitelink paths point at /
   const homeCanon = normPath(route) in LANG_PATHS ? normPath(route) : '/';
-  useSEO(blogSlug ? null : (isThanks ? '/thank-you' : isHome ? homeCanon : route), isHome ? lang : null);
+  const PAGES = ['/sell', '/buy', '/margin', '/blog', '/partner'];
+  const notFound = blogSlug ? !ARTICLES.some(a => a.slug === blogSlug) : !(isHome || isThanks || PAGES.includes(route));
+  useSEO(blogSlug || notFound ? null : (isThanks ? '/thank-you' : isHome ? homeCanon : route), isHome ? lang : null);
   useEffect(() => { setHreflang(isHome); }, [isHome]);
   useClickTracking();
 
@@ -3579,7 +3619,8 @@ export default function App() {
   const ctx = useMemo(() => ({ lang:effLang, setLang, t:makeT(effLang) }), [effLang, setLang]);
 
   let page;
-  if      (route==='/sell')    page = <SellPage        navigate={navigate} spot={spot}/>;
+  if      (notFound)          page = <NotFoundPage    navigate={navigate} spot={spot}/>;
+  else if (route==='/sell')    page = <SellPage        navigate={navigate} spot={spot}/>;
   else if (route==='/buy')     page = <BuyPage         navigate={navigate} spot={spot}/>;
   else if (route==='/margin')  page = <MarginPage      navigate={navigate} spot={spot}/>;
   else if (route==='/blog')    page = <BlogIndexPage   navigate={navigate} spot={spot}/>;
