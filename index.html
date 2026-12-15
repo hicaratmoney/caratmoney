@@ -111,6 +111,23 @@
     document.head.appendChild(s);
   });
 </script>
+<script>
+  /* Microsoft Clarity (session recordings + heatmaps), loaded after the page like GA.
+     Calls made before it loads are queued. Tags: ad_click = this visit came from a Google ad
+     (click id in the URL); ad_visitor = an ad click within the last 90 days. */
+  (function (c, l, a, r, i) {
+    c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+    c.addEventListener('load', function () {
+      var t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+      l.head.appendChild(t);
+    });
+  })(window, document, 'clarity', 'script', 'ztnqot5xp7');
+  try {
+    var adNow = /[?&](gclid|gbraid|wbraid)=/.test(location.search);
+    clarity('set', 'ad_click', adNow ? 'yes' : 'no');
+    clarity('set', 'ad_visitor', (adNow || localStorage.getItem('cm_attr')) ? 'yes' : 'no');
+  } catch (e) { /* storage blocked */ }
+</script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Carat Money — Sell Gold at Best Price</title>

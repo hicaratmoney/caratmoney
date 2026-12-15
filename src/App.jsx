@@ -402,6 +402,18 @@ const CALL_NUMBERS = [
 // Google Analytics event (quietly does nothing if GA hasn't loaded)
 function track(name, params = {}) {
   try { if (typeof window.gtag === 'function') window.gtag('event', name, params); } catch { /* ignore */ }
+  if (CLARITY_EVENTS.has(name)) clarityMark(name);
+}
+// Mirror lead actions into Microsoft Clarity (loaded in index.html) so recordings can be
+// filtered by them; the ref tag lets a recording be matched to a lead's "Ref: XXXX".
+const CLARITY_EVENTS = new Set(['call_click', 'whatsapp_click', 'generate_lead']);
+function clarityMark(name) {
+  try {
+    if (typeof window.clarity !== 'function') return;
+    window.clarity('event', name);
+    const r = getRef();
+    if (r) window.clarity('set', 'ref', r);
+  } catch { /* ignore */ }
 }
 function openWA(text, location, extra) {
   // Beacon transport so the hit survives tab switches / the page being backgrounded.
@@ -412,6 +424,7 @@ function openWA(text, location, extra) {
       location, ...(extra || {}), transport_type: 'beacon', event_callback: () => {}, event_timeout: 1500,
     });
   } catch { /* ignore */ }
+  clarityMark('whatsapp_click');
   logWaRef(location);
   window.open(waUrl(text), '_blank');
 }
