@@ -379,15 +379,40 @@ function withRef(text) {
   return `${text || 'Hi Carat Money.'}\n\nRef: ${r}`;
 }
 // Fire-and-forget row in the "WhatsApp refs" tab (no email). Never blocks WhatsApp opening.
-function logWaRef(location) {
+// sendBeacon first: the browser delivers it even when the page is backgrounded or killed
+// the moment WhatsApp opens (a keepalive fetch can be dropped there, e.g. 2FQS on 16 Dec).
+function sendLog(body) {
   if (!LEADS_URL) return;
+  const json = JSON.stringify(body);
+  try {
+    if (navigator.sendBeacon && navigator.sendBeacon(LEADS_URL, new Blob([json], { type:'text/plain;charset=utf-8' }))) return;
+  } catch { /* fall back to fetch */ }
   try {
     fetch(LEADS_URL, {
       method:'POST', mode:'no-cors', keepalive:true,
       headers:{ 'Content-Type':'text/plain;charset=utf-8' },
-      body: JSON.stringify({ type:'wa_ref', location: location || '', page: window.location.href, ...attrFields(), ts: new Date().toISOString() }),
+      body: json,
     }).catch(() => {});
   } catch { /* ignore */ }
+}
+function logWaRef(location) {
+  sendLog({ type:'wa_ref', location: location || '', page: window.location.href, ...attrFields(), ts: new Date().toISOString() });
+}
+// Ad landing: log ref + click id once per ad click (Location "ad_landing", not a WhatsApp tap),
+// so a later WhatsApp "Ref: XXXX" can be matched to its click even if the tap log is lost.
+function logAdLanding() {
+  try {
+    const a = getAttribution();
+    const id = a && (a.gclid || a.gbraid || a.wbraid);
+    if (!id || !/[?&](gclid|gbraid|wbraid)=/.test(window.location.search)) return;
+    if (localStorage.getItem('cm_landing_logged') === id) return;
+    localStorage.setItem('cm_landing_logged', id);
+    sendLog({ type:'wa_ref', location:'ad_landing', page: window.location.href, ...attrFields(), ts: new Date().toISOString() });
+  } catch { /* storage blocked */ }
+}
+if (typeof window !== 'undefined') {
+  if (document.readyState === 'complete') logAdLanding();
+  else window.addEventListener('load', logAdLanding, { once:true });
 }
 
 const waUrl   = text => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(withRef(text))}`;
