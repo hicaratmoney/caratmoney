@@ -3080,7 +3080,7 @@ function BuyPage({ navigate }) {
           ))}
         </Card>
         <div style={{ fontFamily:MONO, fontSize:'11px', color:C.mute, textAlign:'center', lineHeight:1.8, letterSpacing:'0.06em' }}>
-          Coin prices include 3% GST · Free doorstep delivery within Bangalore
+          Coin prices include 3% GST · Free doorstep delivery within Navi Mumbai
         </div>
       </div>
       {showOpenBox && <OpenBoxModal onClose={()=>setShowOpenBox(false)}/>}
